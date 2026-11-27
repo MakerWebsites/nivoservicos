@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3cff">
+<meta name="format-detection" content="telephone=no">
+<title>Nivo Serviços · Montagem de móveis com o valor na hora</title>
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Nivo Serviços · Montagem de móveis com o valor na hora">
+<meta property="og:description" content="Escolha o móvel, veja o preço na hora e mande o pedido pelo WhatsApp. Zona Sul de São Paulo.">
+<meta property="og:image" content="https://www.nivoservicos.com.br/img/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nivoservicos.com.br/">
+<link rel="canonical" href="https://www.nivoservicos.com.br/">
+
+<meta name="description" content="Nivo Serviços: montagem de móveis na Zona Sul de São Paulo. Escolha o móvel, veja o preço na hora e envie o pedido com fotos pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE serious service company, calm and precise
+   IDEA the spirit level: a bubble resting dead centre means the job is right
+   PICTURE the live order: shelves of drawn furniture and a big price tag
+   COLOUR cobalt #1d3cff fields, white ground, ink #0c0f1a, level-bubble mint #3fe0a0 on actions
+   TYPE Sora 700 display + Inter text
+   LAYOUT laptop: steps left, sticky price tag right; phone: steps stacked, slim sticky bar */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0c0f1a;--soft:#566079;--kraft:#1d3cff;--kraft2:#eef1ff;--line:#dce2f4;--card:#ffffff;--ok:#0b7a4b;--bad:#b3261e;--ic1:#cdd6ff;--ic2:#0c0f1a;--acc:#1d3cff;--sel:#eef1ff;--glass:#d9f6ea;--yellow:#3fe0a0;--yink:#0c0f1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0e19;--ink:#eef1ff;--soft:#a9b1cc;--kraft:#2440f0;--kraft2:#151a31;--line:#262d4a;--card:#11152a;--ok:#5fe3a8;--bad:#ff8a80;--ic1:#33449a;--ic2:#eef1ff;--acc:#aab8ff;--sel:#18204a;--glass:#2b5a4a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0e19;--ink:#eef1ff;--soft:#a9b1cc;--kraft:#2440f0;--kraft2:#151a31;--line:#262d4a;--card:#11152a;--ok:#5fe3a8;--bad:#ff8a80;--ic1:#33449a;--ic2:#eef1ff;--acc:#aab8ff;--sel:#18204a;--glass:#2b5a4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:19px}
+p{margin:0}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.top{background:var(--kraft);color:#fff;background-image:radial-gradient(circle at 85% -10%,rgba(255,255,255,.16),transparent 45%)}
+.top .panel{color:var(--ink)}
+.top .pill{background:#fff;color:#1d3cff}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:20px}
+.logo .lg{height:44px;width:auto;display:block}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px Sora,Inter,sans-serif;letter-spacing:-.02em}
+.logo svg{width:44px;height:26px}
+.pill{background:var(--ink);color:var(--bg);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.lead{font-size:17px;max-width:62ch;margin-top:10px}
+.tool{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;margin-top:24px;align-items:start}
+.steps{display:grid;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(12,15,40,.08)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1d3cff;color:#fff;font-weight:800;font-size:15px;margin-right:8px;vertical-align:2px}
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px;background:var(--kraft2);border-radius:12px;padding:12px}
+.link .fh,.link .found{grid-column:1/-1}
+.fh{margin:-2px 0 8px}
+.opt{font-weight:400;color:var(--soft)}
+.cepRow{display:flex;gap:12px;align-items:center}
+.cepRow input{max-width:170px}
+.addr{font-size:15px;margin-top:8px;line-height:1.45}
+.addr b{display:block}
+.addr.err2{color:var(--bad)}
+.found:empty{display:none}
+@media(max-width:520px){.link{grid-template-columns:minmax(0,1fr)}.link .btn{width:100%}}
+.link label{grid-column:1/-1;margin:0}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#1d3cff;color:#fff;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.found{grid-column:1/-1;font-size:15px;font-weight:600;color:var(--ok);overflow-wrap:anywhere}
+.found.no{color:var(--soft);font-weight:400}
+.search{position:relative;margin-top:14px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--soft)}
+.search input{padding-left:40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+button,a,.chip,label{touch-action:manipulation}
+.chip{flex:none;font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--kraft2);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:#1d3cff;color:#fff;border-color:#1d3cff}
+.chip b{margin-left:6px;background:var(--yellow);color:var(--yink);border-radius:99px;padding:0 7px;font-size:13px}
+.shelf{margin-top:12px}
+.shelf h4{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.shelf h4 span{font-weight:400;color:var(--soft);font-size:14px}
+.row{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{flex:0 0 160px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.card.sel{border-color:#1d3cff;box-shadow:inset 0 0 0 1px #1d3cff;background:var(--sel)}
+.card svg{width:100%;height:78px;background:var(--kraft2);border-radius:8px}
+.card strong{font-size:14px;line-height:1.25;min-height:35px;overflow-wrap:anywhere}
+.card .pr{display:grid;gap:2px;flex:1;align-content:start}
+.card .pr b{font-size:15px;white-space:nowrap}
+.card small{color:var(--soft);font-size:13px;line-height:1.3}
+.card .add,.card .qty{margin-top:auto}
+.add{min-height:40px;border-radius:9px;border:1px solid #1d3cff;background:transparent;color:var(--acc);font-weight:800;font-size:14px;cursor:pointer}
+.qty{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;text-align:center;font-weight:800}
+.qty button{height:40px;border-radius:9px;border:0;background:#1d3cff;color:#fff;font-size:20px;font-weight:800;cursor:pointer}
+.empty{color:var(--soft);padding:12px 0}
+.photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ph{position:relative;width:86px;height:86px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:800;cursor:pointer}
+.upload{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:2px dashed #1d3cff;color:var(--acc);border-radius:12px;font-weight:800;cursor:pointer;margin-top:12px;background:var(--kraft2);padding:8px 14px;text-align:center}
+.upload input{position:absolute;width:1px;height:1px;opacity:0}
+.form{display:grid;gap:14px;margin-top:12px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;max-width:100%;-webkit-appearance:none;appearance:none;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:70px;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+input[type=date]{min-height:44px;display:block}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.seg .chip{white-space:normal;line-height:1.2;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.seg .chip small{font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
+.hint{font-size:14px;color:var(--soft);margin-top:6px}
+.line2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.mini{display:flex;align-items:center;gap:6px;flex:none}
+.mini button{flex:none;width:44px;height:44px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--kraft2);color:var(--ink);font:800 20px Inter,sans-serif;cursor:pointer}
+.mini button:disabled{opacity:.35}
+.mini span{width:24px;flex:none;text-align:center;font-weight:800}
+.tag{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto;background:#0c0f1a;color:#fff;border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(12,15,40,.25)}
+:root[data-theme=dark] .tag{border:1px solid var(--line)}
+.tag .hole{width:46px;height:14px;border-radius:99px;background:rgba(255,255,255,.18);margin-bottom:12px;position:relative}.tag .hole::after{content:"";position:absolute;left:16px;top:3px;width:14px;height:8px;border-radius:99px;background:var(--yellow)}
+.total{font-family:Sora,Inter,sans-serif;font-size:clamp(44px,6vw,62px);font-weight:700;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.time{font-size:15px;opacity:.85;margin-top:6px}
+.lines{list-style:none;margin:14px 0;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.3);display:grid;gap:6px;font-size:15px;max-height:260px;overflow-y:auto;overflow-x:hidden}
+.lines .how{display:block;font-size:13px;opacity:.7;margin-top:2px;line-height:1.35}
+.lines li{display:flex;justify-content:space-between;gap:10px}
+.lines li span:first-child{flex:1 1 auto;min-width:0}.lines li span:last-child{white-space:nowrap;flex:none;padding-right:6px}
+.note{font-size:14px;opacity:.85;margin-bottom:10px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--yellow);color:var(--yink);font:800 18px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.go:hover{transform:translateY(-2px)}
+.ghost{margin-top:8px;width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.err{font-size:14px;color:var(--yellow);margin-top:8px}
+.mob{display:none}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.how div{background:var(--kraft2);border-radius:14px;padding:18px}
+.how svg{width:40px;height:40px;margin-bottom:10px}
+.work{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;margin-top:22px;align-items:start}
+.vid video{width:100%;border-radius:12px;background:#000;display:block;aspect-ratio:9/16;object-fit:cover}
+@media(max-width:700px){.work{grid-template-columns:minmax(0,1fr)}.vid video{max-height:70vh}}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:8px;margin-top:0}
+.gal figure{flex:0 0 min(78%,300px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;height:380px;object-fit:cover;border-radius:12px}@supports (aspect-ratio:3/4){.gal img{height:auto;aspect-ratio:3/4}}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.navg{display:flex;gap:8px;margin-top:10px}
+.navg button:disabled{opacity:.3;cursor:default}
+.navg button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 18px Inter,sans-serif;cursor:pointer}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:9px}
+.list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.yes li::before{content:"✓";color:var(--ok);font-weight:800}
+.no li::before{content:"✕";color:var(--bad);font-weight:800}
+.kr{background:var(--kraft2)}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.areas span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:15px}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px}
+details p{margin-top:8px;color:var(--soft)}
+footer{background:var(--kraft);color:#fff;padding-block:28px 40px}
+footer .pill{background:#fff;color:#1d3cff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);color:var(--ink);border-top:3px solid var(--ink);padding:18px max(16px,5vw) calc(18px + env(safe-area-inset-bottom,0px));display:none;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+.sheet.on{display:block}
+.sheet .wrap{display:grid;gap:10px;max-width:640px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.tag{position:static}}
+@media(max-width:700px){.how,.cols{grid-template-columns:minmax(0,1fr)}.mob{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;gap:12px;align-items:center;justify-content:space-between;background:#0c0f1a;color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}.mob strong{font-size:22px;white-space:nowrap}.mob small{opacity:.8}.mob .go{width:auto;min-height:46px;padding:0 18px;font-size:16px}footer.band{padding-bottom:calc(var(--mobh,80px) + 28px)}.card{flex-basis:150px}}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* animações */
+.card{transition:transform .2s,box-shadow .2s,border-color .2s}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(12,15,40,.12)}.go:hover{transform:translateY(-2px)}.gal img{transition:transform .4s}.gal figure:hover img{transform:scale(1.03)}}
+.gal figure{overflow:hidden;border-radius:12px}
+.go:active,.add:active,.qty button:active{transform:scale(.96)}
+.bump{animation:bump .35s ease}@keyframes bump{40%{transform:scale(1.12)}}
+.toast{transform:translate(-50%,10px);transition:opacity .25s,transform .25s}
+
+
+.trust{display:flex;align-items:center;gap:12px;margin-top:18px}
+.trust img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.trust b{display:block;font-size:15px}.trust span{font-size:14px;opacity:.9}
+.perks{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.perks li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+.perks li::before{content:"✓ ";color:#3fe0a0}
+.who{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:center}
+.who img{width:100%;height:auto;border-radius:18px;aspect-ratio:1/1;object-fit:cover}
+.lead2{font-size:17px;margin-top:6px;max-width:58ch}
+.rev{margin-top:16px;background:var(--kraft2);border-radius:14px;padding:16px;max-width:420px}
+.rev .stars{color:#f5b301;font-size:18px;letter-spacing:2px}.rev p{font-weight:700;font-size:18px;margin-top:4px}.rev small{color:var(--soft)}
+.list.sep li::before{content:"•";color:var(--soft)}
+@media(max-width:700px){.who{grid-template-columns:minmax(0,1fr)}.who img{max-width:260px}}
+.ups{margin-top:14px;border:2px dashed #3fe0a0;background:rgba(63,224,160,.1);border-radius:14px;padding:14px}
+.ups b{display:block;font-size:16px;color:#3fe0a0}.ups p{margin:4px 0 10px;font-size:14px;opacity:.85}
+.upsb{display:flex;flex-wrap:wrap;gap:8px}.upsb .chip{font-size:14px;min-height:40px;padding:6px 12px}
+.upst{margin:8px 0 0;font-size:14px;color:#3fe0a0}.upst a{color:#3fe0a0;font-weight:700}
+.snav{position:fixed;top:0;left:0;right:0;z-index:6;background:rgba(12,15,40,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transform:translateY(-110%);transition:transform .3s}
+.snav.on{transform:none}
+.snavi{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;max-width:1100px;margin:0 auto;scrollbar-width:none}.snavi::-webkit-scrollbar{display:none}
+.snav a{flex:none;color:#fff;text-decoration:none;font:600 14px Inter,sans-serif;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}
+.snav a.on{background:#3fe0a0;color:#0c0f28;border-color:#3fe0a0}
+section[id],#orcamento,.tag,#q{scroll-margin-top:72px}
+.filt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.filt select{min-height:40px;padding:8px 30px 8px 10px;font-size:16px}
+.lines li.it>span:first-child{display:flex;flex-direction:column;gap:6px}
+.qc{display:inline-flex;align-items:center;gap:8px}.qc button{width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:inherit;font:800 18px Inter,sans-serif;padding:0;cursor:pointer}.qc b{min-width:16px;text-align:center}
+.more{width:100%;margin-top:10px;min-height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.45);background:transparent;color:inherit;font:700 15px Inter,sans-serif;cursor:pointer}
+.mob .go{white-space:nowrap}
+@media(max-width:350px){.mob .go{padding-inline:14px;font-size:15px}}
+.mobsum{all:unset;display:flex;flex-direction:column;cursor:pointer;-webkit-tap-highlight-color:transparent}.mobsum strong{font-size:20px}.mobsum .ver{font-size:12px;color:#3fe0a0;font-weight:700}
+.row .empty{padding:12px 4px}
+.nameBox{margin-top:10px;padding:12px;border-radius:12px;background:#fff7d6;border:1px solid #f2d36b;color:#3a2f00}
+.nameBox label{display:block;font-weight:700;margin-bottom:8px}.nbtn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.ghost2{min-height:44px;border-radius:10px;border:1px solid #d8c06a;background:transparent;font:600 14px Inter,sans-serif;color:#3a2f00;cursor:pointer}
+.upload.shot{display:flex;align-items:center;gap:12px;text-align:left;justify-content:flex-start}
+.upload.shot svg{flex:none;width:28px;height:28px}.upload.shot span{display:flex;flex-direction:column;gap:3px}.upload.shot small{font-weight:500;font-size:14px;opacity:.85}
+[hidden]{display:none!important}
+.qwarn{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#fff1f0;border:1px solid #f3b8b3;color:#8a1c12;font-size:14px;font-weight:600}
+.dia{margin:6px 0 0;padding:12px;border-radius:12px;background:rgba(29,60,255,.08);border:1px solid rgba(29,60,255,.25);font-weight:600}
+.seg .chip:disabled{opacity:.4;cursor:not-allowed}
+/* ===== UX/UI v4 ===== */
+.top{position:relative;overflow:hidden;isolation:isolate}
+.top::before,.top::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.top::before{width:420px;height:420px;background:#5f7bff;top:-160px;right:-120px;animation:blob 14s ease-in-out infinite alternate}
+.top::after{width:320px;height:320px;background:#3fe0a0;opacity:.28;bottom:10%;left:-140px;animation:blob 18s ease-in-out infinite alternate-reverse}
+@keyframes blob{to{transform:translate(-60px,80px) scale(1.15)}}
+.js .hin{opacity:0;transform:translateY(26px);animation:hin .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes hin{to{opacity:1;transform:none}}
+.js .rv{opacity:0;transform:translateY(36px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.band h2{position:relative;padding-bottom:12px}
+.band h2::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:44px;border-radius:9px;background:var(--yellow);transform-origin:left;transition:transform .8s .25s cubic-bezier(.2,.7,.2,1)}
+.js .band h2.rv::after{transform:scaleX(0)}.js .band h2.rv.in::after{transform:scaleX(1)}
+footer h2::after{display:none}
+.num{transition:background .3s,transform .3s}
+.num.ok{background:var(--ok);color:#fff;animation:okpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes okpop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.card.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(.94)}100%{transform:scale(1)}}
+.go.ready{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(63,224,160,.55)}50%{box-shadow:0 0 0 10px rgba(63,224,160,0)}}
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#1d3cff;box-shadow:0 0 0 4px rgba(29,60,255,.15);outline:none}
+.chip{transition:background .2s,color .2s,border-color .2s,transform .15s}.chip:active{transform:scale(.96)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--kraft2);color:var(--acc);font:700 20px Inter,sans-serif;transition:transform .3s,background .3s}
+details[open] summary::after{transform:rotate(45deg);background:#1d3cff;color:#fff}
+details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:translateY(-6px)}}
+.dots{display:flex;gap:6px;align-items:center;margin-left:auto}
+.dots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:width .3s,background .3s}
+.dots i.on{width:22px;background:#1d3cff}
+.navg{align-items:center}
+.navg button{transition:opacity .2s,transform .15s}.navg button:active{transform:scale(.92)}
+.how div{transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.how div:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(12,15,40,.1)}}
+.mob{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mob.hide{transform:translateY(110%)}
+@media(prefers-reduced-motion:reduce){.top::before,.top::after,.go.ready{animation:none}.js .hin{opacity:1;transform:none;animation:none}.num.ok,.card.pop,details[open] p{animation:none}.mob{transition:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.bump{animation:none}.card,.gal img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go{transition:none}}
+</style>
+</head>
+<body>
+<nav class="snav" id="snav" aria-label="Seções do site"><div class="snavi"><a href="#orcamento" class="on">Orçamento</a><a href="#como">Como funciona</a><a href="#trabalhos">Trabalhos</a><a href="#quem">Quem monta</a><a href="#combinados">Combinados</a><a href="#duvidas">Dúvidas</a></div></nav>
+<header class="band top">
+<div class="wrap">
+<div class="bar hin" style="animation-delay:.05s">
+<div class="logo"><svg class="lg" viewBox="0 0 348 150" role="img" aria-label="nivo Serviços"><g transform="translate(0,8) scale(2.5)"><rect x="3" y="15" width="42" height="18" rx="9" fill="none" stroke="#ffffff" stroke-width="4.5"/><rect x="17" y="19.5" width="14" height="9" rx="4.5" fill="#3fe0a0"/></g><path d="M36.800000000000004 0.0V-27.6Q36.800000000000004 -31.0 34.800000000000004 -32.95Q32.800000000000004 -34.9 29.700000000000003 -34.9Q27.6 -34.9 25.950000000000003 -34.0Q24.3 -33.1 23.4 -31.5Q22.5 -29.900000000000002 22.5 -27.6L15.700000000000001 -30.8Q15.700000000000001 -36.7 18.3 -40.95Q20.900000000000002 -45.2 25.450000000000003 -47.550000000000004Q30.0 -49.900000000000006 35.800000000000004 -49.900000000000006Q41.1 -49.900000000000006 45.25 -47.45Q49.400000000000006 -45.0 51.800000000000004 -40.900000000000006Q54.2 -36.800000000000004 54.2 -31.6V0.0ZM5.1000000000000005 0.0V-48.900000000000006H22.5V0.0Z M60.300000000000004 0.0V-48.900000000000006H77.80000000000001V0.0ZM69.0 -54.6Q65.10000000000001 -54.6 62.50000000000001 -57.25Q59.900000000000006 -59.900000000000006 59.900000000000006 -63.900000000000006Q59.900000000000006 -67.8 62.50000000000001 -70.5Q65.10000000000001 -73.2 69.0 -73.2Q73.10000000000001 -73.2 75.65 -70.5Q78.2 -67.8 78.2 -63.900000000000006Q78.2 -59.900000000000006 75.65 -57.25Q73.10000000000001 -54.6 69.0 -54.6Z M99.60000000000001 0.0 79.70000000000002 -48.900000000000006H98.30000000000001L111.00000000000001 -7.7H103.9L116.50000000000001 -48.900000000000006H134.9L115.00000000000001 0.0Z M161.0 1.1Q153.10000000000002 1.1 146.95000000000002 -2.25Q140.8 -5.6000000000000005 137.20000000000002 -11.450000000000001Q133.60000000000002 -17.3 133.60000000000002 -24.6Q133.60000000000002 -31.900000000000002 137.15000000000003 -37.650000000000006Q140.70000000000002 -43.400000000000006 146.90000000000003 -46.75Q153.10000000000002 -50.1 160.9 -50.1Q168.70000000000002 -50.1 174.85000000000002 -46.75Q181.0 -43.400000000000006 184.60000000000002 -37.650000000000006Q188.20000000000002 -31.900000000000002 188.20000000000002 -24.6Q188.20000000000002 -17.3 184.65000000000003 -11.450000000000001Q181.10000000000002 -5.6000000000000005 174.95000000000002 -2.25Q168.8 1.1 161.0 1.1ZM160.9 -14.4Q163.8 -14.4 165.95000000000002 -15.650000000000002Q168.10000000000002 -16.900000000000002 169.3 -19.200000000000003Q170.5 -21.5 170.5 -24.5Q170.5 -27.5 169.25 -29.75Q168.0 -32.0 165.9 -33.25Q163.8 -34.5 160.9 -34.5Q158.10000000000002 -34.5 155.90000000000003 -33.2Q153.70000000000002 -31.900000000000002 152.5 -29.650000000000002Q151.3 -27.400000000000002 151.3 -24.400000000000002Q151.3 -21.5 152.5 -19.200000000000003Q153.70000000000002 -16.900000000000002 155.90000000000003 -15.650000000000002Q158.10000000000002 -14.4 160.9 -14.4Z" fill="#ffffff" transform="translate(138,92)"/><path d="M7.279999999999999 0.286Q5.018 0.286 3.393 -0.45499999999999996Q1.768 -1.196 0.416 -2.7039999999999997L3.068 -5.33Q3.952 -4.316 5.031 -3.7569999999999997Q6.109999999999999 -3.198 7.54 -3.198Q8.84 -3.198 9.555 -3.6659999999999995Q10.27 -4.1339999999999995 10.27 -4.966Q10.27 -5.72 9.802 -6.188Q9.334 -6.656 8.567 -6.994Q7.8 -7.332 6.877 -7.644Q5.954 -7.9559999999999995 5.044 -8.359Q4.1339999999999995 -8.762 3.367 -9.373000000000001Q2.6 -9.984 2.132 -10.907Q1.664 -11.83 1.664 -13.234Q1.664 -14.924 2.483 -16.146Q3.302 -17.368 4.758 -18.005Q6.2139999999999995 -18.642 8.112 -18.642Q10.036 -18.642 11.635 -17.966Q13.234 -17.29 14.274 -16.12L11.622 -13.494Q10.79 -14.351999999999999 9.945 -14.767999999999999Q9.1 -15.184 8.033999999999999 -15.184Q6.968 -15.184 6.343999999999999 -14.780999999999999Q5.72 -14.378 5.72 -13.623999999999999Q5.72 -12.921999999999999 6.188 -12.492999999999999Q6.656 -12.064 7.423 -11.751999999999999Q8.19 -11.44 9.113 -11.128Q10.036 -10.815999999999999 10.946 -10.399999999999999Q11.856 -9.984 12.623 -9.347Q13.389999999999999 -8.709999999999999 13.857999999999999 -7.734999999999999Q14.325999999999999 -6.76 14.325999999999999 -5.33Q14.325999999999999 -2.7039999999999997 12.453999999999999 -1.2089999999999999Q10.581999999999999 0.286 7.279999999999999 0.286Z M25.246000000000002 0.0V-18.355999999999998H29.328000000000003V0.0ZM28.366 0.0V-3.536H38.428V0.0ZM28.366 -7.67V-11.075999999999999H37.518V-7.67ZM28.366 -14.846V-18.355999999999998H38.298V-14.846Z M52.675999999999995 -7.566V-10.581999999999999H56.55Q57.772 -10.581999999999999 58.435 -11.206Q59.098 -11.83 59.098 -12.895999999999999Q59.098 -13.883999999999999 58.44799999999999 -14.533999999999999Q57.797999999999995 -15.184 56.57599999999999 -15.184H52.675999999999995V-18.355999999999998H57.044Q58.864 -18.355999999999998 60.242 -17.666999999999998Q61.62 -16.977999999999998 62.39999999999999 -15.755999999999998Q63.17999999999999 -14.533999999999999 63.17999999999999 -12.947999999999999Q63.17999999999999 -11.336 62.39999999999999 -10.126999999999999Q61.62 -8.918 60.215999999999994 -8.241999999999999Q58.812 -7.566 56.913999999999994 -7.566ZM49.556 0.0V-18.355999999999998H53.638V0.0ZM59.53999999999999 0.0 53.81999999999999 -7.904 57.56399999999999 -8.918 64.376 0.0Z M80.548 0.0 73.476 -18.355999999999998H77.84400000000001L83.226 -3.51H81.432L86.892 -18.355999999999998H91.208L84.058 0.0Z M101.686 0.0V-18.355999999999998H105.768V0.0Z M126.334 0.286Q124.28 0.286 122.525 -0.42899999999999994Q120.77000000000001 -1.144 119.45700000000001 -2.444Q118.144 -3.7439999999999998 117.416 -5.473Q116.688 -7.202 116.688 -9.203999999999999Q116.688 -11.206 117.416 -12.934999999999999Q118.144 -14.664 119.44400000000002 -15.937999999999999Q120.74400000000001 -17.212 122.49900000000001 -17.927Q124.254 -18.642 126.308 -18.642Q128.49200000000002 -18.642 130.195 -17.939999999999998Q131.898 -17.238 133.172 -16.016L130.442 -13.26Q129.714 -14.04 128.687 -14.482Q127.66000000000001 -14.924 126.308 -14.924Q125.11200000000001 -14.924 124.11100000000002 -14.520999999999999Q123.11000000000001 -14.117999999999999 122.39500000000001 -13.363999999999999Q121.68 -12.61 121.27700000000002 -11.544Q120.87400000000001 -10.478 120.87400000000001 -9.203999999999999Q120.87400000000001 -7.904 121.27700000000002 -6.837999999999999Q121.68 -5.771999999999999 122.39500000000001 -5.018Q123.11000000000001 -4.264 124.11100000000002 -3.848Q125.11200000000001 -3.432 126.308 -3.432Q127.712 -3.432 128.752 -3.8739999999999997Q129.792 -4.316 130.54600000000002 -5.096L133.30200000000002 -2.34Q131.976 -1.1179999999999999 130.273 -0.4159999999999999Q128.57 0.286 126.334 0.286ZM125.11200000000001 5.59Q124.07200000000002 5.59 123.33100000000002 5.343Q122.59000000000002 5.096 121.86200000000001 4.654L123.08400000000002 3.042Q123.42200000000001 3.302 123.82500000000002 3.445Q124.22800000000001 3.5879999999999996 124.72200000000001 3.5879999999999996Q125.26800000000001 3.5879999999999996 125.50200000000001 3.4189999999999996Q125.73600000000002 3.25 125.73600000000002 3.016Q125.73600000000002 2.782 125.45000000000002 2.5999999999999996Q125.16400000000002 2.4179999999999997 124.56600000000002 2.4179999999999997H123.73400000000001L124.61800000000001 -0.33799999999999997H126.85400000000001L126.17800000000001 1.5599999999999998L125.034 0.65Q126.75000000000001 0.624 127.69900000000001 1.313Q128.64800000000002 2.002 128.64800000000002 3.1199999999999997Q128.64800000000002 4.16 127.68600000000002 4.875Q126.72400000000002 5.59 125.11200000000001 5.59Z M152.62 0.312Q150.54 0.312 148.785 -0.4159999999999999Q147.03 -1.144 145.704 -2.444Q144.37800000000001 -3.7439999999999998 143.65 -5.473Q142.922 -7.202 142.922 -9.203999999999999Q142.922 -11.232 143.65 -12.948Q144.37800000000001 -14.664 145.678 -15.951Q146.978 -17.238 148.733 -17.953Q150.488 -18.668 152.568 -18.668Q154.622 -18.668 156.377 -17.953Q158.132 -17.238 159.445 -15.951Q160.758 -14.664 161.486 -12.934999999999999Q162.214 -11.206 162.214 -9.177999999999999Q162.214 -7.175999999999999 161.486 -5.446999999999999Q160.758 -3.718 159.45800000000003 -2.431Q158.15800000000002 -1.144 156.40300000000002 -0.4159999999999999Q154.648 0.312 152.62 0.312ZM152.568 -3.4059999999999997Q154.20600000000002 -3.4059999999999997 155.441 -4.134Q156.676 -4.862 157.35199999999998 -6.175Q158.028 -7.4879999999999995 158.028 -9.203999999999999Q158.028 -10.504 157.63799999999998 -11.556999999999999Q157.248 -12.61 156.51999999999998 -13.376999999999999Q155.792 -14.144 154.791 -14.547Q153.79 -14.95 152.568 -14.95Q150.93 -14.95 149.695 -14.235Q148.46 -13.52 147.784 -12.233Q147.108 -10.946 147.108 -9.203999999999999Q147.108 -7.904 147.498 -6.837999999999999Q147.888 -5.771999999999999 148.603 -5.004999999999999Q149.318 -4.2379999999999995 150.332 -3.8219999999999996Q151.346 -3.4059999999999997 152.568 -3.4059999999999997Z M178.64600000000002 0.286Q176.38400000000001 0.286 174.75900000000001 -0.45499999999999996Q173.13400000000001 -1.196 171.782 -2.7039999999999997L174.43400000000003 -5.33Q175.318 -4.316 176.397 -3.7569999999999997Q177.476 -3.198 178.906 -3.198Q180.20600000000002 -3.198 180.92100000000002 -3.6659999999999995Q181.63600000000002 -4.1339999999999995 181.63600000000002 -4.966Q181.63600000000002 -5.72 181.168 -6.188Q180.70000000000002 -6.656 179.93300000000002 -6.994Q179.16600000000003 -7.332 178.24300000000002 -7.644Q177.32000000000002 -7.9559999999999995 176.41000000000003 -8.359Q175.5 -8.762 174.733 -9.373000000000001Q173.966 -9.984 173.498 -10.907Q173.03 -11.83 173.03 -13.234Q173.03 -14.924 173.849 -16.146Q174.668 -17.368 176.12400000000002 -18.005Q177.58 -18.642 179.478 -18.642Q181.40200000000002 -18.642 183.00100000000003 -17.966Q184.60000000000002 -17.29 185.64000000000001 -16.12L182.988 -13.494Q182.156 -14.351999999999999 181.311 -14.767999999999999Q180.466 -15.184 179.4 -15.184Q178.334 -15.184 177.71 -14.780999999999999Q177.086 -14.378 177.086 -13.623999999999999Q177.086 -12.921999999999999 177.55400000000003 -12.492999999999999Q178.02200000000002 -12.064 178.78900000000002 -11.751999999999999Q179.556 -11.44 180.479 -11.128Q181.40200000000002 -10.815999999999999 182.312 -10.399999999999999Q183.222 -9.984 183.989 -9.347Q184.756 -8.709999999999999 185.224 -7.734999999999999Q185.692 -6.76 185.692 -5.33Q185.692 -2.7039999999999997 183.82 -1.2089999999999999Q181.948 0.286 178.64600000000002 0.286Z" fill="#3fe0a0" transform="translate(141,128)"/></svg></div>
+<a class="pill" id="phoneTop" href="#">WhatsApp</a>
+</div>
+<h1 class="hin" style="animation-delay:.15s">Montagem de móveis com o valor na hora</h1>
+<p class="lead hin" style="animation-delay:.28s">Atendemos a Zona Sul de São Paulo. Escolha o móvel aqui embaixo e o preço aparece na hora. Depois é só mandar o pedido pelo WhatsApp.</p>
+<div class="trust hin" style="animation-delay:.36s"><img src="img/antolin.jpg" alt="Antolin, montador da Nivo Serviços" width="48" height="48"><div><b>Antolin, seu montador</b><span>Mais de 3 anos montando móveis · ★ 5,0 no GetNinjas</span></div></div>
+<ul class="perks hin" style="animation-delay:.4s"><li>Paga só no final</li><li>Não precisa criar conta</li><li>Sem taxa escondida</li></ul>
+
+<div class="tool hin" id="orcamento" style="animation-delay:.42s">
+<div class="steps">
+<section class="panel" id="s1">
+<h3><span class="num">1</span>Qual móvel vamos montar?</h3>
+<div class="link" hidden>
+<label for="url">Comprou pela internet? Cole aqui o link do móvel</label>
+<p class="hint fh">Abra o móvel no app ou site da loja, toque em "Compartilhar" e depois em "Copiar". Volte aqui e cole.</p>
+<input id="url" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="https://...">
+<button type="button" class="btn" id="urlGo">Adicionar</button>
+<div class="found no" id="found" role="status"></div>
+<div id="nameBox" class="nameBox" hidden style="grid-column:1/-1"><label for="lname">Esse link não mostra o nome do móvel. Escreva o nome que aparece no anúncio:</label><input id="lname" autocomplete="off" placeholder="Ex.: guarda-roupa casal 6 portas"><div class="nbtn"><button type="button" class="btn" id="lgo">Ver o preço</button><button type="button" class="ghost2" id="lskip">Prefiro mandar print</button></div></div>
+<div id="volBox" hidden style="grid-column:1/-1"><label for="vol">Quantas caixas tem o <span id="volLbl"></span>? <span class="opt">(se souber)</span></label><p class="hint fh">Olhe a etiqueta da caixa. "Volume 1 de 6" quer dizer 6 caixas.</p><input id="vol" type="number" min="1" max="60" inputmode="numeric" placeholder="Ex.: 8"></div>
+</div>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Procure: guarda-roupa, cama, rack..." aria-label="Procurar móvel"></div>
+<div class="filt"><select id="fp" aria-label="Filtrar por preço"><option value="">Qualquer preço</option><option value="0-100">Até R$ 100</option><option value="101-200">R$ 100 a R$ 200</option><option value="201-9999">Mais de R$ 200</option></select><select id="fo" aria-label="Ordenar"><option value="">Ordem normal</option><option value="asc">Mais barato primeiro</option><option value="desc">Mais caro primeiro</option></select></div>
+<p class="hint">Escreva o nome do móvel ou toque em um cômodo. Depois toque em "Adicionar".</p>
+<div class="chips" id="cats" role="group" aria-label="Categorias"></div>
+<div id="shelves"></div>
+</section>
+
+<section class="panel" id="s2">
+<h3><span class="num">2</span>Fotos <span style="font-weight:400;color:var(--soft);font-size:15px">(se quiser)</span></h3>
+<p class="hint">Pode mandar foto da caixa, do anúncio ou do lugar onde o móvel vai ficar. Elas vão junto com o pedido.</p>
+<label class="upload" for="pics"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 8"/></svg>Adicionar fotos da galeria<input id="pics" type="file" accept="image/*" multiple></label>
+<div class="photos" id="photos"></div>
+</section>
+
+<section class="panel" id="s3">
+<h3><span class="num">3</span>Onde e quando?</h3>
+<div class="form">
+<div><label for="cep">CEP de onde vai ser a montagem</label><p class="hint fh">Digite o CEP e o endereço aparece sozinho.</p>
+<div class="cepRow"><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"><a class="hint" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Não sei o CEP</a></div>
+<div class="addr" id="addr" role="status"></div></div>
+<div class="two" id="addrBox" hidden>
+<div><label for="num">Número da casa ou prédio</label><input id="num" inputmode="numeric" autocomplete="address-line2" placeholder="Ex.: 120"></div>
+<div><label for="comp">Complemento <span class="opt">(opcional)</span></label><input id="comp" autocomplete="off" placeholder="Apto, bloco, casa 2"></div>
+</div>
+<div><label>Quando</label><p class="hint fh">Segunda a sexta, das 8h às 18h. Sábado, das 8h às 14h. Domingo fechado. Para hoje, só se tiver horário livre, e custa R$ 40 a mais.</p><div class="seg" id="quando"><button type="button" class="chip" data-v="hoje">Hoje<small>+ R$ 40</small></button><button type="button" class="chip" data-v="amanha" aria-pressed="true">Amanhã</button><button type="button" class="chip" data-v="data">Outro dia</button></div></div>
+<div id="dataBox" hidden><label for="data">Data</label><input type="date" id="data"></div>
+<p class="qwarn" id="qWarn" hidden></p>
+<div><label>Período</label><p class="hint fh" id="turnoHint">É a sua preferência. O horário certo a gente confirma pelo WhatsApp, conforme a agenda.</p><div class="seg" id="turno"><button type="button" class="chip" data-v="Manhã" aria-pressed="true">Manhã<small>a partir das 8h</small></button><button type="button" class="chip" data-v="Tarde">Tarde<small>a partir das 13h</small></button><button type="button" class="chip" data-v="Tanto faz">Tanto faz<small>vocês escolhem</small></button></div><p class="dia" id="diaTodo" hidden>Dia todo: começamos às 8h. Serviço grande ocupa o dia inteiro do montador.</p></div>
+<div class="line2"><div><strong>Prender na parede</strong><p class="hint" style="margin:0">Quantas coisas vão ser presas na parede? Ex.: armário de cima da cozinha, painel de TV, prateleira. R$ 30 cada.</p></div><div class="mini"><button type="button" id="fxm" aria-label="Menos pontos">−</button><span id="fx">0</span><button type="button" id="fxp" aria-label="Mais pontos">+</button></div></div>
+<div class="line2"><div><strong>Tem espelho ou vidro?</strong><p class="hint" style="margin:0">Quantos móveis têm espelho ou vidro? R$ 50 cada, porque quebra fácil.</p></div><div class="mini"><button type="button" id="vdm" aria-label="Menos móveis com vidro">−</button><span id="vd">0</span><button type="button" id="vdp" aria-label="Mais móveis com vidro">+</button></div></div>
+<div id="liftBox" hidden><label>Tem alguém para ajudar a levantar?</label><p class="hint fh">Móvel grande precisa de 2 pessoas para ficar em pé. Pode ser alguém da casa. Se não tiver, levamos um ajudante: R$ 180 no primeiro dia e R$ 90 em cada dia a mais.</p><div class="seg" id="lift"><button type="button" class="chip" data-v="sim" aria-pressed="true">Alguém da casa<small>sem custo</small></button><button type="button" class="chip" data-v="nao">Ajudante<small>+ R$ 180</small></button></div></div>
+<div class="two">
+<div><label for="andar">Como é o lugar?</label><select id="andar"><option>Casa ou térreo</option><option>Prédio com elevador</option><option>Prédio só com escada</option></select></div>
+<div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" autocapitalize="words" placeholder="Como podemos te chamar"></div>
+</div>
+<div><label for="obs">Quer avisar alguma coisa? <span class="opt">(se quiser)</span></label><textarea id="obs" placeholder="Ex.: a parede é de gesso, o móvel já está aberto, a portaria fecha às 18h"></textarea></div>
+</div>
+</section>
+</div>
+
+<aside class="tag" aria-live="polite">
+<div class="hole"></div>
+<div>Quanto vai custar (estimado)</div>
+<div class="total" id="total">R$ 0</div>
+<div class="time" id="time">Escolha pelo menos um móvel</div>
+<ul class="lines" id="lines"></ul>
+<div id="moreBox" hidden><button type="button" class="more" id="more">+ Colocar outro móvel</button></div>
+<div class="ups" id="ups" hidden><b id="upsT"></b><p>Seu pedido é pequeno para a sua região. Você pode colocar mais coisas e o preço não muda até esse valor.</p><div class="upsb"><button type="button" class="chip" data-u="fx">+ Fixar na parede</button><button type="button" class="chip" data-u="dout">+ Desmontar um móvel</button><button type="button" class="chip" data-u="mais">+ Montar outro móvel</button></div></div>
+<p class="note" id="notes"></p>
+<button type="button" class="go" id="send"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.6-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Enviar pedido no WhatsApp</button>
+<p class="err" id="err" role="alert"></p>
+<button type="button" class="ghost" id="copy">Copiar pedido</button>
+<p class="hint" style="color:inherit;opacity:.75;margin-top:10px">Prefere falar direto? WhatsApp <span id="phoneTxt" style="white-space:nowrap"></span></p>
+</aside>
+</div>
+</div>
+</header>
+
+<div class="mob"><button type="button" class="mobsum" id="mobsum" aria-label="Ver resumo do pedido"><small id="mcount">Nenhum móvel</small><strong id="mtotal">R$ 0</strong><span class="ver">Ver resumo ›</span></button><button type="button" class="go" id="msend">Enviar pedido</button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-label="Enviar fotos"><div class="wrap"><strong style="font-size:18px">Agora envie as fotos</strong><p>A mensagem foi aberta no WhatsApp. Pra mandar as fotos na mesma conversa, toque abaixo e escolha <b class="brand">Nivo Serviços</b>.</p><button type="button" class="go" id="sharePics">Enviar as fotos</button><button type="button" class="btn" id="closeSheet" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Já enviei</button></div></div>
+
+<section id="como" class="band">
+<div class="wrap">
+<h2>Como funciona</h2>
+<div class="how">
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="26" rx="3" fill="#1d3cff"/><path d="M12 18h16M12 24h10" stroke="#0c0f1a" stroke-width="3" stroke-linecap="round"/></svg><h3>1. Escolha o móvel</h3><p>Toque no móvel ou cole o link da loja. O preço aparece na hora.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#3fe0a0"/><path d="M13 20l5 5 9-10" stroke="#0c0f1a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><h3>2. Mande pelo WhatsApp</h3><p>O pedido chega pronto para a gente. Respondemos confirmando o dia e a hora.</p></div>
+<div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="16" width="20" height="8" rx="2" fill="#0c0f1a"/><rect x="26" y="18" width="8" height="4" fill="#1d3cff"/><rect x="12" y="24" width="7" height="10" rx="2" fill="#3fe0a0"/></svg><h3>3. Móvel montado</h3><p>O montador vai no dia marcado, monta e deixa tudo organizado.</p></div>
+</div>
+</div>
+</section>
+
+<section id="trabalhos" class="band kr">
+<div class="wrap">
+<h2>Serviços feitos por nós</h2>
+<div class="work">
+<div class="vid"><video src="montagem.mp4" poster="img/video-capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Montagem de um guarda-roupa de portas de correr, do começo ao fim"></video><p class="hint">Guarda-roupa de portas de correr, do começo ao fim.</p></div>
+<div class="gal" id="gal">
+<figure><img src="img/guarda-roupa-correr.jpg" alt="Guarda-roupa de portas de correr com espelho montado" loading="lazy" width="810" height="1080"><figcaption>Guarda-roupa de portas de correr com espelho</figcaption></figure>
+<figure><img src="img/cozinha-completa.jpg" alt="Cozinha completa com armários aéreos e balcões montados" loading="lazy" width="810" height="1080"><figcaption>Cozinha completa, aéreos e balcões</figcaption></figure>
+<figure><img src="img/aereo-pistao.jpg" alt="Armário aéreo com porta basculante e pistão" loading="lazy" width="810" height="1080"><figcaption>Aéreo com porta basculante regulada</figcaption></figure>
+<figure><img src="img/balcao-gavetas.jpg" alt="Balcão de cozinha com gaveteiro montado" loading="lazy" width="810" height="1080"><figcaption>Balcão e gaveteiro alinhados</figcaption></figure>
+<figure><img src="img/buffet-branco.jpg" alt="Buffet branco montado na sala" loading="lazy" width="1080" height="810"><figcaption>Buffet de 4 portas na sala</figcaption></figure>
+<figure><img src="img/guarda-roupa-estrutura.jpg" alt="Estrutura de guarda-roupa grande em montagem" loading="lazy" width="1080" height="810"><figcaption>Guarda-roupa grande em montagem</figcaption></figure>
+<figure><img src="img/rack-montagem.jpg" alt="Rack em montagem sobre papelão" loading="lazy" width="810" height="1080"><figcaption>Piso sempre protegido</figcaption></figure>
+<figure><img src="img/pecas-caixa.jpg" alt="Peças do móvel conferidas antes da montagem" loading="lazy" width="1080" height="810"><figcaption>Peças conferidas antes de começar</figcaption></figure>
+</div>
+</div>
+<div class="navg"><button type="button" id="gp" aria-label="Foto anterior">‹</button><button type="button" id="gn" aria-label="Próxima foto">›</button><div class="dots" id="dots" aria-hidden="true"></div></div>
+</div>
+</section>
+
+<section id="quem" class="band">
+<div class="wrap who">
+<img src="img/antolin.jpg" alt="Antolin, montador da Nivo Serviços" loading="lazy" width="720" height="720">
+<div>
+<h2>Quem vai montar</h2>
+<p class="lead2">Sou o Antolin. Monto móveis há mais de 3 anos em São Paulo. Eu mesmo vou até a sua casa, confiro as peças antes de começar e deixo tudo organizado no final.</p>
+<div class="rev"><div class="stars" aria-label="5 estrelas">★★★★★</div><p>“Ótimo profissional”</p><small>Alexandre, cliente · avaliação no GetNinjas</small></div>
+<p class="hint">Nota 5,0 nas avaliações do GetNinjas.</p>
+</div>
+</div>
+</section>
+
+<section id="combinados" class="band">
+<div class="wrap">
+<h2>Combinados</h2>
+<div class="cols">
+<div><h3>Já está no valor</h3><ul class="list yes"><li>Montagem completa, seguindo o manual do fabricante</li><li>Ferramentas, buchas e parafusos de fixação</li><li>Piso protegido com papelão durante o serviço</li><li>Regulagem das portas no dia da montagem</li><li>Embalagens juntadas num canto no final</li></ul></div>
+<div><h3>Combinado à parte</h3><ul class="list sep"><li>Peças faltando ou com defeito vêm da loja; a volta para terminar é uma nova visita</li><li>Ajustes depois do serviço entregue são uma nova visita</li><li>Piso desnivelado ou peça empenada podem limitar o acabamento</li><li>Mudar o móvel de lugar depois de montado</li><li>Descarte das embalagens fora do imóvel</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band kr">
+<div class="wrap cols" style="margin-top:0">
+<div><h2>Antes do montador chegar</h2><ul class="list yes"><li>Deixe as caixas no cômodo onde o móvel vai ficar</li><li>Libere o espaço do chão e da parede</li><li>Confira se chegaram todas as caixas do pedido</li><li>Avise a portaria, se for prédio</li><li>Tenha uma tomada livre por perto</li></ul></div>
+<div><h2>Bairros atendidos</h2><div class="areas" id="areas"></div><p class="hint" style="margin-top:12px">Atendemos também outras regiões. O deslocamento é calculado pelo CEP no pedido.</p></div>
+</div>
+</section>
+
+<section id="duvidas" class="band">
+<div class="wrap">
+<h2>Perguntas frequentes</h2>
+<div style="margin-top:14px">
+<details><summary>Dá pra montar no mesmo dia?</summary><p>Se tiver horário livre, sim. Para o mesmo dia, custa R$ 40 a mais.</p></details>
+<details><summary>O valor do site é o valor final?</summary><p>É uma estimativa. Antes de marcar o dia, a gente confirma o valor certo pelo WhatsApp. Com 3 móveis ou mais, você ganha 10% de desconto.</p></details>
+<details><summary>Não achei o meu móvel na lista. E agora?</summary><p>Toque em "Não achei", adicione "Outro móvel" e mande uma foto. A gente responde com o preço.</p></details>
+<details><summary>Como é o pagamento?</summary><p>Pix ou dinheiro, ao final do serviço.</p></details>
+<details><summary>Tem valor mínimo?</summary><p>Só quando o pedido é pequeno. Aí aparece uma "taxa de visita". Se você colocar mais móveis, essa taxa diminui ou some.</p></details>
+<details><summary>Quanto custa uma nova visita?</summary><p>Para ajustes depois do serviço entregue, a visita é R$ 60. Se faltar peça, a volta para terminar é combinada pelo WhatsApp.</p></details>
+<details><summary>E se faltar peça no móvel?</summary><p>A gente confere as peças antes de começar. Se faltar alguma, montamos o que der e você pede a peça para a loja. A volta para terminar é cobrada à parte.</p></details>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap"><strong class="brand">Nivo Serviços</strong><span>Montagem de móveis · Zona Sul de São Paulo · Seg a sex, 8h às 18h · Sáb, 8h às 14h · WhatsApp (11) 93745-7836</span><a class="pill" href="#orcamento">Fazer orçamento</a></div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+document.documentElement.classList.add("js");
+{
+const CONFIG={nome:"Nivo Serviços",whatsapp:"5511937457836",minimo:120,combo:.1,fixacao:30,hoje:40,ajudante:180,ajudanteExtra:90,vidro:50,longe:20,maxFotos:6,base:{lat:-23.8318,lon:-46.8114},kmLivre:20,porKm:1.5,porModulo:110,linkApi:"",kmMax:70,fator:1.35};
+const CATS=[["quarto","Quarto"],["sala","Sala"],["cozinha","Cozinha"],["escritorio","Escritório"],["infantil","Infantil"],["banheiro","Banheiro"],["lavanderia","Lavanderia"],["externa","Área externa"],["desmontar","Desmontagem"],["outro","Não achei"]];
+const R=[
+["gr2","quarto","Guarda-roupa 2 portas",1.5,"gr",2],["gr3","quarto","Guarda-roupa 3 portas",2,"gr",3],["gr4","quarto","Guarda-roupa 4 portas",3,"gr",4],["gr5","quarto","Guarda-roupa 5 portas",3.5,"gr",5],["gr6","quarto","Guarda-roupa 6 portas",4,"gr",6,"g"],["gr8","quarto","Guarda-roupa 8 portas",5.5,"gr",8,"g"],["gr10","quarto","Guarda-roupa 10 portas",7,"gr",10,"g"],["gr12","quarto","Guarda-roupa 12 portas",9,"gr",12,"g"],["gr14","quarto","Guarda-roupa 14 portas ou mais",11,"gr",12,"g"],["grl","quarto","Guarda-roupa de canto (em L)",9,"gr",10,"g"],["grc2","quarto","Guarda-roupa 2 portas de correr",4,"grc",2,"g"],["grc3","quarto","Guarda-roupa 3 portas de correr",5,"grc",3,"g"],["grcg","quarto","Guarda-roupa de correr acima de 2,5 m",7,"grc",3,"g"],["qmod","quarto","Quarto modulado (por peça)",1,"closet",0,"g"],["closet","quarto","Closet modulado (por módulo)",2,"closet"],
+["cama","quarto","Cama de casal ou solteiro",1.5,"cama"],["camabox","quarto","Cama box com cabeceira",1,"cama",1],["camabau","quarto","Cama com baú",2,"bau"],["camagav","quarto","Cama com gavetas",2,"camag"],["cab","quarto","Cabeceira de parede",1,"cab"],["painelcab","quarto","Painel de cabeceira com criados",2,"cab",2],["com4","quarto","Cômoda até 5 gavetas",1.5,"comoda",4],["com6","quarto","Cômoda 6 gavetas ou mais",2,"comoda",6],["criado","quarto","Criado-mudo",.5,"criado",0,"p",30],["sapat","quarto","Sapateira",1,"sapat"],["pent","quarto","Penteadeira com espelho",1.5,"pent"],["espelho","quarto","Espelho de parede ou chão",.5,"espelho"],["bau","quarto","Baú",1,"bau",1],["arara","quarto","Arara ou cabideiro",.5,"arara",0,"p",40],
+["rack","sala","Rack até 1,40 m",1,"rack"],["rackg","sala","Rack acima de 1,40 m",1.5,"rack",1],["painel","sala","Painel de TV até 1,80 m",2,"painel"],["painelg","sala","Painel de TV acima de 1,80 m",3,"painel",1],["home","sala","Home (rack com painel)",3.5,"painel",2],["estante","sala","Estante até 1,20 m",1,"estante"],["estliv","sala","Estante de livros grande",2,"estante",1],["mcentro","sala","Mesa de centro",.5,"mcentro"],["mlat","sala","Mesa lateral",.5,"mcentro",1,"p",30],["apar","sala","Aparador",1,"rack",2],["buffet","sala","Buffet até 1,60 m",2,"comoda",3],["buffetg","sala","Buffet acima de 1,60 m",2.5,"comoda",3],["crist","sala","Cristaleira (com vidro)",2,"multi",1],["mj4","sala","Mesa de jantar 4 lugares",1,"mesa"],["mj6","sala","Mesa de jantar 6 lugares ou mais",1.5,"mesa",1],["cad","sala","Cadeira",.25,"cadeira",0,"p",20],["sofa","sala","Sofá-cama ou sofá retrátil",1,"sofa"],["nicho","sala","Nicho de parede",.5,"nicho"],["prat","sala","Prateleira de parede",.5,"prat",0,"p",30],
+["aereo","cozinha","Armário aéreo (por módulo)",1,"aereo"],["balcao","cozinha","Balcão ou gabinete de pia até 1,20 m",1,"balcao"],["balcaom","cozinha","Balcão ou gabinete de pia de 1,20 a 1,80 m",1.5,"balcao"],["balcaog","cozinha","Balcão ou gabinete de pia acima de 1,80 m",2,"balcao",1],["cooktop","cozinha","Balcão de cooktop",1.5,"balcao",1],["multi","cozinha","Armário multiuso até 2 portas",1.5,"multi"],["multig","cozinha","Armário multiuso 3 portas ou mais",2,"multi",1],["panel","cozinha","Paneleiro",2,"panel"],["torre","cozinha","Torre quente (forno)",2,"panel",1],["cozmod","cozinha","Cozinha modulada (por módulo)",1.5,"aereo",1],["cozkit","cozinha","Cozinha compacta completa",6,"coz",0,"g"],["cafe","cozinha","Cantinho do café ou fruteira",1,"estante",2],["mcoz","cozinha","Mesa de cozinha",1,"mesa"],["banq","cozinha","Banqueta",.25,"cadeira",1,"p",20],
+["esc","escritorio","Escrivaninha simples",1,"esc"],["esc2","escritorio","Escrivaninha com estante",2,"esc",1],["escl","escritorio","Escrivaninha em L",2,"esc",2],["mpc","escritorio","Mesa para computador",1,"esc"],["mgamer","escritorio","Mesa gamer",1,"esc",3],["gav","escritorio","Gaveteiro",1,"comoda",3],["armesc","escritorio","Armário de escritório",1.5,"multi"],["estesc","escritorio","Estante de escritório",1.5,"estante"],["cesc","escritorio","Cadeira de escritório",.5,"cadeira",2,"p",30],["cgamer","escritorio","Cadeira gamer",.75,"cadeira",2,"p",40],
+["berco","infantil","Berço",1.5,"berco"],["bercom","infantil","Berço com cômoda acoplada",2.5,"berco",1],["troc","infantil","Cômoda com trocador",1.5,"comoda",4],["grinf","infantil","Guarda-roupa infantil",2,"gr",3],["caminf","infantil","Cama infantil ou montessoriana",1,"cama"],["bel","infantil","Beliche",2,"bel"],["tre","infantil","Treliche",3,"bel",1],["bicama","infantil","Bicama",1.5,"camag"],["escinf","infantil","Escrivaninha infantil",1,"esc"],
+["gabban","banheiro","Gabinete de banheiro até 80 cm",1,"gabban"],["gabbang","banheiro","Gabinete de banheiro acima de 80 cm",1.5,"gabban",1],["espelh","banheiro","Espelheira",1,"espelho",1],["armban","banheiro","Armário sobre o vaso",1,"multi",2],["torban","banheiro","Torre de banheiro",1,"panel"],
+["lav","lavanderia","Armário de lavanderia",1.5,"multi"],["tanque","lavanderia","Gabinete de tanque",1,"gabban",1],["lavaereo","lavanderia","Aéreo de lavanderia",1,"aereo"],
+["mext","externa","Mesa de área externa",1,"mesa"],["cext","externa","Cadeira de área externa",.25,"cadeira",1,"p",20],["armext","externa","Armário de resina",1,"multi"],["bjard","externa","Banco de jardim",1,"sofa",1],
+["dgr4","desmontar","Desmontar guarda-roupa até 4 portas",1,"desm",0,"n",110],["dgr6","desmontar","Desmontar guarda-roupa 6 portas ou mais",1.5,"desm",0,"n",150],["dcama","desmontar","Desmontar cama",.5,"desm",0,"n",60],["dout","desmontar","Desmontar outro móvel",.5,"desm",0,"n",60],
+["outro","outro","Outro móvel (vou mandar foto)",0,"outro",0,"o",0]
+];
+const ITEMS=R.map(([id,cat,nome,h,k,n,tipo,p])=>({id,cat,nome,h,k,n:n||0,tipo:tipo||"n",preco:p!==undefined?p:Math.round((50*h+60)/10)*10}));
+const MKT={gr2:160,gr3:160,gr4:200,gr5:240,gr6:290,gr8:400,gr10:500,gr12:600,gr14:750,grl:650,grcg:420,qmod:110,grc2:260,grc3:320,closet:150,cama:130,camabox:130,camabau:200,camagav:200,cab:100,painelcab:180,com4:120,com6:150,criado:70,sapat:110,pent:180,espelho:130,bau:100,arara:60,
+rack:120,rackg:150,painel:170,painelg:230,home:300,estante:120,estliv:180,mcentro:90,mlat:60,apar:120,buffet:170,crist:230,mj4:130,mj6:170,cad:40,sofa:120,nicho:80,prat:50,
+aereo:110,balcao:120,balcaom:170,balcaog:230,multig:210,buffetg:220,gabbang:150,cooktop:150,multi:150,panel:170,torre:180,cozmod:140,cozkit:550,cafe:110,mcoz:110,banq:40,
+esc:110,esc2:170,escl:180,mpc:110,mgamer:130,gav:100,armesc:150,estesc:140,cesc:50,cgamer:70,
+berco:150,bercom:230,troc:140,grinf:180,caminf:120,bel:180,tre:250,bicama:160,escinf:110,
+gabban:110,espelh:150,armban:100,torban:100,lav:150,tanque:110,lavaereo:110,mext:110,cext:40,armext:110,bjard:110,dgr4:110,dgr6:160,dcama:80,dout:80,outro:0};
+ITEMS.forEach(i=>{if(i.id in MKT)i.preco=MKT[i.id]});
+const minimo=km=>!km?0:km<=20?80:km<=40?160:200;
+const wardPrice=n=>n<=3?160:n===4?200:n===5?240:n===6?290:n===7?340:n<=12?400+50*(n-8):600+50*(n-12);
+const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));let linkN=0;
+const PERTO=["Parelheiros","Grajaú","Cidade Dutra","Socorro","Interlagos","Jardim Ângela","Jardim São Luís","Capão Redondo","Campo Limpo","Vila Andrade","Cidade Ademar","Pedreira","Itapecerica da Serra","Embu das Artes","Taboão da Serra"];
+const LONGE=["Santo Amaro","Campo Grande","Campo Belo","Jabaquara","Saúde","Cursino","Sacomã","Ipiranga","Vila Mariana","Moema"];
+const $=id=>document.getElementById(id);
+const brl=v=>(v<0?"− ":"")+"R$ "+Math.abs(Math.round(v)).toLocaleString("pt-BR");
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const qty={},st={cat:"quarto",q:"",fx:0,quando:"amanha",turno:"Manhã",lift:"sim",vd:0,fp:"",fo:""};let fotos=[];
+const code="NV-"+Math.floor(1000+Math.random()*9000);
+
+const W="var(--ic1)",K="var(--ic2)";
+const r=(x,y,w,h,f=W)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${f}" stroke="${K}" stroke-width="2"/>`;
+const l=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`;
+const doors=(x,y,w,h,n)=>{let s=r(x,y,w,h);const dw=w/n;for(let i=1;i<n;i++)s+=l(x+dw*i,y,x+dw*i,y+h);for(let i=0;i<n;i++){const hx=i%2?x+dw*i+4:x+dw*(i+1)-4;s+=l(hx,y+h/2-4,hx,y+h/2+4)}return s};
+const drawers=(x,y,w,h,n)=>{let s=r(x,y,w,h);const dh=h/n;for(let i=1;i<n;i++)s+=l(x,y+dh*i,x+w,y+dh*i);for(let i=0;i<n;i++)s+=l(x+w/2-5,y+dh*i+dh/2,x+w/2+5,y+dh*i+dh/2);return s};
+const legs=(x,y,w,h=8)=>l(x+3,y,x+3,y+h)+l(x+w-3,y,x+w-3,y+h);
+function ico(k,n){
+let s="";
+switch(k){
+case"gr":{const w=Math.min(28+n*7,96);s=doors(60-w/2,6,w,52,n);break}
+case"grc":{const w=60+n*8;s=r(60-w/2,6,w,52)+r(60-w/2+4,10,w/2,44,"var(--glass)")+r(60,10,w/2-4,44);break}
+case"closet":s=r(30,6,60,52)+l(50,6,50,58)+l(70,6,70,58)+l(30,20,50,20)+l(72,18,88,18)+l(52,30,68,30);break;
+case"cama":s=r(18,30,84,14)+r(18,14,12,30)+(n?r(18,44,84,8,K):legs(18,44,84,8));break;
+case"camag":s=r(18,26,84,12)+r(18,38,84,18)+l(60,38,60,56)+l(36,47,44,47)+l(76,47,84,47)+r(18,12,12,26);break;
+case"bau":s=n?r(30,22,60,32)+l(30,32,90,32)+l(56,40,64,40):r(18,24,84,12)+r(18,36,84,18)+r(18,10,12,26)+l(56,45,64,45);break;
+case"cab":s=r(20,10,80,26)+l(40,10,40,36)+l(60,10,60,36)+l(80,10,80,36)+(n?drawers(8,36,18,20,2)+drawers(94,36,18,20,2):"");break;
+case"comoda":s=drawers(30,10,60,42,n||4)+legs(30,52,60,6);break;
+case"criado":s=drawers(44,18,32,32,2)+legs(44,50,32,7);break;
+case"sapat":s=r(36,8,48,50)+l(36,20,84,26)+l(36,34,84,40)+l(36,48,84,54);break;
+case"pent":s=r(46,4,28,22,"var(--glass)")+r(22,28,76,12)+drawers(22,40,20,16,2)+legs(78,40,20,16);break;
+case"espelho":s=n?r(36,8,48,34)+l(60,8,60,42)+r(40,12,16,26,"var(--glass)"):r(44,4,32,54,"var(--glass)")+l(52,14,60,8);break;
+case"arara":s=l(36,10,84,10)+l(40,10,40,56)+l(80,10,80,56)+l(34,56,46,56)+l(74,56,86,56)+r(48,14,10,24)+r(62,14,10,30);break;
+case"rack":s=n===2?r(18,24,84,10)+legs(18,34,84,22):r(n?8:20,30,n?104:80,20)+l(60,30,60,50)+legs(n?8:20,50,n?104:80,6);break;
+case"painel":s=r(n?14:26,4,n?92:68,48)+r(n?34:40,12,n?52:40,26,K)+(n===2?r(14,52,92,8):l(30,52,90,52));break;
+case"estante":s=n===2?r(30,10,60,46)+l(30,26,90,26)+l(30,40,90,40)+r(40,16,10,10,K):r(n?20:34,4,n?80:52,54)+l(n?20:34,18,n?100:86,18)+l(n?20:34,32,n?100:86,32)+l(n?20:34,46,n?100:86,46)+(n?l(60,4,60,58):"");break;
+case"mcentro":s=n?r(46,24,28,8)+legs(46,32,28,22):r(26,30,68,8)+legs(26,38,68,14);break;
+case"mesa":s=r(14,24,92,7)+legs(14,31,92,26)+(n?l(60,31,60,57):"");break;
+case"cadeira":s=n===2?r(46,6,26,28)+r(42,34,34,8)+l(59,42,59,52)+l(48,56,70,56):r(48,8,6,30)+r(48,32,28,6)+l(51,38,51,56)+l(73,38,73,56)+(n?l(44,46,80,46):"");break;
+case"sofa":s=n?r(24,26,72,8)+legs(24,34,72,18)+l(24,26,24,12):r(14,28,92,18)+r(14,18,14,28)+r(92,18,14,28)+r(28,22,64,10);break;
+case"nicho":s=r(40,12,40,40)+r(46,18,28,28,"var(--bg)");break;
+case"prat":s=r(26,24,68,6)+l(34,30,40,38)+l(86,30,80,38)+r(36,14,8,10,K);break;
+case"aereo":s=(n?doors(20,24,80,32,2):doors(24,10,72,30,2))+(n?"":l(14,52,106,52));break;
+case"balcao":s=r(16,14,88,6,K)+doors(20,20,80,34,n?2:3)+(n?r(28,8,30,6,K):r(66,10,22,4,"var(--bg)"));break;
+case"multi":s=doors(n===2?44:38,n===2?16:4,n===2?32:44,n===2?32:54,2)+(n===1?l(38,26,82,26):"");break;
+case"panel":s=r(44,4,32,54)+(n?r(48,24,24,16,K):l(44,22,76,22)+l(44,40,76,40));break;
+case"coz":s=doors(10,6,60,18,3)+r(10,30,100,5,K)+doors(10,35,60,22,3)+r(76,6,34,51)+r(80,30,26,14,K);break;
+case"esc":s=r(14,22,92,7)+(n===1?r(14,4,28,18)+l(14,13,42,13):"")+(n===2?r(14,29,30,28)+r(88,29,18,28):r(80,29,26,28)+l(80,43,106,43)+l(14,29,14,57))+(n===3?r(40,8,40,12,K):"");break;
+case"berco":s=r(22,12,(n?54:76),40)+Array.from({length:n?5:7},(_,i)=>l(30+i*(n?10:10),14,30+i*(n?10:10),50)).join("")+legs(22,52,n?54:76,6)+(n?drawers(78,22,28,36,3):"");break;
+case"bel":s=r(26,4,6,54)+r(88,4,6,54)+r(26,18,68,8)+r(26,44,68,8)+(n?r(26,31,68,6):"")+l(80,26,80,44)+l(88,30,80,30);break;
+case"gabban":s=(n?r(30,8,60,10,"var(--glass)"):r(36,4,48,10,"var(--bg)"))+doors(30,18,60,36,2);break;
+case"desm":s=r(24,30,40,24)+r(56,20,40,8)+l(70,10,96,36)+l(86,8,98,20);break;
+default:s=r(34,10,52,44)+`<text x="60" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="${K}">?</text>`;
+}
+return `<svg viewBox="0 0 120 62" aria-hidden="true">${s}</svg>`;
+}
+
+const RULES=[
+[/(guarda.?roupa|roupeiro)/,t=>{if(/correr/.test(t))return/3 portas/.test(t)?"grc3":"grc2";const m=t.match(/(\d+)\s*portas?/);const n=m?+m[1]:4;if(/infantil|bebe/.test(t))return"grinf";return n<=2?"gr2":n===3?"gr3":n===4?"gr4":n===5?"gr5":n<=7?"gr6":n<=9?"gr8":"gr10"}],
+[/treliche/,"tre"],[/beliche/,"bel"],[/bicama|cama auxiliar/,"bicama"],[/berco/,t=>/comoda/.test(t)?"bercom":"berco"],[/trocador/,"troc"],
+[/cama/,t=>/bau/.test(t)?"camabau":/gaveta/.test(t)?"camagav":/montessori|infantil/.test(t)?"caminf":/box/.test(t)?"camabox":"cama"],
+[/penteadeira/,"pent"],[/comoda/,t=>{const m=t.match(/(\d+)\s*gavetas?/);return m&&+m[1]>=6?"com6":"com4"}],[/criado|mesa de cabeceira/,"criado"],[/sapateira/,"sapat"],[/painel.*cabeceira|cabeceira.*criado/,"painelcab"],[/cabeceira/,"cab"],[/closet/,"closet"],[/arara|cabideiro/,"arara"],[/espelheira/,"espelh"],[/espelho/,"espelho"],
+[/painel/,t=>/\b(1[ ,.]?[89]\d?|2[ ,.]?\d+)\s*m\b|\b(180|200|220)\s*cm/.test(t)?"painelg":"painel"],[/rack/,t=>/\b(1[ ,.]?[5-9]\d?|2[ ,.]?\d+)\s*m\b|\b(160|180|200)\s*cm/.test(t)?"rackg":"rack"],[/buffet/,"buffet"],[/aparador/,"apar"],[/cristaleira/,"crist"],[/estante/,t=>/livro/.test(t)?"estliv":/escritorio/.test(t)?"estesc":"estante"],[/nicho/,"nicho"],[/prateleira/,"prat"],[/mesa de centro/,"mcentro"],[/mesa lateral|mesa de apoio/,"mlat"],[/mesa.*(jantar)|conjunto de jantar|sala de jantar/,t=>/(6|8|10)\s*lugares|6 cadeiras|8 cadeiras/.test(t)?"mj6":"mj4"],[/sofa/,"sofa"],
+[/cadeira gamer/,"cgamer"],[/cadeira.*(escritorio|office|presidente|giratoria|secretaria)/,"cesc"],[/banqueta/,"banq"],
+[/cozinha (compacta|completa)|kit cozinha/,"cozkit"],[/aereo/,t=>/lavanderia/.test(t)?"lavaereo":"aereo"],[/cooktop/,"cooktop"],[/torre quente|forno/,"torre"],[/paneleiro/,"panel"],[/multiuso/,"multi"],[/cozinha.*modul|modulo/,"cozmod"],[/balcao|gabinete (de )?pia|gabinete cozinha/,"balcao"],[/cantinho do cafe|fruteira/,"cafe"],
+[/escrivaninha|mesa (para|de|pra) (computador|escritorio|estudo)|mesa office|home office/,t=>/infantil/.test(t)?"escinf":/ l |em l|canto/.test(" "+t+" ")?"escl":/estante|prateleira/.test(t)?"esc2":/computador/.test(t)?"mpc":"esc"],[/mesa gamer/,"mgamer"],[/home(?! office)/,"home"],[/gaveteiro/,"gav"],
+[/gabinete.*banheiro|banheiro.*gabinete/,"gabban"],[/torre.*banheiro/,"torban"],[/sobre.*vaso|armario.*banheiro/,"armban"],[/tanque/,"tanque"],[/lavanderia/,"lav"],
+[/mesa.*(area externa|jardim|varanda)/,"mext"],[/cadeira.*(area externa|jardim|varanda|praia)/,"cext"],[/resina/,"armext"],[/banco de jardim/,"bjard"],[/cadeira/,"cad"],[/mesa/,"mj4"],[/armario/,"multi"]
+];
+function detect(raw){
+let t=raw;try{const u=new URL(raw.trim());t=decodeURIComponent(u.pathname+" "+u.search)}catch(e){}
+t=" "+norm(t).replace(/[-_/+.=&?%]+/g," ").replace(/\s+/g," ")+" ";
+for(const[re,v]of RULES)if(re.test(t))return typeof v==="function"?v(t):v;
+return null;
+}
+
+$("areas").innerHTML=PERTO.concat(LONGE).map(b=>`<span>${b}</span>`).join("");
+const t1=new Date();t1.setDate(t1.getDate()+1);$("data").min=t1.toISOString().slice(0,10);
+document.querySelectorAll(".brand").forEach(e=>e.textContent=CONFIG.nome);
+const phone=CONFIG.whatsapp.replace(/\D/g,"");const phoneFmt=phone?phone.replace(/^55(\d{2})(\d{5})(\d{4})$/,"($1) $2-$3"):"(11) 90000-0000";
+$("phoneTxt").textContent=phoneFmt;$("phoneTop").textContent="WhatsApp "+phoneFmt;$("phoneTop").href=`https://wa.me/${phone}`;
+
+const porte=i=>i.h<=1.5?"Montagem simples":i.h<=3.5?"Montagem média":"Montagem grande";
+function card(i){const q=qty[i.id]||0;const pt=porte(i)+(i.tipo==="g"?" · precisa de 2 pessoas para levantar":"");
+let p1,p2;
+if(i.tipo==="o"){p1="Valor pela foto";p2="Mande o print no passo 2"}
+else if(i.tipo==="p"){p1=`${brl(i.preco)} cada`;p2="Pode juntar com outros móveis"}
+else if(/por (peça|módulo)/.test(i.nome)){p1=`${brl(i.preco)} por peça`;p2="Toque no + uma vez para cada peça"}
+else{p1=brl(i.preco);p2=i.cat==="link"&&i.det?esc(i.det)+(i.how?`<br>${esc(i.how)}`:""):pt}
+return `<div class="card${q?" sel":""}">${ico(i.k,i.n)}<strong>${esc(i.nome.length>60?i.nome.slice(0,58)+"…":i.nome)}</strong><div class="pr"><b>${p1}</b><small>${p2}</small></div>${q?`<div class="qty"><button type="button" data-m="${i.id}" aria-label="Remover ${esc(i.nome)}">−</button><span>${q}</span><button type="button" data-p="${i.id}" aria-label="Adicionar mais ${esc(i.nome)}">+</button></div>`:`<button type="button" class="add" data-p="${i.id}">Adicionar</button>`}</div>`}
+const SYN={armario:["guarda","armario","aereo","multiuso","paneleiro"],tv:["rack","painel","home"],televisao:["rack","painel","home"],pia:["balcao","gabinete"],cozinha:["cozinha","balcao","aereo","paneleiro"],quarto:["quarto"],bebe:["berco","trocador"],crianca:["infantil","beliche","berco","bicama"],computador:["escrivaninha","computador","gamer"],escritorio:["escritorio","escrivaninha"],sapato:["sapateira"],roupa:["guarda","arara","comoda"],espelho:["espelh","penteadeira"],cama:["cama","beliche","treliche","bicama","berco"],mesa:["mesa","escrivaninha"]};
+function filt(a){let r=a;if(st.fp){const[lo,hi]=st.fp.split("-").map(Number);r=r.filter(i=>i.tipo==="o"||(i.preco>=lo&&i.preco<=hi))}if(st.fo)r=[...r].sort((x,y)=>(st.fo==="asc"?1:-1)*((x.preco||0)-(y.preco||0)));return r}
+function drawCats(){$("cats").innerHTML=CATS.map(([id,n])=>{const c=ITEMS.filter(i=>i.cat===id).reduce((s,i)=>s+(qty[i.id]||0),0);return `<button type="button" class="chip" data-c="${id}" aria-pressed="${!st.q&&id===st.cat}">${n}${c?`<b>${c}</b>`:""}</button>`}).join("")}
+function drawShelves(){const keep={};$("shelves").querySelectorAll(".row").forEach(r=>keep[r.dataset.k]=r.scrollLeft);drawShelves0();$("shelves").querySelectorAll(".row").forEach(r=>{if(keep[r.dataset.k])r.scrollLeft=keep[r.dataset.k]})}
+function drawShelves0(){
+if(st.q){const q=norm(st.q).split(/\s+/).filter(Boolean);const res=filt(ITEMS.filter(i=>i.cat!=="link"&&q.every(w=>{const al=SYN[w]||[w];return al.some(x=>norm(i.nome+" "+i.cat).includes(x))})));$("shelves").innerHTML=`<div class="shelf"><h4>Resultado da busca <span>${res.length} ${res.length===1?"móvel":"móveis"}</span></h4>${res.length?`<div class="grid">${res.map(card).join("")}</div>`:`<p class="empty">Não encontramos "${esc(st.q)}". Adicione "Outro móvel" e mande a foto.</p><div class="grid">${card(BY.outro)}</div>`}</div>`;return}
+const list=ITEMS.filter(i=>i.cat===st.cat);const fl=filt(list);const sel=ITEMS.filter(i=>qty[i.id]&&i.cat!==st.cat&&i.cat!=="link");
+const lk=ITEMS.filter(i=>i.cat==="link"&&qty[i.id]);$("shelves").innerHTML=(lk.length?`<div class="shelf"><h4>Adicionados <span>orçamento automático</span></h4><div class="row" data-k="lk">${lk.map(card).join("")}</div></div>`:"")+`<div class="shelf"><h4>${CATS.find(c=>c[0]===st.cat)[1]} <span>deslize para ver todos</span></h4><div class="row" data-k="c-${st.cat}">${fl.length?fl.map(card).join(""):`<p class="empty">Nenhum móvel nessa faixa de preço.</p>`}</div></div>`+(sel.length?`<div class="shelf"><h4>Já escolhidos em outras categorias</h4><div class="row" data-k="sel">${sel.map(card).join("")}</div></div>`:"");
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function calc(){
+const units=[];ITEMS.forEach(i=>{for(let k=0;k<(qty[i.id]||0);k++)units.push(i)});
+const big=units.filter(u=>u.tipo==="n"||u.tipo==="g").sort((a,b)=>b.preco-a.preco);const lines=[];let sub=0,hrs=0;
+const grp=[];[...big,...units.filter(u=>u.tipo==="p")].forEach(u=>{sub+=u.preco;hrs+=u.h;const g=grp.find(x=>x.id===u.id);if(g){g.q++;g.v+=u.preco}else grp.push({id:u.id,n:u.nome,v:u.preco,how:u.how,q:1})});grp.forEach(g=>lines.push([g.n,g.v,g.how,g.id,g.q]));
+const perPc=u=>/por (peça|módulo)/.test(u.nome);const nPriced=units.filter(u=>u.tipo!=="o"&&!perPc(u)).length+new Set(units.filter(u=>perPc(u)).map(u=>u.id)).size;if(nPriced>=3){const d=Math.round(sub*CONFIG.combo/10)*10;sub-=d;lines.push([`Desconto ${nPriced} móveis (10%)`,-d])}
+const outros=units.filter(u=>u.tipo==="o").length;if(outros){const oi=units.find(u=>u.tipo==="o");lines.push([oi.nome,null,"",oi.id,outros])}
+if(st.vd){sub+=st.vd*CONFIG.vidro;lines.push([`Espelho ou vidro (${st.vd} ${st.vd>1?"móveis":"móvel"})`,st.vd*CONFIG.vidro])}
+if(st.fx){sub+=st.fx*CONFIG.fixacao;hrs+=st.fx*.25;lines.push([`Fixação na parede (${st.fx})`,st.fx*CONFIG.fixacao])}
+const hasBig=units.some(u=>u.tipo==="g");
+if(hasBig&&st.lift==="nao"){sub+=CONFIG.ajudante;lines.push(["Ajudante (1 diária)",CONFIG.ajudante])}
+const A=st.addr;let desl=0;if(A&&A.km&&units.length){desl=deslo(A.km);sub+=desl}
+if(st.quando==="hoje"&&units.length){sub+=CONFIG.hoje;lines.push(["Atendimento no mesmo dia",CONFIG.hoje])}
+let total=sub;const notes=[];
+let falta=0;const minV=minimo(A&&A.km);if(big.length+units.filter(u=>u.tipo==="p").length&&sub<minV){falta=minV-sub;total=minV}
+if(desl+falta>0)lines.push(["Taxa de visita",desl+falta]);
+if(outros)notes.push("Outro móvel: valor confirmado pela foto.");if(hasBig&&st.lift==="nao")notes.push(`Ajudante: se o serviço passar de 1 dia, cada dia a mais custa ${brl(CONFIG.ajudanteExtra)}.`);if(A&&A.ok&&!A.km)notes.push("Deslocamento confirmado no WhatsApp.");if(A&&A.km>CONFIG.kmMax)notes.push("Endereço fora da área: confirmamos no WhatsApp.");
+const lvl=hasBig||hrs>6?"grande":hrs>3?"médio":"simples";
+return{units,lines,total,hrs,notes,outros,hasBig,lvl,falta,desl};
+}
+const fmtH=h=>{const m=Math.round(h*2)/2;return(m<1?"1":String(m).replace(".",","))+" h"};
+function msg(r){
+const g={};r.units.forEach(u=>g[u.nome]=(g[u.nome]||0)+1);
+const dq=diaEscolhido();const quando=dq?`${st.quando==="hoje"?"Hoje, ":st.quando==="amanha"?"Amanhã, ":""}${DIAS[dq.getDay()]} ${String(dq.getDate()).padStart(2,"0")}/${String(dq.getMonth()+1).padStart(2,"0")}`:"A combinar";
+const A=st.addr||{};const end=A.ok?`${A.rua?A.rua+", ":""}${$("num").value.trim()}${$("comp").value.trim()?" – "+$("comp").value.trim():""} – ${A.bairro?A.bairro+", ":""}${A.cidade}/${A.uf} – CEP ${A.cep}`:"";
+const L=[`Olá! Quero agendar uma montagem. Pedido ${code}`,"",...Object.entries(g).map(([n,c])=>{const it=r.units.find(u=>u.nome===n);return`• ${c}x ${n}${it&&it.how?` (${it.how})`:""}`})];
+if(st.vd)L.push(`• Móveis com espelho ou vidro: ${st.vd}`);
+if(st.fx)L.push(`• Fixação na parede: ${st.fx} ${st.fx>1?"pontos":"ponto"}`);
+if(r.hasBig)L.push(st.lift==="sim"?"• Alguém da casa ajuda a segurar as peças":`• Quero ajudante (${brl(CONFIG.ajudante)} a diária; se passar de 1 dia, ${brl(CONFIG.ajudanteExtra)} por dia a mais)`);
+L.push("",`Endereço: ${end}`,`Quando: ${quando}, ${st.turno==="Dia todo"?"dia todo (a partir das 8h)":st.turno==="Tanto faz"?"período a combinar":st.turno.toLowerCase()}`,`Acesso: ${$("andar").value}`);
+if($("nome").value.trim())L.push(`Nome: ${$("nome").value.trim()}`);if(A.km){const r2=calc();L.push(`Distância aprox.: ${Math.round(A.km)} km`+(r2.desl||r2.falta?` (taxa de visita: deslocamento ${brl(r2.desl)}${r2.falta?` + complemento do mínimo ${brl(r2.falta)}`:""})`:" (sem taxa de visita)"))}
+ITEMS.filter(i=>i.cat==="link"&&qty[i.id]&&i.src).forEach(i=>L.push(`Link: ${i.src}`));
+if(fotos.length)L.push(`Fotos: ${fotos.length} ${fotos.length>1?"imagens":"imagem"} em seguida`);
+if($("obs").value.trim())L.push(`Obs.: ${$("obs").value.trim()}`);
+L.push("",`Valor estimado: ${brl(r.total)}${r.outros?" + outro móvel pela foto":""} (serviço ${r.lvl})`,"Estou ciente do que está e do que não está incluso no preço.");
+return L.join("\n");
+}
+const DIAS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function diaEscolhido(){const n=new Date();if(st.quando==="hoje")return n;if(st.quando==="amanha"){const d=new Date(n);d.setDate(d.getDate()+1);return d}const v=$("data").value;if(!v)return null;const[y,m,dd]=v.split("-").map(Number);return new Date(y,m-1,dd)}
+function hojeOk(){const n=new Date(),w=n.getDay(),h=n.getHours();return w!==0&&(w===6?h<11:h<15)}
+function agendaErro(r){const d=diaEscolhido();if(!d)return"";const w=d.getDay();if(w===0)return"Domingo estamos fechados. Escolha outro dia.";if(w===6&&r.lvl==="grande")return"Serviço grande ocupa o dia todo, e no sábado atendemos só até as 14h. Escolha um dia de segunda a sexta.";return""}
+function check(r){if(!r.units.length)return["Escolha pelo menos um móvel.","s1"];if(!st.addr||!st.addr.ok)return["Digite o CEP do local da montagem.","s3"];if(!$("num").value.trim())return["Digite o número do endereço.","s3"];if(st.quando==="data"&&!$("data").value)return["Escolha a data.","s3"];const ae=agendaErro(r);if(ae)return[ae,"s3"];return["",""]}
+function seg(id,key){$(id).querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st[key]))}
+let shown=0;function countTo(to,suf){const from=shown;shown=to;const els=[$("total"),$("mtotal")];if(from===to){els.forEach(e=>e.textContent=brl(to)+suf);return}els.forEach(e=>{e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")});if(matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(e=>e.textContent=brl(to)+suf);return}const t0=performance.now(),d=450;cancelAnimationFrame(countTo.a);const step=t=>{const p=Math.min(1,(t-t0)/d),v=from+(to-from)*(1-Math.pow(1-p,3));els.forEach(e=>e.textContent=brl(v)+suf);if(p<1)countTo.a=requestAnimationFrame(step)};countTo.a=requestAnimationFrame(step)}
+let justAdded=null;
+function render(){
+drawCats();drawShelves();$("fx").textContent=st.fx;$("fxm").disabled=!st.fx;$("vd").textContent=st.vd;$("vdm").disabled=!st.vd;seg("quando","quando");seg("turno","turno");seg("lift","lift");
+const r=calc();$("liftBox").hidden=!r.hasBig;
+{const n=new Date(),am=new Date(n);am.setDate(am.getDate()+1);const hb=$("quando").querySelector('[data-v="hoje"]'),ab=$("quando").querySelector('[data-v="amanha"]');hb.disabled=!hojeOk();ab.disabled=am.getDay()===0;
+if(st.quando==="hoje"&&hb.disabled)st.quando=ab.disabled?"data":"amanha";if(st.quando==="amanha"&&ab.disabled)st.quando="data";seg("quando","quando");
+$("data").min=ymd(am);const d=diaEscolhido(),sab=d&&d.getDay()===6,big=r.lvl==="grande";
+$("turno").hidden=big;$("diaTodo").hidden=!big;$("turnoHint").hidden=big;
+const tb=$("turno").querySelector('[data-v="Tarde"]');tb.disabled=!!sab;$("turnoHint").textContent=sab?"No sábado atendemos só de manhã, até as 14h. O horário certo a gente confirma pelo WhatsApp.":"É a sua preferência. O horário certo a gente confirma pelo WhatsApp, conforme a agenda.";if(!big){if(sab&&st.turno==="Tarde")st.turno="Manhã";if(st.turno==="Dia todo")st.turno="Manhã"}else st.turno="Dia todo";seg("turno","turno");
+const ae=r.units.length?agendaErro(r):"";$("qWarn").hidden=!ae;$("qWarn").textContent=ae;}
+$("dataBox").hidden=st.quando!=="data";
+countTo(r.total,r.outros?"+":"");$("ups").hidden=!r.falta;if(r.falta){$("upsT").textContent=`Ainda cabem ${brl(r.falta)} sem pagar a mais`}const stepOk=[r.units.length>0,fotos.length>0,!check(r)[0]&&r.units.length>0];["s1","s2","s3"].forEach((id,k)=>{const b=$(id).querySelector(".num");if(b.classList.contains("ok")!==stepOk[k]){b.classList.toggle("ok",stepOk[k]);b.textContent=stepOk[k]?"✓":String(k+1)}});const rd=!check(r)[0];$("send").classList.toggle("ready",rd);$("msend").classList.toggle("ready",rd);document.dispatchEvent(new CustomEvent("nv:render",{detail:r.units.length}));
+const n=r.units.length;$("mcount").textContent=n?`${n} ${n>1?"itens":"item"}`:"Nenhum móvel";
+$("time").textContent=n?`Serviço ${r.lvl}. O tempo depende da complexidade${r.lvl==="grande"?" e pode passar de um dia":""}.`:"Escolha pelo menos um móvel";
+$("lines").innerHTML=r.lines.map(([a,v,hw,id,q])=>`<li${id?' class="it"':""}><span>${esc(a)}${hw?`<small class="how">Como calculamos: ${esc(hw)}</small>`:""}${id?`<span class="qc"><button type="button" data-m="${esc(id)}" aria-label="Tirar um">−</button><b>${q}</b><button type="button" data-p="${esc(id)}" aria-label="Colocar mais um">+</button></span>`:""}</span><span>${v===null?"pela foto":brl(v)}</span></li>`).join("");$("moreBox").hidden=!r.units.length;
+$("notes").textContent=r.notes.join(" ");
+if($("err").textContent)$("err").textContent=check(r)[0];
+try{localStorage.setItem("nv1",JSON.stringify({qty,fx:st.fx,vd:st.vd,cep:$("cep").value,num:$("num").value,comp:$("comp").value,nome:$("nome").value}))}catch(e){}
+}
+function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
+function openWa(text){const a=document.createElement("a");a.href=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+const files=()=>fotos.map((f,i)=>new File([f.blob],`movel-${i+1}.jpg`,{type:"image/jpeg"}));
+async function sharePics(withText){const fs=files();const data=withText?{files:fs,text:withText}:{files:fs};if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share(data);return true}return false}
+async function enviar(){
+const r=calc(),[err,where]=check(r);$("err").textContent=err;if(err){toast(err);$(where).scrollIntoView();return}
+const text=msg(r);try{await navigator.clipboard.writeText(text)}catch(e){}
+if(window.gtag)window.gtag("event","conversion",{event_category:"pedido"});
+if(fotos.length){try{if(await sharePics(text)){toast("No WhatsApp, escolha a conversa "+CONFIG.nome+". O texto também está copiado.");return}}catch(e){if(e&&e.name==="AbortError")return}
+openWa(text);$("sheet").classList.add("on");return}
+openWa(text);
+}
+async function compress(file){
+const url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();
+const m=1400,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+const blob=await new Promise(res=>c.toBlob(res,"image/jpeg",.8));return{blob,url:URL.createObjectURL(blob)};
+}
+function drawPhotos(){$("photos").innerHTML=fotos.map((f,i)=>`<div class="ph"><img src="${f.url}" alt="Foto ${i+1} do móvel"><button type="button" data-x="${i}" aria-label="Remover foto ${i+1}">×</button></div>`).join("")}
+try{const s=JSON.parse(localStorage.getItem("nv1")||"null");if(s){Object.assign(qty,s.qty||{});st.fx=s.fx||0;st.vd=s.vd||0;$("nome").value=s.nome||"";$("num").value=s.num||"";$("comp").value=s.comp||"";if(s.cep){$("cep").value=s.cep;setTimeout(()=>buscaCep(s.cep),0)}}}catch(e){}
+function parseLink(raw){raw=String(raw||"").trim();const m=raw.match(/https?:\/\/[^\s]+/i)||raw.match(/\b(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s]*/i);const url=m?m[0]:"";
+let out=(url?raw.replace(url,""):raw).replace(/(olha|olhe|veja|confira|d[aá] uma olhada)[^:]*:?/ig,"").replace(/\b(no|na|do|da)\s+(mercado\s*livre|shopee|amazon|magalu|magazine luiza|casas bahia|aliexpress|temu|shein)\b/ig,"").replace(/(encontrei|achei)( isso| este produto| esse produto)?/ig,"").replace(/[!:|]+/g," ").replace(/\s+/g," ").trim();
+if(!url)return{url:"",text:out};if(/[a-zà-ú]{3,}.*[a-zà-ú]{3,}/i.test(out))return{url,text:out};
+let path="";try{path=decodeURIComponent(new URL(/^https?:/i.test(url)?url:"https://"+url).pathname)}catch(e){path=url}
+const segs=path.split("/").map(x=>x.replace(/\.(html?|aspx|php)$/i,"").replace(/^MLB[UA]?-?\d+-?/i,"").replace(/-?_JM$/i,"").replace(/-i\.\d+\.\d+$/,"").replace(/-g-\d+$/,"").replace(/-\d{5,}$/,""));
+let best="",sc=0;segs.forEach(x=>{const w=x.split(/[-_+]+/).filter(y=>/^[a-zà-ú]{2,}$/i.test(y)||/^\d{1,3}[a-z]{0,2}$/i.test(y));const al=w.filter(y=>/[a-zà-ú]{3,}/i.test(y)).length;if(al>=2&&al>sc){sc=al;best=w.join(" ")}});
+return{url,text:best}}
+function slugText(raw){return norm(parseLink(raw).text).replace(/[-_/+.=&?%]+/g," ").replace(/\s+/g," ").trim()}
+function niceName(raw){const n=parseLink(raw).text.replace(/\s+/g," ").trim();return n?n.charAt(0).toUpperCase()+n.slice(1,90):""}
+const WARD=["gr2","gr3","gr4","gr5","gr6","gr8","gr10","grc2","grc3","grinf","closet","multi","armesc","lav","crist"];
+function estimate(raw){
+const t=" "+slugText(raw)+" ";const vol=+$("vol").value||0;
+const num=re=>{const m=t.match(re);return m?+m[1]:0};
+const portas=num(/(\d{1,2}) portas?\b/),gav=num(/(\d{1,2}) gavetas?\b/),kit=num(/\b(?:kit|conjunto|jogo) (?:c |com |de )?(\d{1,2})\b/)||num(/\b(\d{1,2}) (?:pecas|unidades|un|modulos)\b/);
+let larg=0;const cm=t.match(/\b(\d{2,3}) ?cm\b/);const mt=t.match(/\b(\d)[ ,.]?(\d{2}) ?m\b/);if(cm)larg=+cm[1];else if(mt)larg=+(mt[1]+mt[2]);
+const mod=/modulad|planejad|quarto completo|dormitorio completo|quarto casal completo/.test(t),correr=/correr|deslizante/.test(t),esp=/espelh|vidro|cristal/.test(t);
+let base=detect(raw);const wardLike=/quarto modulad|dormitorio|roupeiro|guarda roupa|closet/.test(t)||(portas&&/armario|quarto/.test(t)&&!/aereo|banheiro/.test(t));
+if(!base&&wardLike)base="gr4";if(base==="multi"&&portas>=5)base="gr4";
+const item=base?BY[base]:null;
+if(!item&&!portas)return null;
+let h=item?item.h:1.5;const det=[];
+if(portas){det.push(portas+" portas");if(wardLike||WARD.includes(base))h=Math.max(h,.65*portas+.4);else h=Math.max(h,h+.25*Math.max(0,portas-2))}
+if(gav){det.push(gav+" gavetas");if(wardLike||WARD.includes(base))h+=.2*gav;else if(!/^com|gav|troc/.test(base||""))h+=.15*gav}
+if(correr){det.push("portas de correr");if(!/^grc/.test(base||""))h+=1}
+if(esp){det.push("espelho");h+=.25}
+if(mod){det.push("modulado");h*=1.15}
+if(larg){det.push(larg+" cm");if(larg>=250)h*=1.1}
+if(vol){det.push(vol+" volumes");h=(h+.55*vol)/2}
+const setLike=mod||wardLike||/cozinha|quarto|dormitorio|closet|home|estante/.test(t);const modN=setLike&&kit>1?kit:0;if(modN){det.push(modN+" módulos");h=Math.max(h,.9*modN)}
+const q=!setLike&&kit>1&&kit<=12&&item?kit:1;
+h=Math.round(h*4)/4;
+const big=portas>=6||larg>=200||correr||mod||modN>=4||(item&&item.tipo==="g");
+const tipo=item&&item.tipo==="p"?"p":big?"g":"n";
+let preco;const how=[];const f=v=>brl(Math.round(v));
+if(tipo==="p"){preco=item.preco;how.push(`preço de tabela de ${item.nome.toLowerCase()}`)}
+else if(modN){let p0=modN*CONFIG.porModulo;how.push(`${modN} módulos × ${brl(CONFIG.porModulo)} = ${f(p0)}`);
+if(larg>300){p0*=1.1;how.push("+ 10% por ter mais de 3 m de largura")}
+if(correr){p0+=50;how.push("+ R$ 50 portas de correr")}
+preco=Math.round(p0/10)*10}
+else{const isWard=wardLike||/^(gr|closet)/.test(base||"");let p0;
+if(isWard){const np=portas||(item&&item.n)||4;p0=wardPrice(np);how.push(`guarda-roupa de ${np} portas: ${f(p0)}`);if(correr){const a=p0;p0=Math.max(p0+50,250);how.push(`+ ${f(p0-a)} portas de correr`)}if(gav>2){p0+=10*(gav-2);how.push(`+ ${f(10*(gav-2))} gavetas extras`)}if(esp){p0+=CONFIG.vidro;how.push(`+ ${brl(CONFIG.vidro)} espelho ou vidro`)}}
+else{p0=item?item.preco:150;how.push(`${item?item.nome.toLowerCase():"móvel"}: ${f(p0)}`);const bn=item&&item.k==="coz"?8:2;if(portas>bn){p0+=20*(portas-bn);how.push(`+ ${f(20*(portas-bn))} portas extras`)}if(gav>2){p0+=10*(gav-2);how.push(`+ ${f(10*(gav-2))} gavetas extras`)}if(correr&&!/^grc/.test(base||"")){p0+=50;how.push("+ R$ 50 portas de correr")}}
+if(mod){p0*=1.15;how.push("+ 15% por ser modulado")}if(larg>300){p0*=1.1;how.push("+ 10% por ter mais de 3 m de largura")}if(vol){const pv=40*vol+60;if(pv>p0){p0=(p0+pv)/2;how.push(`ajuste pelas ${vol} caixas`)}}preco=Math.round(p0/10)*10}
+return{h,tipo,preco,q,det,how:how.join(" "),k:item?item.k:"gr",n:item?item.n:Math.min(portas||4,10),base:item?item.nome:"Móvel"};
+}
+const TJS="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/";let ocrW=null;
+function loadTess(){return new Promise((ok,no)=>{if(window.Tesseract)return ok();const sc=document.createElement("script");sc.src=TJS+"tesseract.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function getWorker(){if(ocrW)return ocrW;await loadTess();ocrW=await Tesseract.createWorker("por",1,{workerPath:TJS+"worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1",langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/por@1.0.0/4.0.0_best_int"});return ocrW}
+const KEYW=/guarda|roupeiro|cama|beliche|treliche|berco|comoda|criado|sapateira|penteadeira|rack|painel|estante|mesa|cadeira|escrivaninha|armario|aereo|balcao|cozinha|paneleiro|multiuso|gabinete|nicho|prateleira|buffet|aparador|cristaleira|closet|bau|cabeceira|sofa|gaveteiro|quarto modulado|dormitorio|espelheira|banqueta|torre/;
+function pickTitle(text){const L=text.split(/\n+/).map(x=>x.replace(/[|“”"'`´~^*_=<>{}\[\]]/g," ").replace(/\s+/g," ").trim()).filter(x=>x.length>3);
+for(let i=0;i<L.length;i++){if(KEYW.test(norm(L[i]))){let t=L[i];if(L[i+1]&&!/r\$|\d+x |frete|avalia|vendid|comprar|cupom/i.test(L[i+1])&&t.length<45)t+=" "+L[i+1];return t.replace(/[-–]?\s*(volume|vol\.?)\s*\d+\s*(\/|de)\s*\d+/i,"").replace(/\s+/g," ").trim().slice(0,110)}}return null}
+const seen=new Set();
+function addFromText(src,label,kind){const e=estimate(src);if(!e)return null;const key=e.base+"|"+e.det.filter(d=>!/volumes/.test(d)).join(",");if(seen.has(key))return{dup:true};seen.add(key);
+const name=label.charAt(0).toUpperCase()+label.slice(1);const id="lk"+(++linkN);
+ITEMS.push(BY[id]={id,cat:"link",nome:name,h:e.h,k:e.k,n:e.n,tipo:e.tipo,preco:e.preco,det:e.det.join(" · "),how:e.how,src:kind==="url"?src:"",via:kind});qty[id]=e.q;st.lastLink=id;return{id,name,e}}
+async function readPhoto(f){try{const w=await getWorker();const{data}=await w.recognize(f.blob);const title=pickTitle(data.text||"");if(!title)return;const r=addFromText(title,title,"foto");if(!r||r.dup)return;render();toast(`Adicionado ao pedido: ${r.name.slice(0,40)}`)}catch(err){}}
+const deslo=km=>km<=CONFIG.kmLivre||km>CONFIG.kmMax?0:Math.ceil((km-CONFIG.kmLivre)*CONFIG.porKm/5)*5;
+function hav(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dn=t(b.lon-a.lon);const h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+async function getJ(u){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);try{const r=await fetch(u,{signal:ctl.signal,headers:{Accept:"application/json"}});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(tm)}}
+async function geo(A){
+const b=await getJ(`https://brasilapi.com.br/api/cep/v2/${A.cep.replace("-","")}`);const c=b&&b.location&&b.location.coordinates;if(c&&c.latitude&&c.longitude)return{lat:+c.latitude,lon:+c.longitude};
+const q=[];if(A.rua)q.push(`street=${encodeURIComponent(A.rua)}`);q.push(`city=${encodeURIComponent(A.cidade)}`,`state=${encodeURIComponent(A.uf)}`,"country=Brasil");
+let n=await getJ(`https://nominatim.openstreetmap.org/search?format=json&limit=1&${q.join("&")}`);if(n&&n[0])return{lat:+n[0].lat,lon:+n[0].lon};
+n=await getJ(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent([A.bairro,A.cidade,A.uf,"Brasil"].filter(Boolean).join(", "))}`);if(n&&n[0])return{lat:+n[0].lat,lon:+n[0].lon};
+return null}
+let cepSeq=0;
+async function buscaCep(v){v=v.replace(/\D/g,"");if(v.length!==8)return;const my=++cepSeq;const box=$("addr");box.className="addr";box.textContent="Buscando endereço...";
+const d=await getJ(`https://viacep.com.br/ws/${v}/json/`);if(my!==cepSeq)return;
+if(!d||d.erro){st.addr=null;box.className="addr err2";box.textContent="CEP não encontrado. Confira os números.";$("addrBox").hidden=true;render();return}
+const A={ok:true,cep:v.slice(0,5)+"-"+v.slice(5),rua:d.logradouro||"",bairro:d.bairro||"",cidade:d.localidade||"",uf:d.uf||""};st.addr=A;$("addrBox").hidden=false;
+const show=()=>{const fee=A.km?deslo(A.km):0;box.innerHTML=`<b>${esc([A.rua,A.bairro].filter(Boolean).join(" – ")||A.cidade)}</b>${esc(A.cidade)}/${esc(A.uf)}${A.km>CONFIG.kmMax?" · fora da área, confirmamos no WhatsApp":""}`};
+show();render();if(!$("num").value)$("num").focus({preventScroll:true});
+const p=await geo(A);if(my!==cepSeq)return;if(p){A.km=hav(CONFIG.base,p)*CONFIG.fator}show();render()}
+function findUrl(){const v=$("url").value.trim();if(!v)return;$("vol").value="";const f=$("found");const e=estimate(v);const name=niceName(v)||"Móvel do link";
+const id="lk"+(++linkN);
+if(e){const key=e.base+"|"+e.det.filter(d=>!/volumes/.test(d)).join(",");if(seen.has(key)){f.className="found";f.textContent="Esse móvel já está no pedido.";$("url").value="";return}seen.add(key);ITEMS.push(BY[id]={id,cat:"link",nome:name,h:e.h,k:e.k,n:e.n,tipo:e.tipo,preco:e.preco,det:e.det.join(" · "),how:e.how,src:parseLink(v).url||v,est:v,via:"url"});qty[id]=e.q;
+f.className="found";f.textContent=`Adicionado: ${name.slice(0,70)}. Confira o valor no resumo.`;$("volBox").hidden=false;$("volLbl").textContent=name.slice(0,50);$("url").value=""}
+else if(!niceName(v)&&!st.resolving){st.resolving=1;const b=$("urlGo");b.disabled=true;b.textContent="...";const lu=parseLink(v).url||v;resolveLink(lu).then(t=>{st.resolving=0;b.disabled=false;b.textContent="Adicionar";if(t){$("url").value=t+" "+lu;findUrl()}else{st.pendUrl=lu;$("nameBox").hidden=false;$("url").value="";setTimeout(()=>$("lname").focus(),50)}});return}
+else if(!niceName(v)){st.pendUrl=parseLink(v).url||v;$("nameBox").hidden=false;f.className="found no";f.textContent="";$("url").value="";setTimeout(()=>$("lname").focus(),50);return}
+else{ITEMS.push(BY[id]={id,cat:"link",nome:name,h:0,k:"outro",n:0,tipo:"o",preco:0,det:"valor pelo print",src:parseLink(v).url||v});qty[id]=1;
+f.className="found";f.textContent="Adicionamos o móvel do link. Se puder, mande também um print do anúncio no passo 2."}
+st.lastLink=id;st.q="";$("q").value="";$("url").value="";render();$("shelves").scrollIntoView({block:"nearest"})}
+const BAD=/^(mercado ?livre|mercado libre|shopee( brasil)?|amazon(\.com\.br)?|magazine luiza|magalu|casas bahia|aliexpress|temu|just a moment|access denied|attention required|verifica|captcha|login|entrar|p[aá]gina n[aã]o encontrada|404|erro|error)\b/i;
+function cleanTitle(t){t=String(t||"").replace(/&amp;/g,"&").replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s*[|\-–]\s*(Mercado Livre|MercadoLivre|Shopee Brasil|Shopee|Amazon\.com\.br|Amazon|Magazine Luiza|Magalu|Casas Bahia|AliExpress|Temu|MadeiraMadeira|Mobly)\b.*$/i,"").replace(/^(Compre|Comprar)\s+/i,"").trim();return t.length>=6&&!BAD.test(t)&&/[a-zà-ú]{3,}/i.test(t)?t:""}
+function pickFrom(txt){if(!txt)return "";txt=String(txt);
+const og=txt.match(/<meta[^>]+property=["']og:title["'][^>]*content=["']([^"']+)/i)||txt.match(/<meta[^>]+content=["']([^"']+)["'][^>]*property=["']og:title/i);if(og&&cleanTitle(og[1]))return cleanTitle(og[1]);
+const jt=txt.match(/^Title:\s*(.+)$/m);if(jt&&cleanTitle(jt[1]))return cleanTitle(jt[1]);
+const can=txt.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)/i)||txt.match(/^URL Source:\s*(\S+)/m);if(can&&niceName(can[1]))return niceName(can[1]);
+const tt=txt.match(/<title[^>]*>([^<]{6,})</i);if(tt&&cleanTitle(tt[1]))return cleanTitle(tt[1]);
+const any=txt.match(/https?:\/\/(?:www\.|produto\.)?(?:mercadolivre\.com\.br|shopee\.com\.br|amazon\.com\.br|magazineluiza\.com\.br|casasbahia\.com\.br|madeiramadeira\.com\.br)\/[^\s"'<>]{12,}/i);if(any&&niceName(any[0]))return niceName(any[0]);return ""}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(0),ms))])}
+const PROXIES=[u=>fetch("https://r.jina.ai/"+u,{headers:{"Accept":"text/plain"}}).then(r=>r.text()),
+u=>fetch("https://api.allorigins.win/get?url="+encodeURIComponent(u)).then(r=>r.json()).then(j=>(j.status&&j.status.url?"URL Source: "+j.status.url+"\n":"")+(j.contents||"")),
+u=>fetch("https://corsproxy.io/?url="+encodeURIComponent(u)).then(r=>r.text()),
+u=>fetch("https://api.codetabs.com/v1/proxy/?quest="+encodeURIComponent(u)).then(r=>r.text())];
+function resolveLink(u){const tries=PROXIES.map(f=>withTimeout(f(u).then(t=>{const n=pickFrom(t);if(!n)throw 0;return n}),6000));
+if(CONFIG.linkApi)tries.push(withTimeout(fetch(CONFIG.linkApi+"?u="+encodeURIComponent(u)).then(r=>r.json()).then(j=>{const n=cleanTitle(j.titulo)||niceName(j.final||"");if(!n)throw 0;return n}),6000));
+return (Promise.any?Promise.any(tries):new Promise((ok,no)=>{let f=0;tries.forEach(t=>t.then(ok,()=>{if(++f===tries.length)no()}))})).catch(()=>"")}
+function nameGo(skip){const u=st.pendUrl;if(!u)return;const nm=$("lname").value.trim();$("nameBox").hidden=true;$("lname").value="";st.pendUrl="";
+if(!skip&&nm){const e=estimate(nm);const id="lk"+(++linkN);const name=nm.charAt(0).toUpperCase()+nm.slice(1,90);
+if(e){ITEMS.push(BY[id]={id,cat:"link",nome:name,h:e.h,k:e.k,n:e.n,tipo:e.tipo,preco:e.preco,det:e.det.join(" · "),how:e.how,src:u,est:nm,via:"url"});qty[id]=e.q;$("found").className="found";$("found").textContent=`Adicionado: ${name.slice(0,70)}. Confira o valor no resumo.`;$("volBox").hidden=false;$("volLbl").textContent=name.slice(0,50)}
+else{ITEMS.push(BY[id]={id,cat:"link",nome:name,h:0,k:"outro",n:0,tipo:"o",preco:0,det:"valor pelo print",src:u});qty[id]=1;$("found").className="found";$("found").textContent="Adicionado. Esse móvel a gente confirma o preço pela foto: mande um print do anúncio no passo 2."}
+st.lastLink=id}else{const id="lk"+(++linkN);ITEMS.push(BY[id]={id,cat:"link",nome:"Móvel do link",h:0,k:"outro",n:0,tipo:"o",preco:0,det:"valor pelo print",src:u});qty[id]=1;$("found").className="found";$("found").textContent="Certo. Agora mande o print do anúncio no passo 2.";st.lastLink=id}
+render();$("shelves").scrollIntoView({block:"nearest"})}
+function reestimate(){const id=st.lastLink;if(!id||!BY[id]||BY[id].tipo==="o")return;const e=estimate(BY[id].est||BY[id].src);if(!e)return;Object.assign(BY[id],{h:e.h,tipo:e.tipo,preco:e.preco,det:e.det.join(" · "),how:e.how});$("found").textContent=`Valor atualizado: ${BY[id].nome.slice(0,60)}.`;render()}
+$("urlGo").onclick=findUrl;$("lgo").onclick=()=>nameGo(false);$("lskip").onclick=()=>nameGo(true);$("lname").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();nameGo(false)}});$("vol").addEventListener("input",reestimate);$("url").addEventListener("paste",()=>setTimeout(findUrl,50));$("url").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findUrl()}});
+$("q").addEventListener("input",e=>{st.q=e.target.value;drawCats();drawShelves()});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){st.cat=b.dataset.c;st.q="";$("q").value="";render()}});
+const onQty=e=>{const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(p){qty[p.dataset.p]=(qty[p.dataset.p]||0)+1;justAdded=p.dataset.p;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}if(BY[p.dataset.p].tipo==="o")toast("Agora adicione a foto no passo 2.")}if(m)qty[m.dataset.m]=Math.max(0,(qty[m.dataset.m]||0)-1);if(p||m){render();if(justAdded){const b=$("shelves").querySelector(`[data-m="${CSS.escape(justAdded)}"]`);const c=b&&b.closest(".card");if(c){c.classList.add("pop")}justAdded=null}}};$("shelves").addEventListener("click",onQty);$("lines").addEventListener("click",onQty);$("more").onclick=()=>{$("q").value="";st.q="";render();$("q").scrollIntoView({behavior:"smooth",block:"start"})};
+$("mobsum").onclick=()=>document.querySelector(".tag").scrollIntoView({behavior:"smooth",block:"start"});
+$("fp").onchange=e=>{st.fp=e.target.value;drawShelves()};$("fo").onchange=e=>{st.fo=e.target.value;drawShelves()};
+$("fxp").onclick=()=>{st.fx++;render()};$("ups").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(!b)return;const u=b.dataset.u;if(u==="fx"){st.fx++;toast("Fixação na parede adicionada")}else if(u==="mais"){st.cat="quarto";st.q="";$("q").value="";drawCats();drawShelves();$("q").scrollIntoView({behavior:"smooth",block:"start"});return}else{qty[u]=(qty[u]||0)+1;toast("Adicionado ao pedido: "+BY[u].nome)}render()});$("vdp").onclick=()=>{st.vd++;render()};$("vdm").onclick=()=>{st.vd=Math.max(0,st.vd-1);render()};$("fxm").onclick=()=>{st.fx=Math.max(0,st.fx-1);render()};
+[["quando","quando"],["turno","turno"],["lift","lift"]].forEach(([id,k])=>$(id).addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b&&!b.disabled){st[k]=b.dataset.v;render()}}));$("data").addEventListener("change",()=>render());
+["andar","data"].forEach(id=>$(id).addEventListener("change",render));["nome","obs","num","comp"].forEach(id=>$(id).addEventListener("input",render));
+$("cep").addEventListener("input",e=>{let v=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=v.length>5?v.slice(0,5)+"-"+v.slice(5):v;if(v.length===8)buscaCep(v);else if(st.addr){st.addr=null;$("addr").textContent="";$("addrBox").hidden=true;render()}});
+$("pics").addEventListener("change",async e=>{const fl=[...e.target.files].slice(0,CONFIG.maxFotos-fotos.length);const novas=[];for(const f of fl){try{const c=await compress(f);fotos.push(c);novas.push(c)}catch(err){toast("Não foi possível ler uma das imagens.")}}drawPhotos();if(e.target.files.length>fl.length)toast(`Máximo de ${CONFIG.maxFotos} fotos.`);e.target.value="";drawPhotos();render()});
+$("photos").addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){URL.revokeObjectURL(fotos[+x.dataset.x].url);fotos.splice(+x.dataset.x,1);drawPhotos();render()}});
+$("send").onclick=enviar;$("msend").onclick=enviar;
+$("sharePics").onclick=async()=>{try{if(!(await sharePics()))toast("Seu celular não deixa compartilhar daqui. Envie as fotos pela galeria na conversa.")}catch(e){}};
+$("closeSheet").onclick=()=>$("sheet").classList.remove("on");
+$("copy").onclick=()=>{const r=calc(),[err]=check(r);$("err").textContent=err;if(err)return;navigator.clipboard.writeText(msg(r)).then(()=>toast("Pedido copiado"),()=>toast("Não foi possível copiar"))};
+const gal=$("gal");const mv=d=>{const f=gal.querySelector("figure"),st=f?f.offsetWidth+14:gal.clientWidth*.8,max=gal.scrollWidth-gal.clientWidth;gal.scrollTo({left:Math.max(0,Math.min(max,Math.round(gal.scrollLeft/st+d)*st)),behavior:"smooth"})};const figs=[...gal.querySelectorAll("figure")];$("dots").innerHTML=figs.map(()=>"<i></i>").join("");const navU=()=>{const max=gal.scrollWidth-gal.clientWidth-4;const f0=figs[0],stp=f0?f0.offsetWidth+14:1,ix=gal.scrollLeft>=max?figs.length-1:Math.round(gal.scrollLeft/stp);[...$("dots").children].forEach((d,k)=>d.classList.toggle("on",k===ix));$("gp").disabled=gal.scrollLeft<=4;$("gn").disabled=gal.scrollLeft>=max};gal.addEventListener("scroll",navU,{passive:true});addEventListener("resize",navU);addEventListener("load",navU);navU();$("gp").onclick=()=>mv(-1);$("gn").onclick=()=>mv(1);
+gal.tabIndex=0;gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")mv(1);if(e.key==="ArrowLeft")mv(-1)});
+window.__detect=detect;
+render();
+}
+
+/* navegação por seções */
+(()=>{const nav=document.getElementById("snav"),links=[...nav.querySelectorAll("a")],ids=links.map(a=>a.getAttribute("href").slice(1));
+const upd=()=>{nav.classList.toggle("on",scrollY>420);let cur=ids[0];ids.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=ids[ids.length-1];links.forEach(a=>{const on=a.getAttribute("href")==="#"+cur;if(on!==a.classList.contains("on")){a.classList.toggle("on",on);if(on){const w=nav.firstElementChild;w.scrollLeft=Math.max(0,a.offsetLeft-w.clientWidth/2+a.offsetWidth/2)}}})};
+addEventListener("scroll",upd,{passive:true});upd()})();
+/* entrada das seções ao rolar e altura da barra */
+(()=>{const els=document.querySelectorAll("main .band h2,.band:not(.top):not(footer) h2,.band .how>*,.work,.who>*,.band .cols>*,.areas,details,.list li");
+if(!("IntersectionObserver" in window)){return}
+els.forEach((e,i)=>{e.classList.add("rv");e.style.transitionDelay=(e.matches("li,details")?(i%6)*60:(i%3)*110)+"ms"});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting||x.boundingClientRect.top<0){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -30px 0px"});els.forEach(e=>io.observe(e))})();
+(()=>{const m=document.querySelector(".mob"),tag=document.querySelector(".tag");if(!m)return;let items=document.getElementById("mcount").textContent!=="Nenhum móvel"?1:0,tagVis=false;
+const upd=()=>{if(typing)return;const past=scrollY>260;m.classList.toggle("hide",tagVis||!(items>0||past))};
+document.addEventListener("nv:render",e=>{items=e.detail;upd()});let typing=false;document.addEventListener("focusin",e=>{if(e.target.matches("input:not([type=file]),textarea,select")){typing=true;m.classList.add("hide")}});document.addEventListener("focusout",()=>{typing=false;setTimeout(upd,150)});addEventListener("scroll",upd,{passive:true});
+if(tag&&window.IntersectionObserver)new IntersectionObserver(es=>{tagVis=es[0].isIntersecting;upd()},{threshold:.25}).observe(tag);upd()})();
+(()=>{const m=document.querySelector(".mob");if(!m)return;const f=()=>document.body.style.setProperty("--mobh",m.offsetHeight+"px");f();addEventListener("resize",f);if(window.ResizeObserver)new ResizeObserver(f).observe(m)})();
+</script>
+</body>
+</html>
