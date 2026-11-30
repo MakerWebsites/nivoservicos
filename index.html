@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18600990119"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18600990119');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d3cff">
 <meta name="format-detection" content="telephone=no">
@@ -623,7 +626,7 @@ async function sharePics(withText){const fs=files();const data=withText?{files:f
 async function enviar(){
 const r=calc(),[err,where]=check(r);$("err").textContent=err;if(err){toast(err);$(where).scrollIntoView();return}
 const text=msg(r);try{await navigator.clipboard.writeText(text)}catch(e){}
-if(window.gtag)window.gtag("event","conversion",{event_category:"pedido"});
+try{if(window.gtag)window.gtag("event","conversion",{send_to:"AW-18600990119/5bgbCJ3pj8IdEKer0qVF",value:Number(r.total)||1,currency:"BRL"})}catch(e){}
 if(fotos.length){try{if(await sharePics(text)){toast("No WhatsApp, escolha a conversa "+CONFIG.nome+". O texto também está copiado.");return}}catch(e){if(e&&e.name==="AbortError")return}
 openWa(text);$("sheet").classList.add("on");return}
 openWa(text);
