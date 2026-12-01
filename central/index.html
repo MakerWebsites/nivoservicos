@@ -147,7 +147,7 @@ async function iniciarFirebase(){if(fb)return fb;try{const j=await api({api:'con
   const reg=await navigator.serviceWorker.register('sw.js?c='+encodeURIComponent(JSON.stringify(cfg)),{scope:'./'});
   const {initializeApp}=await import(FB+'firebase-app.js');const M=await import(FB+'firebase-messaging.js');
   if(!(await M.isSupported()))return null;const app=initializeApp(cfg);const messaging=M.getMessaging(app);
-  M.onMessage(messaging,p=>{const d=p.data||{},n=p.notification||{};toast((n.title||d.titulo||'Novo aviso')+' · '+(n.body||d.texto||''));carregar()});
+  M.onMessage(messaging,p=>{const d=p.data||{},n=p.notification||{};const t=n.title||d.titulo||'Central Nivo',b=n.body||d.texto||'';try{reg.showNotification(t,{body:b,icon:'icone-192.png',badge:'badge.png',tag:d.sid||'nivo',data:d})}catch(e){}toast(t+' · '+b);carregar()});
   fb={reg,M,messaging};return fb}catch(e){console.warn(e);return null}}
 async function ativarNotif(){const b=$('#ativar');b.disabled=true;b.textContent='Ativando...';
   try{const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Permissão negada');render();return}
