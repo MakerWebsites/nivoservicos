@@ -19,7 +19,7 @@
 button,input,textarea,select{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:5;background:var(--az);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
 .hrow{display:flex;align-items:center;gap:10px}.hrow h1{font-size:19px;margin:0;flex:1}.hrow small{opacity:.8;font-size:12px}
-.ib{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;min-width:40px;height:40px;font-size:18px;cursor:pointer}
+.gira{animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}.ib{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;min-width:40px;height:40px;font-size:18px;cursor:pointer}
 .busca{margin-top:10px}.busca input{width:100%;border:0;border-radius:10px;padding:11px 12px;font-size:16px;background:rgba(255,255,255,.95);color:#141826}
 .abas{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--ln);position:sticky;top:var(--hh,108px);z-index:4;scrollbar-width:none}
 .aba{flex:none;border:1px solid var(--ln);background:transparent;border-radius:20px;padding:7px 12px;font-size:14px;cursor:pointer;white-space:nowrap}.aba b{margin-left:4px}.aba.on{background:var(--az);border-color:var(--az);color:#fff}
@@ -66,7 +66,7 @@ const SITS=['Novo','Chamei','Respondeu','Agendado','Montado','Perdido'];
 const MOTIVOS=['Achou caro','Já contratou outro','Não respondeu','Desistiu do serviço','Fora da região','Outro'];
 let K=localStorage.getItem('nvk')||'',dados=JSON.parse(localStorage.getItem('nvd')||'null'),aba=localStorage.getItem('nva')||'quentes',q='';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2500)}
-async function api(params){const u=new URL(API);u.searchParams.set('k',K);for(const k in params)u.searchParams.set(k,params[k]);const r=await fetch(u,{cache:'no-store'});return r.json()}
+async function api(params){const u=new URL(API);u.searchParams.set('k',K);for(const k in params)u.searchParams.set(k,params[k]);const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('servidor '+r.status);return r.json()}
 const fone=n=>{n=String(n||'').replace(/\D/g,'');return n.length===11?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:n.length===10?`(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}`:n};
 const wa=(n,t)=>{n=String(n||'').replace(/\D/g,'');if(n.length<=11)n='55'+n;return 'https://wa.me/'+n+(t?'?text='+encodeURIComponent(t):'')};
 function rel(t){if(!t)return'';const m=Math.round((Date.now()-t)/60000);if(m<1)return'agora';if(m<60)return`há ${m} min`;const h=Math.round(m/60);if(h<24)return`há ${h} h`;const d=Math.round(h/24);return d===1?'ontem':`há ${d} dias`}
@@ -101,7 +101,7 @@ function render(){
   <nav class="abas">${Object.keys(FILTROS).map(k=>`<button class="aba${k===aba?' on':''}" data-a="${k}">${FILTROS[k][0]}<b>${cont[k]}</b></button>`).join('')}</nav>
   <main>${notif}${lista.map(card).join('')||`<p class="vazio">${aba==='quentes'?'Nenhum cliente esperando agora. Quando alguém deixar o WhatsApp no site, aparece aqui e no seu celular.':'Nada por aqui.'}</p>`}</main>`;
   document.documentElement.style.setProperty('--hh',$('#hd').offsetHeight+'px');
-  $('#att').onclick=()=>carregar(true);
+  $('#att').onclick=e=>{e.currentTarget.classList.add('gira');carregar(true)};
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{aba=b.dataset.a;localStorage.setItem('nva',aba);render();scrollTo(0,0)});
   document.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.sid});
@@ -125,14 +125,14 @@ function ficha(){
   <div class="box"><h3>Anotação</h3><textarea id="nota" placeholder="Ex.: pediu para chamar depois das 18h">${esc(c.nota||'')}</textarea><button class="go sec" id="snota" style="margin-top:8px">Salvar anotação</button></div>
   <div class="box"><h3>Passo a passo no site</h3><ol class="tl">${(c.passos||[]).slice().reverse().map(p=>`<li><time>${hora(p[0])}</time><b>${esc(p[1])}</b>${p[2]?`<small>${esc(p[2])}</small>`:''}</li>`).join('')||'<li>Sem passos registrados.</li>'}</ol></div></div>`;
   $('#volta').onclick=()=>history.length>1?history.back():(location.hash='');
-  f.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{if(spam&&!confirm('Você já chamou esse cliente nas últimas 24 horas. Mandar mesmo assim?'))return;const m=msgs(c)[+b.dataset.m];window.open(wa(c.wpp,m[1]),'_blank');c.chamei=Date.now();if(c.sit==='Novo')c.sit='Chamei';salvarLocal();api({api:'chamei',sid:c.sid}).catch(()=>{});setTimeout(ficha,300)});
+  f.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{if(spam&&!confirm('Você já chamou esse cliente nas últimas 24 horas. Mandar mesmo assim?'))return;const m=msgs(c)[+b.dataset.m];window.open(wa(c.wpp,m[1]),'_blank');c.chamei=Date.now();if(c.sit==='Novo')c.sit='Chamei';salvarLocal();api({api:'chamei',c:c.sid}).catch(()=>{});setTimeout(ficha,300)});
   f.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const v=b.dataset.s;if(v==='Perdido'){$('#motivos').classList.add('on');return}await mudar(c,v,'')});
   f.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>mudar(c,'Perdido',b.dataset.mo));
-  $('#snota').onclick=async()=>{c.nota=$('#nota').value;salvarLocal();try{await api({api:'nota',sid:c.sid,v:c.nota});toast('Anotação salva')}catch(e){toast('Sem internet. Tente de novo.')}};
+  $('#snota').onclick=async()=>{c.nota=$('#nota').value;salvarLocal();try{await api({api:'nota',c:c.sid,v:c.nota});toast('Anotação salva')}catch(e){toast(navigator.onLine?'Não salvou ('+e.message+'). Tente de novo.':'Sem internet. Tente de novo.')}};
 }
-async function mudar(c,v,m){c.sit=v;c.motivo=m;if(v==='Chamei'&&!c.chamei)c.chamei=Date.now();salvarLocal();ficha();try{await api({api:'sit',sid:c.sid,v,m});toast('Situação: '+v)}catch(e){toast('Sem internet. Tente de novo.')}}
+async function mudar(c,v,m){c.sit=v;c.motivo=m;if(v==='Chamei'&&!c.chamei)c.chamei=Date.now();salvarLocal();ficha();try{await api({api:'sit',c:c.sid,v,m});toast('Situação: '+v)}catch(e){toast(navigator.onLine?'Não salvou ('+e.message+'). Tente de novo.':'Sem internet. Tente de novo.')}}
 function salvarLocal(){try{localStorage.setItem('nvd',JSON.stringify(dados))}catch(e){}}
-async function carregar(manual){if(!K)return;try{const j=await api({api:'lista'});if(!j.ok){if(j.erro==='chave'){K='';localStorage.removeItem('nvk');toast('Chave inválida')}render();return}dados=j;salvarLocal();render();ficha();if(manual)toast('Atualizado')}catch(e){if(manual)toast('Sem internet. Mostrando os últimos dados.')}}
+async function carregar(manual){if(!K)return;try{const j=await api({api:'lista'});if(!j.ok){if(j.erro==='chave'){K='';localStorage.removeItem('nvk');toast('Chave inválida')}render();return}const mud=JSON.stringify(j.clientes)!==JSON.stringify(dados&&dados.clientes);dados=j;salvarLocal();const ae=document.activeElement;if(mud||manual){if(!(ae&&ae.id==='q'))render();if(!(ae&&ae.id==='nota'))ficha()}else{const h=$('#hd small');if(h)h.textContent='Atualizado agora'}if(manual)toast('Atualizado')}catch(e){if(manual)toast('Sem internet. Mostrando os últimos dados.')}}
 async function entrar(){const v=$('#chave').value.trim();if(!v)return;K=v;try{const j=await api({api:'lista'});if(!j.ok){K='';toast('Chave errada');return}localStorage.setItem('nvk',K);dados=j;salvarLocal();render();iniciarFirebase()}catch(e){K='';toast('Sem internet')}}
 // Notificações
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -157,7 +157,7 @@ async function ativarNotif(){const b=$('#ativar');b.disabled=true;b.textContent=
   catch(e){console.warn(e);toast('Não deu para ativar: '+(e.message||e));b.disabled=false;b.textContent='Tentar de novo'}}
 addEventListener('hashchange',ficha);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
-setInterval(()=>{if(!document.hidden)carregar()},60000);
+setInterval(()=>{if(!document.hidden)carregar()},15000);addEventListener('online',()=>carregar());if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',()=>carregar());
 render();ficha();carregar();
 if(K&&typeof Notification!=='undefined'&&Notification.permission==='granted')iniciarFirebase().then(async f=>{if(!f)return;try{const t=await f.M.getToken(f.messaging,{serviceWorkerRegistration:f.reg});if(t)api({api:'token',t})}catch(e){}});
 else if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
