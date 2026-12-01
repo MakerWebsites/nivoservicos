@@ -1,6 +1,6 @@
 // Service worker da Central Nivo: guarda o app para abrir sem internet
 // e recebe as notificações do Firebase com o app fechado.
-const V = 'central-v6';
+const V = 'central-v7';
 const ARQ = ['./', './index.html', './manifest.webmanifest', './icone-192.png', './icone-512.png', './badge.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(ARQ)).then(() => self.skipWaiting())); });
