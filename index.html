@@ -267,7 +267,7 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 .combo{margin:6px 0 0;font-size:14px;font-weight:700;color:#3fe0a0}.combo:empty{display:none}.trust2{margin:6px 0 10px;font-size:13px;opacity:.85}
 .resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#e9fff5;border:1px solid #3fe0a0;color:#0b3d2a}.resume b{font-size:15px}.resume .rb{display:flex;gap:8px}.resume button{min-height:40px;padding:0 14px;border-radius:10px;border:0;font:700 14px Inter,sans-serif;cursor:pointer}.resume .rgo{background:#0b3d2a;color:#fff}.resume .rno{background:transparent;color:#0b3d2a;text-decoration:underline}
 .fab{position:fixed;right:16px;bottom:16px;z-index:5;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:bottom .3s,opacity .2s}.fab svg{width:30px;height:30px}body.mobon .fab{bottom:calc(var(--mobh,80px) + 12px)}body.typing .fab{opacity:0;pointer-events:none}
-</style>
+.wcedo{margin-top:16px;border:2px solid #25d366;border-radius:16px;padding:14px;background:rgba(37,211,102,.07)}.wcedo b{display:block;font-size:16px}.wcedo p{margin:4px 0 10px;font-size:14px;color:var(--soft)}.wcrow{display:flex;gap:8px}.wcrow input{flex:1;min-width:0;font-size:16px;padding:12px;border-radius:12px;border:1px solid #cfd5e3}.wcrow button{border:0;border-radius:12px;background:#25d366;color:#fff;font-weight:700;font-size:16px;padding:0 16px;cursor:pointer}.wcedo small{display:block;color:#c0392b;margin-top:6px}#wcOk p{margin-bottom:0}</style>
 <link rel="canonical" href="https://www.nivoservicos.com.br/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Nivo Serviços", "description": "Montagem de móveis na Zona Sul de São Paulo com o valor na hora.", "url": "https://www.nivoservicos.com.br/", "telephone": "+55-11-93745-7836", "image": "https://www.nivoservicos.com.br/img/og.jpg", "logo": "https://www.nivoservicos.com.br/img/apple-touch-icon.png", "priceRange": "R$", "address": {"@type": "PostalAddress", "addressLocality": "Embu-Guaçu", "addressRegion": "SP", "addressCountry": "BR"}, "areaServed": ["Santo Amaro", "Campo Limpo", "Capão Redondo", "Jardim Ângela", "Jardim São Luís", "Grajaú", "Cidade Dutra", "Cidade Ademar", "Jabaquara", "Campo Grande", "Parelheiros", "Socorro", "Itapecerica da Serra", "Embu das Artes", "Embu-Guaçu", "Taboão da Serra"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00"}], "paymentAccepted": "Pix, dinheiro, cartão de crédito"}</script>
 </head>
@@ -303,6 +303,13 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 <p class="hint">Escreva o nome do móvel ou toque em um cômodo. Depois toque no móvel para adicionar.</p>
 <div class="chips" id="cats" role="group" aria-label="Categorias"></div>
 <div id="shelves" data-clarity-unmask="true"></div>
+<div class="wcedo" id="wcedo" hidden>
+<div id="wcForm"><b>📲 Receber esse orçamento no WhatsApp</b>
+<p>Mando o valor por escrito e já te digo os horários livres.</p>
+<div class="wcrow"><input id="wc" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(11) 90000-0000" aria-label="Seu WhatsApp"><button type="button" id="wcGo">Receber</button></div>
+<small id="wcErr" hidden>Confere o número: precisa ter DDD + 8 ou 9 dígitos.</small></div>
+<div id="wcOk" hidden><b>✓ Pronto! Já te chamo no WhatsApp.</b><p>Se quiser, continue abaixo para escolher o dia.</p></div>
+</div>
 </section>
 
 <section class="panel" id="s2">
@@ -822,6 +829,18 @@ let ultW="";const chk=()=>{const w=$("wpp").value.replace(/\D/g,"");const k=w+"|
 $("wpp").addEventListener("blur",chk);$("nome").addEventListener("blur",chk);$("wpp").addEventListener("input",e=>{const d=e.target.value.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"").slice(0,11);const f=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d;if(e.inputType!=="deleteContentBackward"&&f!==e.target.value)e.target.value=f;try{const o=JSON.parse(localStorage.getItem("nv1")||"{}");o.wpp=e.target.value;localStorage.setItem("nv1",JSON.stringify(o))}catch(x){}clearTimeout(chk.t);chk.t=setTimeout(chk,2000)});
 let saiu=0;document.addEventListener("visibilitychange",()=>{if(document.hidden&&Date.now()-saiu>60000){saiu=Date.now();track("saiu")}});
 window.nvHook=function(n,t){const m={cep_ok:"cep",pedido_bloqueado:"pedido_bloqueado",pedido_enviado:"pedido_enviado",whatsapp_direto:"whatsapp_direto",whatsapp_flutuante:"whatsapp_direto"}[n];if(m==="cep"){const c=$("cep").value.replace(/\D/g,"");try{if(localStorage.getItem("nvcep")===c)return;localStorage.setItem("nvcep",c)}catch(e){}}if(m)track(m,n==="pedido_bloqueado"&&t?t.motivo:"")};
+})()</script>
+<script>(()=>{const $=id=>document.getElementById(id);const box=$("wcedo"),inp=$("wc"),main=$("wpp");
+const fmt=v=>{const d=v.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"").slice(0,11);return d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d};
+const feito=()=>/^\d{10,11}$/.test(main.value.replace(/\D/g,""));
+const mostra=n=>{box.hidden=!n;if(n){$("wcForm").hidden=feito();$("wcOk").hidden=!feito()}};
+document.addEventListener("nv:render",e=>mostra(e.detail>0));
+inp.addEventListener("input",e=>{if(e.inputType!=="deleteContentBackward")inp.value=fmt(inp.value);$("wcErr").hidden=true});
+const ir=()=>{const d=inp.value.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");if(!/^\d{10,11}$/.test(d)){$("wcErr").hidden=false;inp.focus();return}
+ main.value=fmt(d);main.dispatchEvent(new Event("input",{bubbles:true}));main.dispatchEvent(new Event("blur"));inp.blur();
+ try{window.ev&&window.ev("whatsapp_cedo")}catch(x){}$("wcForm").hidden=true;$("wcOk").hidden=false};
+$("wcGo").addEventListener("click",ir);inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ir()}});
+main.addEventListener("input",()=>{if(!box.hidden){$("wcForm").hidden=feito();$("wcOk").hidden=!feito()}});
 })()</script>
 </body>
 </html>
