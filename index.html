@@ -322,7 +322,7 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 <section class="panel" id="s3">
 <h3><span class="num">3</span>Onde e quando?</h3>
 <div class="form">
-<div><label for="cep">CEP de onde vai ser a montagem</label><p class="hint fh">Digite o CEP e o endereço aparece sozinho.</p>
+<div><label for="cep">CEP de onde vai ser a montagem</label><p class="hint fh">Serve só para calcular a distância. O endereço aparece sozinho e o número da casa você só passa quando confirmar.</p>
 <div class="cepRow"><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"><a class="hint" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Não sei o CEP</a></div>
 <div class="addr" id="addr" role="status"></div></div>
 <div class="two" id="addrBox" hidden>
@@ -625,7 +625,7 @@ function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"
 function diaEscolhido(){const n=new Date();if(st.quando==="hoje")return n;if(st.quando==="amanha"){const d=new Date(n);d.setDate(d.getDate()+1);return d}const v=$("data").value;if(!v)return null;const[y,m,dd]=v.split("-").map(Number);return new Date(y,m-1,dd)}
 function hojeOk(){const n=new Date(),w=n.getDay(),h=n.getHours();return w!==0&&(w===6?h<11:h<15)}
 function agendaErro(r){const d=diaEscolhido();if(!d)return"";const w=d.getDay();if(w===0)return"Domingo estamos fechados. Escolha outro dia.";if(w===6&&r.lvl==="grande")return"Serviço grande ocupa o dia todo, e no sábado atendemos só até as 14h. Escolha um dia de segunda a sexta.";return""}
-function check(r){if(!r.units.length)return["Escolha pelo menos um móvel.","s1"];if(!st.addr||!st.addr.ok)return["Digite o CEP do local da montagem.","s3"];if(st.quando==="data"&&!$("data").value)return["Escolha a data.","s3"];const ae=agendaErro(r);if(ae)return[ae,"s3"];return["",""]}
+function check(r){if(!r.units.length)return["Escolha pelo menos um móvel.","s1"];if(!st.addr||!st.addr.ok)return["Falta só o CEP para calcular o deslocamento 👇","s3"];if(st.quando==="data"&&!$("data").value)return["Escolha a data.","s3"];const ae=agendaErro(r);if(ae)return[ae,"s3"];return["",""]}
 function seg(id,key){$(id).querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st[key]))}
 let shown=0;function countTo(to,suf){const from=shown;shown=to;const els=[$("total"),$("mtotal")];if(from===to){els.forEach(e=>e.textContent=brl(to)+suf);return}els.forEach(e=>{e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")});if(matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(e=>e.textContent=brl(to)+suf);return}const t0=performance.now(),d=450;cancelAnimationFrame(countTo.a);const step=t=>{const p=Math.min(1,(t-t0)/d),v=from+(to-from)*(1-Math.pow(1-p,3));els.forEach(e=>e.textContent=brl(v)+suf);if(p<1)countTo.a=requestAnimationFrame(step)};countTo.a=requestAnimationFrame(step)}
 let justAdded=null;
