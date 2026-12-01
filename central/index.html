@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d3cff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Central Nivo">
+<title>Central Nivo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" href="icone-192.png">
+<style>
+:root{--az:#1d3cff;--vd:#3fe0a0;--fd:#f2f4f9;--card:#fff;--tx:#141826;--sv:#5d6378;--ln:#e3e6ef;--qt:#ff5a36;--ok:#0a8f55}
+@media(prefers-color-scheme:dark){:root{--fd:#0d1020;--card:#171b2e;--tx:#eef0f7;--sv:#9aa1b8;--ln:#262b45}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--fd);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--az);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.hrow{display:flex;align-items:center;gap:10px}.hrow h1{font-size:19px;margin:0;flex:1}.hrow small{opacity:.8;font-size:12px}
+.ib{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;min-width:40px;height:40px;font-size:18px;cursor:pointer}
+.busca{margin-top:10px}.busca input{width:100%;border:0;border-radius:10px;padding:11px 12px;font-size:16px;background:rgba(255,255,255,.95);color:#141826}
+.abas{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--ln);position:sticky;top:var(--hh,108px);z-index:4;scrollbar-width:none}
+.aba{flex:none;border:1px solid var(--ln);background:transparent;border-radius:20px;padding:7px 12px;font-size:14px;cursor:pointer;white-space:nowrap}.aba b{margin-left:4px}.aba.on{background:var(--az);border-color:var(--az);color:#fff}
+main{padding:12px;max-width:760px;margin:0 auto;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.aviso{background:var(--card);border:2px solid var(--az);border-radius:14px;padding:14px;margin-bottom:12px;font-size:15px}.aviso b{display:block;margin-bottom:4px}.aviso .go{margin-top:10px}
+.go{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;background:var(--az);color:#fff;text-align:center;text-decoration:none}
+.go.wa{background:#25d366}.go.sec{background:transparent;border:1px solid var(--ln);color:var(--tx);font-weight:600}
+.c{background:var(--card);border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;border-left:5px solid transparent}
+.c.quente{border-left-color:var(--qt)}.c.enviou{border-left-color:var(--ok)}
+.l1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.l1 b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.val{font-weight:800;color:var(--ok);white-space:nowrap}
+.bar{display:flex;gap:4px;margin:9px 0 7px}.bar i{flex:1;height:6px;border-radius:3px;background:var(--ln)}.bar i.on{background:var(--vd)}
+.l3{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sv);align-items:center}
+.chip{font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--ln);color:var(--tx)}
+.chip.Novo{background:#ffe3dc;color:#a1270b}.chip.Chamei{background:#fff1c7;color:#7a5500}.chip.Respondeu{background:#dbe7ff;color:#1c3c9c}.chip.Agendado{background:#d9f7ea;color:#05613a}.chip.Montado{background:#0a8f55;color:#fff}.chip.Perdido{background:#e6e7ec;color:#555}
+.vazio{text-align:center;color:var(--sv);margin:50px 10px}
+#ficha{position:fixed;inset:0;z-index:20;background:var(--fd);overflow-y:auto;display:none}#ficha.on{display:block}
+.fh{position:sticky;top:0;background:var(--az);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 12px;display:flex;gap:10px;align-items:center;z-index:2}.fh h2{margin:0;font-size:18px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fb{padding:14px;max-width:760px;margin:0 auto;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.box{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}.box h3{margin:0 0 10px;font-size:15px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}.dl dt{color:var(--sv)}.dl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.msgs{display:grid;gap:8px}.msgs button{text-align:left;border:1px solid var(--ln);background:transparent;border-radius:12px;padding:11px 12px;cursor:pointer;font-size:14px}.msgs button b{display:block;font-size:15px;margin-bottom:2px}.msgs button span{color:var(--sv)}
+.alerta{background:#fff1c7;color:#5c4200;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.sits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sits button{border:1px solid var(--ln);background:transparent;border-radius:10px;padding:11px 6px;font-size:14px;font-weight:600;cursor:pointer}.sits button.on{background:var(--az);border-color:var(--az);color:#fff}
+.motivos{display:none;flex-wrap:wrap;gap:6px;margin-top:10px}.motivos.on{display:flex}.motivos button{border:1px solid var(--ln);background:transparent;border-radius:20px;padding:7px 12px;font-size:14px;cursor:pointer}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--ln)}.tl li{position:relative;padding:0 0 12px 14px;font-size:14px}.tl li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--az)}
+.tl time{color:var(--sv);font-size:12px;display:block}.tl small{display:block;color:var(--sv)}
+textarea{width:100%;min-height:80px;border:1px solid var(--ln);border-radius:10px;padding:10px;background:transparent;font-size:16px}
+.login{max-width:420px;margin:15vh auto 0;padding:20px;text-align:center}.login img{width:84px;border-radius:20px}.login input{width:100%;font-size:18px;padding:13px;border-radius:12px;border:1px solid var(--ln);margin:16px 0 10px;text-align:center;background:var(--card)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#141826;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none;max-width:90vw}.toast.on{opacity:1}
+.atual{font-size:12px;color:var(--sv);text-align:center;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ficha" aria-live="polite"></div>
+<div class="toast" id="toast"></div>
+<script type="module">
+const API='https://script.google.com/macros/s/AKfycbwkPvp3gEJPpc76XS_KEi2FvHBaeEtX99Scjw9gDuzh06DMZw3sGROWs9HBbS17lX9p5g/exec';
+const FB='https://www.gstatic.com/firebasejs/10.14.1/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ETAPAS=['Visitou','Escolheu móvel','Digitou o CEP','Deixou o WhatsApp','Enviou o pedido'];
+const SITS=['Novo','Chamei','Respondeu','Agendado','Montado','Perdido'];
+const MOTIVOS=['Achou caro','Já contratou outro','Não respondeu','Desistiu do serviço','Fora da região','Outro'];
+let K=localStorage.getItem('nvk')||'',dados=JSON.parse(localStorage.getItem('nvd')||'null'),aba=localStorage.getItem('nva')||'quentes',q='';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2500)}
+async function api(params){const u=new URL(API);u.searchParams.set('k',K);for(const k in params)u.searchParams.set(k,params[k]);const r=await fetch(u,{cache:'no-store'});return r.json()}
+const fone=n=>{n=String(n||'').replace(/\D/g,'');return n.length===11?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:n.length===10?`(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}`:n};
+const wa=(n,t)=>{n=String(n||'').replace(/\D/g,'');if(n.length<=11)n='55'+n;return 'https://wa.me/'+n+(t?'?text='+encodeURIComponent(t):'')};
+function rel(t){if(!t)return'';const m=Math.round((Date.now()-t)/60000);if(m<1)return'agora';if(m<60)return`há ${m} min`;const h=Math.round(m/60);if(h<24)return`há ${h} h`;const d=Math.round(h/24);return d===1?'ontem':`há ${d} dias`}
+function hora(t){return new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+const quente=c=>c.wpp&&!c.enviou&&['Novo','Chamei','Respondeu'].includes(c.sit||'Novo');
+function prioridade(c){let p=0;if(quente(c)){p+=1000;if((c.sit||'Novo')==='Novo')p+=500;p+=Math.min(300,(Number(c.total)||0)/2);p-=Math.min(400,(Date.now()-(c.contato||c.ult))/60000/3)}else if(c.enviou&&!['Montado','Perdido'].includes(c.sit))p+=600;else if(c.itens)p+=100;return p}
+const FILTROS={
+  quentes:['🔥 Quentes',c=>quente(c)],
+  enviaram:['✅ Enviaram',c=>c.enviou&&!['Montado','Perdido'].includes(c.sit)],
+  agendados:['📅 Agendados',c=>c.sit==='Agendado'],
+  orcaram:['🧾 Orçamentos',c=>c.itens],
+  todos:['Todos',c=>true],
+  fechados:['Montados',c=>c.sit==='Montado'],
+  perdidos:['Perdidos',c=>c.sit==='Perdido']};
+function nome(c){return c.nome||(c.wpp?fone(c.wpp):'Visitante sem nome')}
+function msgs(c){const n=(c.nome||'').split(' ')[0];const oi=`Oi${n?', '+n:''}! Aqui é o Antolin, da Nivo Serviços 😊\n\n`;const it=c.itens?` para ${c.itens}`:'';const ba=c.bairro?` aí no ${c.bairro}`:'';
+  const L=[['Desistiu no meio',oi+`Vi que você montou um orçamento no nosso site${it}${ba}.\n\nFicou alguma dúvida? Se quiser, eu já seguro um horário para você. É só responder "pode ser".`]];
+  if(Number(c.total)>=300)L.push(['Valor alto (parcelamento)',oi+`Vi seu orçamento de R$ ${c.total} no nosso site${it}.\n\nDá para parcelar no cartão, e você só paga no final, depois de conferir tudo montado. Quer que eu reserve um horário para você?`]);
+  if(c.quando)L.push(['Reservar o dia',oi+`Vi seu orçamento no nosso site${it}. Já deixei ${String(c.quando).toLowerCase()} reservado para você. Posso confirmar?`]);
+  L.push(['Só abrir a conversa','']);return L}
+function render(){
+  const app=$('#app');
+  if(!K){app.innerHTML=`<div class="login"><img src="icone-192.png" alt=""><h1>Central Nivo</h1><p>Digite a chave da central para entrar.</p><input id="chave" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="Chave"><button class="go" id="entrar">Entrar</button></div>`;
+    $('#entrar').onclick=entrar;$('#chave').onkeydown=e=>{if(e.key==='Enter')entrar()};return}
+  const L=(dados&&dados.clientes)||[];
+  const cont={};for(const k in FILTROS)cont[k]=L.filter(FILTROS[k][1]).length;
+  let lista=L.filter(FILTROS[aba][1]);
+  if(q){const n=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');lista=lista.filter(c=>[c.nome,c.wpp,c.bairro,c.itens,c.cidade].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(n))}
+  lista.sort((a,b)=>prioridade(b)-prioridade(a)||b.ult-a.ult);
+  const notif=avisoNotif();
+  app.innerHTML=`<header id="hd"><div class="hrow"><h1>Central Nivo<br><small>${dados?'Atualizado '+rel(dados.agora):'Carregando...'}</small></h1><button class="ib" id="att" aria-label="Atualizar">↻</button></div><div class="busca"><input id="q" type="search" placeholder="Buscar nome, telefone ou bairro" value="${esc(q)}"></div></header>
+  <nav class="abas">${Object.keys(FILTROS).map(k=>`<button class="aba${k===aba?' on':''}" data-a="${k}">${FILTROS[k][0]}<b>${cont[k]}</b></button>`).join('')}</nav>
+  <main>${notif}${lista.map(card).join('')||`<p class="vazio">${aba==='quentes'?'Nenhum cliente esperando agora. Quando alguém deixar o WhatsApp no site, aparece aqui e no seu celular.':'Nada por aqui.'}</p>`}</main>`;
+  document.documentElement.style.setProperty('--hh',$('#hd').offsetHeight+'px');
+  $('#att').onclick=()=>carregar(true);
+  $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{aba=b.dataset.a;localStorage.setItem('nva',aba);render();scrollTo(0,0)});
+  document.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.sid});
+  const an=$('#ativar');if(an)an.onclick=ativarNotif;
+}
+function card(c){const et=ETAPAS.indexOf(c.etapa);const cls=quente(c)?' quente':c.enviou?' enviou':'';
+  return `<div class="c${cls}" data-sid="${esc(c.sid)}"><div class="l1"><b>${quente(c)?'🔥 ':''}${esc(nome(c))}</b><span class="val">${c.total?'R$ '+esc(c.total):''}</span></div>
+  <div class="bar">${ETAPAS.map((n,i)=>`<i class="${i<=et?'on':''}" title="${n}"></i>`).join('')}</div>
+  <div class="l3"><span class="chip ${esc(c.sit||'Novo')}">${esc(c.sit||'Novo')}</span><span>${esc(c.etapa)}</span>${c.bairro?`<span>· ${esc(c.bairro)}</span>`:''}<span>· ${rel(c.contato||c.ult)}</span></div></div>`}
+function ficha(){
+  const sid=decodeURIComponent(location.hash.slice(1));const f=$('#ficha');
+  const c=sid&&dados&&dados.clientes.find(x=>x.sid===sid);
+  if(!c){f.classList.remove('on');document.body.style.overflow='';return}
+  document.body.style.overflow='hidden';f.classList.add('on');
+  const dd=[['WhatsApp',c.wpp&&fone(c.wpp)],['Móveis',c.itens],['Valor',c.total&&'R$ '+c.total],['Bairro',[c.bairro,c.cidade].filter(Boolean).join(', ')],['CEP',c.cep&&c.cep+'…'],['Distância',c.km],['Quando',c.quando],['Veio de',c.origem],['Aparelho',c.aparelho],['Primeira visita',c.ini&&hora(c.ini)]].filter(x=>x[1]);
+  const spam=c.chamei&&Date.now()-c.chamei<24*3600e3;
+  f.innerHTML=`<div class="fh"><button class="ib" id="volta" aria-label="Voltar">←</button><h2>${esc(nome(c))}</h2></div><div class="fb">
+  <div class="box"><div class="l3" style="margin-bottom:10px"><span class="chip ${esc(c.sit)}">${esc(c.sit)}</span><span>${esc(c.etapa)}</span>${c.enviou?'<span>· ✅ enviou o pedido</span>':''}</div><dl class="dl">${dd.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div>
+  ${c.wpp?`<div class="box"><h3>Chamar no WhatsApp</h3>${spam?`<div class="alerta">⚠️ Você já chamou ${rel(c.chamei)}. Espere a resposta antes de mandar outra mensagem, para não ser marcado como spam.</div>`:''}${c.enviou?'<div class="alerta" style="background:#d9f7ea;color:#05613a">Esse cliente já mandou o pedido no seu WhatsApp. Responda por lá.</div>':''}<div class="msgs">${msgs(c).map((m,i)=>`<button data-m="${i}"><b>${m[0]}</b><span>${esc(m[1].split('\n').filter(Boolean).slice(1).join(' ').slice(0,90)||'Abre a conversa sem mensagem pronta')}${m[1].length>120?'…':''}</span></button>`).join('')}</div></div>`:'<div class="box"><h3>Sem WhatsApp</h3><p style="margin:0;color:var(--sv)">Esse visitante não deixou o número. Dá para ver o que ele fez no site logo abaixo.</p></div>'}
+  <div class="box"><h3>Situação</h3><div class="sits">${SITS.map(s=>`<button data-s="${s}" class="${s===c.sit?'on':''}">${s}</button>`).join('')}</div><div class="motivos${c.sit==='Perdido'?' on':''}" id="motivos">${MOTIVOS.map(m=>`<button data-mo="${m}"${m===c.motivo?' style="background:var(--az);color:#fff;border-color:var(--az)"':''}>${m}</button>`).join('')}</div></div>
+  <div class="box"><h3>Anotação</h3><textarea id="nota" placeholder="Ex.: pediu para chamar depois das 18h">${esc(c.nota||'')}</textarea><button class="go sec" id="snota" style="margin-top:8px">Salvar anotação</button></div>
+  <div class="box"><h3>Passo a passo no site</h3><ol class="tl">${(c.passos||[]).slice().reverse().map(p=>`<li><time>${hora(p[0])}</time><b>${esc(p[1])}</b>${p[2]?`<small>${esc(p[2])}</small>`:''}</li>`).join('')||'<li>Sem passos registrados.</li>'}</ol></div></div>`;
+  $('#volta').onclick=()=>history.length>1?history.back():(location.hash='');
+  f.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{if(spam&&!confirm('Você já chamou esse cliente nas últimas 24 horas. Mandar mesmo assim?'))return;const m=msgs(c)[+b.dataset.m];window.open(wa(c.wpp,m[1]),'_blank');c.chamei=Date.now();if(c.sit==='Novo')c.sit='Chamei';salvarLocal();api({api:'chamei',sid:c.sid}).catch(()=>{});setTimeout(ficha,300)});
+  f.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const v=b.dataset.s;if(v==='Perdido'){$('#motivos').classList.add('on');return}await mudar(c,v,'')});
+  f.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>mudar(c,'Perdido',b.dataset.mo));
+  $('#snota').onclick=async()=>{c.nota=$('#nota').value;salvarLocal();try{await api({api:'nota',sid:c.sid,v:c.nota});toast('Anotação salva')}catch(e){toast('Sem internet. Tente de novo.')}};
+}
+async function mudar(c,v,m){c.sit=v;c.motivo=m;if(v==='Chamei'&&!c.chamei)c.chamei=Date.now();salvarLocal();ficha();try{await api({api:'sit',sid:c.sid,v,m});toast('Situação: '+v)}catch(e){toast('Sem internet. Tente de novo.')}}
+function salvarLocal(){try{localStorage.setItem('nvd',JSON.stringify(dados))}catch(e){}}
+async function carregar(manual){if(!K)return;try{const j=await api({api:'lista'});if(!j.ok){if(j.erro==='chave'){K='';localStorage.removeItem('nvk');toast('Chave inválida')}render();return}dados=j;salvarLocal();render();ficha();if(manual)toast('Atualizado')}catch(e){if(manual)toast('Sem internet. Mostrando os últimos dados.')}}
+async function entrar(){const v=$('#chave').value.trim();if(!v)return;K=v;try{const j=await api({api:'lista'});if(!j.ok){K='';toast('Chave errada');return}localStorage.setItem('nvk',K);dados=j;salvarLocal();render();iniciarFirebase()}catch(e){K='';toast('Sem internet')}}
+// Notificações
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function avisoNotif(){
+  if(localStorage.getItem('nvn')==='ok'&&typeof Notification!=='undefined'&&Notification.permission==='granted')return'';
+  if(ios&&!standalone)return`<div class="aviso"><b>📲 Instale a central no iPhone para receber os avisos</b>No Safari, toque em <b style="display:inline">Compartilhar</b> (o quadrado com a seta) e depois em <b style="display:inline">Adicionar à Tela de Início</b>. Depois abra a Central pelo ícone novo.</div>`;
+  if(typeof Notification==='undefined'||!('serviceWorker' in navigator))return`<div class="aviso"><b>Este navegador não recebe notificações</b>Abra a central no Safari (iPhone) ou no Chrome (Android).</div>`;
+  if(Notification.permission==='denied')return`<div class="aviso"><b>Notificações bloqueadas</b>Libere as notificações da Central nos ajustes do celular para receber os clientes na hora.</div>`;
+  return`<div class="aviso"><b>🔔 Ative os avisos de clientes</b>Receba no celular, na hora, quem deixou o WhatsApp no site.<button class="go" id="ativar">Ativar notificações</button></div>`}
+let fb=null;
+async function iniciarFirebase(){if(fb)return fb;try{const j=await api({api:'config'});if(!j.ok)throw new Error(j.erro);const cfg=j.config;
+  const reg=await navigator.serviceWorker.register('sw.js?c='+encodeURIComponent(JSON.stringify(cfg)),{scope:'./'});
+  const {initializeApp}=await import(FB+'firebase-app.js');const M=await import(FB+'firebase-messaging.js');
+  if(!(await M.isSupported()))return null;const app=initializeApp(cfg);const messaging=M.getMessaging(app);
+  M.onMessage(messaging,p=>{const d=p.data||{},n=p.notification||{};toast((n.title||d.titulo||'Novo aviso')+' · '+(n.body||d.texto||''));carregar()});
+  fb={reg,M,messaging};return fb}catch(e){console.warn(e);return null}}
+async function ativarNotif(){const b=$('#ativar');b.disabled=true;b.textContent='Ativando...';
+  try{const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Permissão negada');render();return}
+    const f=await iniciarFirebase();if(!f)throw new Error('sem firebase');
+    const t=await f.M.getToken(f.messaging,{serviceWorkerRegistration:f.reg});if(!t)throw new Error('sem token');
+    await api({api:'token',t});localStorage.setItem('nvn','ok');const r=await api({api:'teste'});toast(r.enviados?'Pronto! Chegou uma notificação de teste.':'Ativado. O teste pode demorar alguns segundos.');render()}
+  catch(e){console.warn(e);toast('Não deu para ativar: '+(e.message||e));b.disabled=false;b.textContent='Tentar de novo'}}
+addEventListener('hashchange',ficha);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
+setInterval(()=>{if(!document.hidden)carregar()},60000);
+render();ficha();carregar();
+if(K&&typeof Notification!=='undefined'&&Notification.permission==='granted')iniciarFirebase().then(async f=>{if(!f)return;try{const t=await f.M.getToken(f.messaging,{serviceWorkerRegistration:f.reg});if(t)api({api:'token',t})}catch(e){}});
+else if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+</script>
+</body>
+</html>

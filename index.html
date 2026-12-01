@@ -322,6 +322,11 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 <div><label for="num">Número <span class="opt">(se souber)</span></label><input id="num" inputmode="numeric" autocomplete="address-line2" placeholder="Ex.: 120"></div>
 <div><label for="comp">Complemento <span class="opt">(opcional)</span></label><input id="comp" autocomplete="off" placeholder="Apto, bloco, casa 2"></div>
 </div>
+<div class="two">
+<div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" autocapitalize="words" placeholder="Como podemos te chamar"></div>
+<div><label for="wpp">Seu WhatsApp</label><input id="wpp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(11) 90000-0000"></div>
+</div>
+<p class="hint" style="margin:-4px 0 0">Para te mandar o orçamento e confirmar o horário.</p>
 <div><label>Quando</label><p class="hint fh">Segunda a sexta, das 8h às 18h. Sábado, das 8h às 14h. Domingo fechado. Para hoje, só se tiver horário livre, e custa R$ 40 a mais.</p><div class="seg" id="quando"><button type="button" class="chip" data-v="hoje">Hoje<small>+ R$ 40</small></button><button type="button" class="chip" data-v="amanha" aria-pressed="true">Amanhã</button><button type="button" class="chip" data-v="data">Outro dia</button></div></div>
 <div id="dataBox" hidden><label for="data">Data</label><input type="date" id="data"></div>
 <p class="qwarn" id="qWarn" hidden></p>
@@ -329,10 +334,7 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 <div class="line2"><div><strong>Prender na parede</strong><p class="hint" style="margin:0">Quantas coisas vão ser presas na parede? Ex.: armário de cima da cozinha, painel de TV, prateleira. R$ 30 cada.</p></div><div class="mini"><button type="button" id="fxm" aria-label="Menos pontos">−</button><span id="fx">0</span><button type="button" id="fxp" aria-label="Mais pontos">+</button></div></div>
 <div class="line2"><div><strong>Tem espelho ou vidro?</strong><p class="hint" style="margin:0">Quantos móveis têm espelho ou vidro? R$ 50 cada, porque quebra fácil.</p></div><div class="mini"><button type="button" id="vdm" aria-label="Menos móveis com vidro">−</button><span id="vd">0</span><button type="button" id="vdp" aria-label="Mais móveis com vidro">+</button></div></div>
 <div id="liftBox" hidden><label>Tem alguém para ajudar a levantar?</label><p class="hint fh">Móvel grande precisa de 2 pessoas para ficar em pé. Pode ser alguém da casa. Se não tiver, levamos um ajudante: R$ 180 no primeiro dia e R$ 90 em cada dia a mais.</p><div class="seg" id="lift"><button type="button" class="chip" data-v="sim" aria-pressed="true">Alguém da casa<small>sem custo</small></button><button type="button" class="chip" data-v="nao">Ajudante<small>+ R$ 180</small></button></div></div>
-<div class="two">
 <div><label for="andar">Como é o lugar?</label><select id="andar"><option>Casa ou térreo</option><option>Prédio com elevador</option><option>Prédio só com escada</option></select></div>
-<div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" autocapitalize="words" placeholder="Como podemos te chamar"></div>
-</div>
 <div><label for="obs">Quer avisar alguma coisa? <span class="opt">(se quiser)</span></label><textarea id="obs" placeholder="Ex.: a parede é de gesso, o móvel já está aberto, a portaria fecha às 18h"></textarea></div>
 </div>
 </section>
@@ -636,9 +638,9 @@ $("time").textContent=n?`Serviço ${r.lvl}. O tempo depende da complexidade${r.l
 $("lines").innerHTML=r.lines.map(([a,v,hw,id,q])=>`<li${id?' class="it"':""}><span>${esc(a)}${hw?`<small class="how">Como calculamos: ${esc(hw)}</small>`:""}${id?`<span class="qc"><button type="button" data-m="${esc(id)}" aria-label="Tirar um">−</button><b>${q}</b><button type="button" data-p="${esc(id)}" aria-label="Colocar mais um">+</button></span>`:""}</span><span>${v===null?"pela foto":brl(v)}</span></li>`).join("");$("moreBox").hidden=!r.units.length;
 $("notes").textContent=r.notes.join(" ");
 if($("err").textContent)$("err").textContent=check(r)[0];
-try{localStorage.setItem("nv1",JSON.stringify({qty,fx:st.fx,vd:st.vd,cep:$("cep").value,num:$("num").value,comp:$("comp").value,nome:$("nome").value}))}catch(e){}
+try{localStorage.setItem("nv1",JSON.stringify({qty,fx:st.fx,vd:st.vd,cep:$("cep").value,num:$("num").value,comp:$("comp").value,nome:$("nome").value,wpp:$("wpp").value}))}catch(e){}
 }
-function ev(n,t){try{if(!window.clarity)return;if(t)for(const k in t)if(t[k]!=null&&t[k]!=="")clarity("set",k,String(t[k]).slice(0,60));clarity("event",n)}catch(e){}}window.ev=ev;
+function ev(n,t){try{window.nvHook&&window.nvHook(n,t)}catch(e){}try{if(!window.clarity)return;if(t)for(const k in t)if(t[k]!=null&&t[k]!=="")clarity("set",k,String(t[k]).slice(0,60));clarity("event",n)}catch(e){}}window.ev=ev;window.nvCalc=()=>{const r=calc();const g={};r.units.forEach(u=>g[u.nome]=(g[u.nome]||0)+1);const dq=diaEscolhido();return{itens:Object.entries(g).map(([n,c])=>c+"x "+n).join(", "),total:Math.round(Number(r.total)||0),quando:dq?DIAS[dq.getDay()]+" "+String(dq.getDate()).padStart(2,"0")+"/"+String(dq.getMonth()+1).padStart(2,"0")+", "+String(st.turno).toLowerCase():""}};window.nvAddr=()=>st.addr;
 function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
 function openWa(text){const a=document.createElement("a");a.href=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 const files=()=>fotos.map((f,i)=>new File([f.blob],`movel-${i+1}.jpg`,{type:"image/jpeg"}));
@@ -658,7 +660,7 @@ c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
 const blob=await new Promise(res=>c.toBlob(res,"image/jpeg",.8));return{blob,url:URL.createObjectURL(blob)};
 }
 function drawPhotos(){$("photos").innerHTML=fotos.map((f,i)=>`<div class="ph"><img src="${f.url}" alt="Foto ${i+1} do móvel"><button type="button" data-x="${i}" aria-label="Remover foto ${i+1}">×</button></div>`).join("")}
-try{const s=JSON.parse(localStorage.getItem("nv1")||"null");if(s){Object.assign(qty,s.qty||{});st.fx=s.fx||0;st.vd=s.vd||0;$("nome").value=s.nome||"";$("num").value=s.num||"";$("comp").value=s.comp||"";if(s.cep){$("cep").value=s.cep;setTimeout(()=>buscaCep(s.cep,true),0)}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("nv1")||"null");if(s){Object.assign(qty,s.qty||{});st.fx=s.fx||0;st.vd=s.vd||0;$("nome").value=s.nome||"";$("wpp").value=s.wpp||"";$("num").value=s.num||"";$("comp").value=s.comp||"";if(s.cep){$("cep").value=s.cep;setTimeout(()=>buscaCep(s.cep,true),0)}}}catch(e){}
 function parseLink(raw){raw=String(raw||"").trim();const m=raw.match(/https?:\/\/[^\s]+/i)||raw.match(/\b(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s]*/i);const url=m?m[0]:"";
 let out=(url?raw.replace(url,""):raw).replace(/(olha|olhe|veja|confira|d[aá] uma olhada)[^:]*:?/ig,"").replace(/\b(no|na|do|da)\s+(mercado\s*livre|shopee|amazon|magalu|magazine luiza|casas bahia|aliexpress|temu|shein)\b/ig,"").replace(/(encontrei|achei)( isso| este produto| esse produto)?/ig,"").replace(/[!:|]+/g," ").replace(/\s+/g," ").trim();
 if(!url)return{url:"",text:out};if(/[a-zà-ú]{3,}.*[a-zà-ú]{3,}/i.test(out))return{url,text:out};
@@ -805,5 +807,21 @@ if(tag&&window.IntersectionObserver)new IntersectionObserver(es=>{tagVis=es[0].i
 (()=>{const m=document.querySelector(".mob");if(!m)return;const f=()=>document.body.style.setProperty("--mobh",m.offsetHeight+"px");f();addEventListener("resize",f);if(window.ResizeObserver)new ResizeObserver(f).observe(m)})();
 </script>
 <script>try{const q=new URLSearchParams(location.search);if(window.clarity){clarity("set","origem",q.has("gclid")||q.has("gbraid")||q.has("wbraid")?"google_ads":(document.referrer?new URL(document.referrer).hostname:"direto"))}}catch(e){}document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(a&&!/[?]text=/.test(a.href)&&window.ev)window.ev("whatsapp_direto")},true)</script>
+<script>(()=>{const API="https://script.google.com/macros/s/AKfycbwkPvp3gEJPpc76XS_KEi2FvHBaeEtX99Scjw9gDuzh06DMZw3sGROWs9HBbS17lX9p5g/exec";
+let novo=false,sid="";try{sid=localStorage.getItem("nvsid")||"";if(!sid){novo=true;sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-5);localStorage.setItem("nvsid",sid)}}catch(e){novo=true;sid=Math.random().toString(36).slice(2,14)}
+const q=new URLSearchParams(location.search);let ref="";try{ref=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+const ORIGEM=(q.has("gclid")||q.has("gbraid")||q.has("wbraid")?"Google Ads":/google\./.test(ref)?"Google (busca)":ref&&!/nivoservicos/.test(ref)?ref:"Direto")+(q.get("cat")?" · "+q.get("cat"):"");
+const $=id=>document.getElementById(id);
+function snap(){try{const r=window.nvCalc();const A=window.nvAddr()||{};const km=A.km?(A.km<=20?"até 20 km":A.km<=40?"20 a 40 km":A.km<=70?"40 a 70 km":"fora da área"):"";
+return{itens:r.itens,total:r.total||"",bairro:A.bairro||"",cidade:A.cidade||"",cep:String(A.cep||"").replace(/\D/g,"").slice(0,5),km,quando:r.quando,nome:$("nome").value.trim(),wpp:$("wpp").value.replace(/\D/g,""),origem:ORIGEM,aparelho:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"celular":"computador"}}catch(e){return{origem:ORIGEM}}}
+function track(ev,info){try{fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({sid,ev,info:info||"",s:snap()})}).catch(()=>{})}catch(e){}}
+window.nvTrack=track;
+setTimeout(()=>track(novo?"visita":"voltou"),400);
+let sig="",tm;document.addEventListener("nv:render",()=>{const s=snap();const k=s.itens+"|"+s.total;if(s.itens&&k!==sig){sig=k;clearTimeout(tm);tm=setTimeout(()=>track("movel"),2500)}});
+let ultW="";const chk=()=>{const w=$("wpp").value.replace(/\D/g,"");const k=w+"|"+$("nome").value.trim();if(/^\d{10,11}$/.test(w)&&k!==ultW){ultW=k;track("contato")}};
+$("wpp").addEventListener("blur",chk);$("nome").addEventListener("blur",chk);$("wpp").addEventListener("input",e=>{const d=e.target.value.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"").slice(0,11);const f=d.length>10?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length>6?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d;if(e.inputType!=="deleteContentBackward"&&f!==e.target.value)e.target.value=f;try{const o=JSON.parse(localStorage.getItem("nv1")||"{}");o.wpp=e.target.value;localStorage.setItem("nv1",JSON.stringify(o))}catch(x){}clearTimeout(chk.t);chk.t=setTimeout(chk,2000)});
+let saiu=0;document.addEventListener("visibilitychange",()=>{if(document.hidden&&Date.now()-saiu>60000){saiu=Date.now();track("saiu")}});
+window.nvHook=function(n,t){const m={cep_ok:"cep",pedido_bloqueado:"pedido_bloqueado",pedido_enviado:"pedido_enviado",whatsapp_direto:"whatsapp_direto",whatsapp_flutuante:"whatsapp_direto"}[n];if(m==="cep"){const c=$("cep").value.replace(/\D/g,"");try{if(localStorage.getItem("nvcep")===c)return;localStorage.setItem("nvcep",c)}catch(e){}}if(m)track(m,n==="pedido_bloqueado"&&t?t.motivo:"")};
+})()</script>
 </body>
 </html>
