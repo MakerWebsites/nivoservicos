@@ -130,7 +130,12 @@ function ficha(){
   f.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>mudar(c,'Perdido',b.dataset.mo));
   $('#snota').onclick=async()=>{c.nota=$('#nota').value;salvarLocal();try{await api({api:'nota',cli:c.sid,v:c.nota});toast('Anotação salva')}catch(e){toast(navigator.onLine?'Não salvou ('+e.message+'). Tente de novo.':'Sem internet. Tente de novo.')}};
 }
-async function mudar(c,v,m){c.sit=v;c.motivo=m;if(v==='Chamei'&&!c.chamei)c.chamei=Date.now();salvarLocal();ficha();try{await api({api:'sit',cli:c.sid,v,m});toast('Situação: '+v)}catch(e){toast(navigator.onLine?'Não salvou ('+e.message+'). Tente de novo.':'Sem internet. Tente de novo.')}}
+async function mudar(c,v,m){c.sit=v;c.motivo=m;if(v==='Chamei'&&!c.chamei)c.chamei=Date.now();salvarLocal();
+  const dest={Perdido:'perdidos',Montado:'fechados',Agendado:'agendados'}[v]||(quente(c)?'quentes':c.enviou?'enviaram':'todos');
+  aba=dest;localStorage.setItem('nva',aba);q='';
+  if(location.hash){history.replaceState(null,'',location.pathname+location.search)}ficha();render();scrollTo(0,0);
+  setTimeout(()=>{const e=document.querySelector('.c[data-sid="'+c.sid+'"]');if(e){e.style.transition='background .6s';e.style.background='var(--ln)';setTimeout(()=>e.style.background='',900)}},50);
+  try{const r=await api({api:'sit',cli:c.sid,v,m});if(r&&r.ok===false)throw new Error(r.erro||'erro');toast(v==='Perdido'?'Movido para Perdidos':'Movido para '+FILTROS[dest][0].replace(/^\S+ /,''))}catch(e){toast(navigator.onLine?'Não salvou ('+e.message+'). Tente de novo.':'Sem internet. Tente de novo.')}}
 function salvarLocal(){try{localStorage.setItem('nvd',JSON.stringify(dados))}catch(e){}}
 async function carregar(manual){if(!K)return;try{const j=await api({api:'lista'});if(!j.ok){if(j.erro==='chave'){K='';localStorage.removeItem('nvk');toast('Chave inválida')}render();return}const mud=JSON.stringify(j.clientes)!==JSON.stringify(dados&&dados.clientes);dados=j;salvarLocal();const ae=document.activeElement;if(mud||manual){if(!(ae&&ae.id==='q'))render();if(!(ae&&ae.id==='nota'))ficha()}else{const h=$('#hd small');if(h)h.textContent='Atualizado agora'}if(manual)toast('Atualizado')}catch(e){if(manual)toast('Sem internet. Mostrando os últimos dados.')}}
 async function entrar(){const v=$('#chave').value.trim();if(!v)return;K=v;try{const j=await api({api:'lista'});if(!j.ok){K='';toast('Chave errada');return}localStorage.setItem('nvk',K);dados=j;salvarLocal();render();iniciarFirebase()}catch(e){K='';toast('Sem internet')}}
