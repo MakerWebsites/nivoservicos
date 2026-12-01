@@ -261,7 +261,12 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 @media(prefers-reduced-motion:reduce){.top::before,.top::after,.go.ready{animation:none}.js .hin{opacity:1;transform:none;animation:none}.num.ok,.card.pop,details[open] p{animation:none}.mob{transition:none}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.bump{animation:none}.card,.gal img{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go{transition:none}}
-.card[data-card]{cursor:pointer}</style>
+.card[data-card]{cursor:pointer}
+.mob{flex-direction:column;align-items:stretch!important;gap:6px!important}.mrow{display:flex;gap:8px;align-items:center}.mrow .mobsum{flex:1 1 auto;min-width:0}.mhint{margin:0;font-size:13px;font-weight:700;color:#3fe0a0;text-align:center}.mhint:empty{display:none}.mmore{flex:none;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.combo{margin:6px 0 0;font-size:14px;font-weight:700;color:#3fe0a0}.combo:empty{display:none}.trust{margin:6px 0 10px;font-size:13px;opacity:.85}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#e9fff5;border:1px solid #3fe0a0;color:#0b3d2a}.resume b{font-size:15px}.resume .rb{display:flex;gap:8px}.resume button{min-height:40px;padding:0 14px;border-radius:10px;border:0;font:700 14px Inter,sans-serif;cursor:pointer}.resume .rgo{background:#0b3d2a;color:#fff}.resume .rno{background:transparent;color:#0b3d2a;text-decoration:underline}
+.fab{position:fixed;right:16px;bottom:16px;z-index:5;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:bottom .3s,opacity .2s}.fab svg{width:30px;height:30px}body.mobon .fab{bottom:calc(var(--mobh,80px) + 12px)}body.typing .fab{opacity:0;pointer-events:none}
+</style>
 </head>
 <body>
 <nav class="snav" id="snav" aria-label="Seções do site"><div class="snavi"><a href="#orcamento" class="on">Orçamento</a><a href="#como">Como funciona</a><a href="#trabalhos">Trabalhos</a><a href="#quem">Quem monta</a><a href="#combinados">Combinados</a><a href="#duvidas">Dúvidas</a></div></nav>
@@ -278,6 +283,7 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 
 <div class="tool hin" id="orcamento" style="animation-delay:.42s">
 <div class="steps">
+<div class="resume" id="resume" hidden><b id="resumeT"></b><span class="rb"><button type="button" class="rgo" id="resumeGo">Terminar agora</button><button type="button" class="rno" id="resumeNo">Começar de novo</button></span></div>
 <section class="panel" id="s1">
 <h3><span class="num">1</span>Qual móvel vamos montar?</h3>
 <div class="link" hidden>
@@ -310,7 +316,7 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 <div class="cepRow"><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"><a class="hint" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Não sei o CEP</a></div>
 <div class="addr" id="addr" role="status"></div></div>
 <div class="two" id="addrBox" hidden>
-<div><label for="num">Número da casa ou prédio</label><input id="num" inputmode="numeric" autocomplete="address-line2" placeholder="Ex.: 120"></div>
+<div><label for="num">Número <span class="opt">(se souber)</span></label><input id="num" inputmode="numeric" autocomplete="address-line2" placeholder="Ex.: 120"></div>
 <div><label for="comp">Complemento <span class="opt">(opcional)</span></label><input id="comp" autocomplete="off" placeholder="Apto, bloco, casa 2"></div>
 </div>
 <div><label>Quando</label><p class="hint fh">Segunda a sexta, das 8h às 18h. Sábado, das 8h às 14h. Domingo fechado. Para hoje, só se tiver horário livre, e custa R$ 40 a mais.</p><div class="seg" id="quando"><button type="button" class="chip" data-v="hoje">Hoje<small>+ R$ 40</small></button><button type="button" class="chip" data-v="amanha" aria-pressed="true">Amanhã</button><button type="button" class="chip" data-v="data">Outro dia</button></div></div>
@@ -334,12 +340,14 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 <div>Quanto vai custar (estimado)</div>
 <div class="total" id="total">R$ 0</div>
 <div class="time" id="time">Escolha pelo menos um móvel</div>
+<p class="combo" id="combo"></p>
 <ul class="lines" id="lines"></ul>
 <div id="moreBox" hidden><button type="button" class="more" id="more">+ Colocar outro móvel</button></div>
 <div class="ups" id="ups" hidden><b id="upsT"></b><p>Seu pedido é pequeno para a sua região. Você pode colocar mais coisas e o preço não muda até esse valor.</p><div class="upsb"><button type="button" class="chip" data-u="fx">+ Fixar na parede</button><button type="button" class="chip" data-u="dout">+ Desmontar um móvel</button><button type="button" class="chip" data-u="mais">+ Montar outro móvel</button></div></div>
 <p class="note" id="notes"></p>
 <button type="button" class="go" id="send"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.6-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Enviar pedido no WhatsApp</button>
 <p class="err" id="err" role="alert"></p>
+<p class="trust">★ 5,0 no GetNinjas · montando móveis desde 2023 · paga só no final</p>
 <button type="button" class="ghost" id="copy">Copiar pedido</button>
 <p class="hint" style="color:inherit;opacity:.75;margin-top:10px">Prefere falar direto? WhatsApp <span id="phoneTxt" style="white-space:nowrap"></span></p>
 </aside>
@@ -347,8 +355,9 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 </div>
 </header>
 
-<div class="mob" data-clarity-unmask="true"><button type="button" class="mobsum" id="mobsum" aria-label="Ver resumo do pedido"><small id="mcount">Nenhum móvel</small><strong id="mtotal">R$ 0</strong><span class="ver">Ver resumo ›</span></button><button type="button" class="go" id="msend">Enviar pedido</button></div>
+<div class="mob" data-clarity-unmask="true"><p class="mhint" id="mhint"></p><div class="mrow"><button type="button" class="mobsum" id="mobsum" aria-label="Ver resumo do pedido"><small id="mcount">Nenhum móvel</small><strong id="mtotal">R$ 0</strong><span class="ver">Ver resumo ›</span></button><button type="button" class="mmore" id="mmore" hidden>+ Outro</button><button type="button" class="go" id="msend">Enviar pedido</button></div></div>
 
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.6-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
 <div class="sheet" id="sheet" role="dialog" aria-label="Enviar fotos"><div class="wrap"><strong style="font-size:18px">Agora envie as fotos</strong><p>A mensagem foi aberta no WhatsApp. Pra mandar as fotos na mesma conversa, toque abaixo e escolha <b class="brand">Nivo Serviços</b>.</p><button type="button" class="go" id="sharePics">Enviar as fotos</button><button type="button" class="btn" id="closeSheet" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Já enviei</button></div></div>
 
 <section id="como" class="band">
@@ -574,13 +583,13 @@ let falta=0;const minV=minimo(A&&A.km);if(big.length+units.filter(u=>u.tipo==="p
 if(desl+falta>0)lines.push(["Taxa de visita",desl+falta]);
 if(outros)notes.push("Outro móvel: valor confirmado pela foto.");if(hasBig&&st.lift==="nao")notes.push(`Ajudante: se o serviço passar de 1 dia, cada dia a mais custa ${brl(CONFIG.ajudanteExtra)}.`);if(A&&A.ok&&!A.km)notes.push("Deslocamento confirmado no WhatsApp.");if(A&&A.km>CONFIG.kmMax)notes.push("Endereço fora da área: confirmamos no WhatsApp.");
 const lvl=hasBig||hrs>6?"grande":hrs>3?"médio":"simples";
-return{units,lines,total,hrs,notes,outros,hasBig,lvl,falta,desl};
+return{units,lines,total,hrs,notes,outros,hasBig,lvl,falta,desl,nPriced};
 }
 const fmtH=h=>{const m=Math.round(h*2)/2;return(m<1?"1":String(m).replace(".",","))+" h"};
 function msg(r){
 const g={};r.units.forEach(u=>g[u.nome]=(g[u.nome]||0)+1);
 const dq=diaEscolhido();const quando=dq?`${st.quando==="hoje"?"Hoje, ":st.quando==="amanha"?"Amanhã, ":""}${DIAS[dq.getDay()]} ${String(dq.getDate()).padStart(2,"0")}/${String(dq.getMonth()+1).padStart(2,"0")}`:"A combinar";
-const A=st.addr||{};const end=A.ok?`${A.rua?A.rua+", ":""}${$("num").value.trim()}${$("comp").value.trim()?" – "+$("comp").value.trim():""} – ${A.bairro?A.bairro+", ":""}${A.cidade}/${A.uf} – CEP ${A.cep}`:"";
+const A=st.addr||{};const end=A.ok?`${A.rua?A.rua+", ":""}${$("num").value.trim()||"nº a confirmar"}${$("comp").value.trim()?" – "+$("comp").value.trim():""} – ${A.bairro?A.bairro+", ":""}${A.cidade}/${A.uf} – CEP ${A.cep}`:"";
 const L=[`Olá! Quero agendar uma montagem. Pedido ${code}`,"",...Object.entries(g).map(([n,c])=>{const it=r.units.find(u=>u.nome===n);return`• ${c}x ${n}${it&&it.how?` (${it.how})`:""}`})];
 if(st.vd)L.push(`• Móveis com espelho ou vidro: ${st.vd}`);
 if(st.fx)L.push(`• Fixação na parede: ${st.fx} ${st.fx>1?"pontos":"ponto"}`);
@@ -598,7 +607,7 @@ function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"
 function diaEscolhido(){const n=new Date();if(st.quando==="hoje")return n;if(st.quando==="amanha"){const d=new Date(n);d.setDate(d.getDate()+1);return d}const v=$("data").value;if(!v)return null;const[y,m,dd]=v.split("-").map(Number);return new Date(y,m-1,dd)}
 function hojeOk(){const n=new Date(),w=n.getDay(),h=n.getHours();return w!==0&&(w===6?h<11:h<15)}
 function agendaErro(r){const d=diaEscolhido();if(!d)return"";const w=d.getDay();if(w===0)return"Domingo estamos fechados. Escolha outro dia.";if(w===6&&r.lvl==="grande")return"Serviço grande ocupa o dia todo, e no sábado atendemos só até as 14h. Escolha um dia de segunda a sexta.";return""}
-function check(r){if(!r.units.length)return["Escolha pelo menos um móvel.","s1"];if(!st.addr||!st.addr.ok)return["Digite o CEP do local da montagem.","s3"];if(!$("num").value.trim())return["Digite o número do endereço.","s3"];if(st.quando==="data"&&!$("data").value)return["Escolha a data.","s3"];const ae=agendaErro(r);if(ae)return[ae,"s3"];return["",""]}
+function check(r){if(!r.units.length)return["Escolha pelo menos um móvel.","s1"];if(!st.addr||!st.addr.ok)return["Digite o CEP do local da montagem.","s3"];if(st.quando==="data"&&!$("data").value)return["Escolha a data.","s3"];const ae=agendaErro(r);if(ae)return[ae,"s3"];return["",""]}
 function seg(id,key){$(id).querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st[key]))}
 let shown=0;function countTo(to,suf){const from=shown;shown=to;const els=[$("total"),$("mtotal")];if(from===to){els.forEach(e=>e.textContent=brl(to)+suf);return}els.forEach(e=>{e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")});if(matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(e=>e.textContent=brl(to)+suf);return}const t0=performance.now(),d=450;cancelAnimationFrame(countTo.a);const step=t=>{const p=Math.min(1,(t-t0)/d),v=from+(to-from)*(1-Math.pow(1-p,3));els.forEach(e=>e.textContent=brl(v)+suf);if(p<1)countTo.a=requestAnimationFrame(step)};countTo.a=requestAnimationFrame(step)}
 let justAdded=null;
@@ -613,7 +622,7 @@ const tb=$("turno").querySelector('[data-v="Tarde"]');tb.disabled=!!sab;$("turno
 const ae=r.units.length?agendaErro(r):"";$("qWarn").hidden=!ae;$("qWarn").textContent=ae;}
 $("dataBox").hidden=st.quando!=="data";
 countTo(r.total,r.outros?"+":"");$("ups").hidden=!r.falta;if(r.falta){$("upsT").textContent=`Ainda cabem ${brl(r.falta)} sem pagar a mais`}const stepOk=[r.units.length>0,fotos.length>0,!check(r)[0]&&r.units.length>0];["s1","s2","s3"].forEach((id,k)=>{const b=$(id).querySelector(".num");if(b.classList.contains("ok")!==stepOk[k]){b.classList.toggle("ok",stepOk[k]);b.textContent=stepOk[k]?"✓":String(k+1)}});const rd=!check(r)[0];$("send").classList.toggle("ready",rd);$("msend").classList.toggle("ready",rd);document.dispatchEvent(new CustomEvent("nv:render",{detail:r.units.length}));
-const n=r.units.length;$("mcount").textContent=n?`${n} ${n>1?"itens":"item"}`:"Nenhum móvel";
+const n=r.units.length;$("mcount").textContent=n?`${n} ${n>1?"itens":"item"}`:"Nenhum móvel";{const np=r.nPriced||0;const cb=!n?"":np>=3?"✓ Desconto de 10% aplicado":np===2?"Falta só 1 móvel para ganhar 10% de desconto":np===1?"Coloque mais 2 móveis e ganhe 10% de desconto":"";$("combo").textContent=cb;$("mhint").textContent=cb;$("mmore").hidden=!n;$("msend").textContent=rd?"Enviar pedido":"Continuar →"}
 $("time").textContent=n?`Serviço ${r.lvl}. O tempo depende da complexidade${r.lvl==="grande"?" e pode passar de um dia":""}.`:"Escolha pelo menos um móvel";
 $("lines").innerHTML=r.lines.map(([a,v,hw,id,q])=>`<li${id?' class="it"':""}><span>${esc(a)}${hw?`<small class="how">Como calculamos: ${esc(hw)}</small>`:""}${id?`<span class="qc"><button type="button" data-m="${esc(id)}" aria-label="Tirar um">−</button><b>${q}</b><button type="button" data-p="${esc(id)}" aria-label="Colocar mais um">+</button></span>`:""}</span><span>${v===null?"pela foto":brl(v)}</span></li>`).join("");$("moreBox").hidden=!r.units.length;
 $("notes").textContent=r.notes.join(" ");
@@ -640,7 +649,7 @@ c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
 const blob=await new Promise(res=>c.toBlob(res,"image/jpeg",.8));return{blob,url:URL.createObjectURL(blob)};
 }
 function drawPhotos(){$("photos").innerHTML=fotos.map((f,i)=>`<div class="ph"><img src="${f.url}" alt="Foto ${i+1} do móvel"><button type="button" data-x="${i}" aria-label="Remover foto ${i+1}">×</button></div>`).join("")}
-try{const s=JSON.parse(localStorage.getItem("nv1")||"null");if(s){Object.assign(qty,s.qty||{});st.fx=s.fx||0;st.vd=s.vd||0;$("nome").value=s.nome||"";$("num").value=s.num||"";$("comp").value=s.comp||"";if(s.cep){$("cep").value=s.cep;setTimeout(()=>buscaCep(s.cep),0)}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("nv1")||"null");if(s){Object.assign(qty,s.qty||{});st.fx=s.fx||0;st.vd=s.vd||0;$("nome").value=s.nome||"";$("num").value=s.num||"";$("comp").value=s.comp||"";if(s.cep){$("cep").value=s.cep;setTimeout(()=>buscaCep(s.cep,true),0)}}}catch(e){}
 function parseLink(raw){raw=String(raw||"").trim();const m=raw.match(/https?:\/\/[^\s]+/i)||raw.match(/\b(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+\/[^\s]*/i);const url=m?m[0]:"";
 let out=(url?raw.replace(url,""):raw).replace(/(olha|olhe|veja|confira|d[aá] uma olhada)[^:]*:?/ig,"").replace(/\b(no|na|do|da)\s+(mercado\s*livre|shopee|amazon|magalu|magazine luiza|casas bahia|aliexpress|temu|shein)\b/ig,"").replace(/(encontrei|achei)( isso| este produto| esse produto)?/ig,"").replace(/[!:|]+/g," ").replace(/\s+/g," ").trim();
 if(!url)return{url:"",text:out};if(/[a-zà-ú]{3,}.*[a-zà-ú]{3,}/i.test(out))return{url,text:out};
@@ -707,12 +716,12 @@ let n=await getJ(`https://nominatim.openstreetmap.org/search?format=json&limit=1
 n=await getJ(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent([A.bairro,A.cidade,A.uf,"Brasil"].filter(Boolean).join(", "))}`);if(n&&n[0])return{lat:+n[0].lat,lon:+n[0].lon};
 return null}
 let cepSeq=0;
-async function buscaCep(v){v=v.replace(/\D/g,"");if(v.length!==8)return;const my=++cepSeq;const box=$("addr");box.className="addr";box.textContent="Buscando endereço...";
+async function buscaCep(v,auto){v=v.replace(/\D/g,"");if(v.length!==8)return;const my=++cepSeq;const box=$("addr");box.className="addr";box.textContent="Buscando endereço...";
 const d=await getJ(`https://viacep.com.br/ws/${v}/json/`);if(my!==cepSeq)return;
 if(!d||d.erro){ev("cep_nao_encontrado");st.addr=null;box.className="addr err2";box.textContent="CEP não encontrado. Confira os números.";$("addrBox").hidden=true;render();return}
 const A={ok:true,cep:v.slice(0,5)+"-"+v.slice(5),rua:d.logradouro||"",bairro:d.bairro||"",cidade:d.localidade||"",uf:d.uf||""};st.addr=A;$("addrBox").hidden=false;
 const show=()=>{const fee=A.km?deslo(A.km):0;box.innerHTML=`<b>${esc([A.rua,A.bairro].filter(Boolean).join(" – ")||A.cidade)}</b>${esc(A.cidade)}/${esc(A.uf)}${A.km>CONFIG.kmMax?" · fora da área, confirmamos no WhatsApp":""}`};
-show();render();if(!$("num").value)$("num").focus({preventScroll:true});
+show();render();if(!auto&&!$("num").value)$("num").focus({preventScroll:true});
 const p=await geo(A);if(my!==cepSeq)return;if(p){A.km=hav(CONFIG.base,p)*CONFIG.fator}ev("cep_ok",{cep_regiao:String(A.cep||$("cep").value).replace(/\D/g,"").slice(0,5),bairro:A.bairro,cidade:A.cidade,faixa_km:!A.km?"sem_km":A.km<=20?"ate_20":A.km<=40?"20_40":A.km<=70?"40_70":"fora"});show();render()}
 function findUrl(){const v=$("url").value.trim();if(!v)return;$("vol").value="";const f=$("found");const e=estimate(v);const name=niceName(v)||"Móvel do link";
 const id="lk"+(++linkN);
@@ -758,7 +767,10 @@ $("fxp").onclick=()=>{st.fx++;render()};$("ups").addEventListener("click",e=>{co
 $("cep").addEventListener("input",e=>{let v=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=v.length>5?v.slice(0,5)+"-"+v.slice(5):v;if(v.length===8)buscaCep(v);else if(st.addr){st.addr=null;$("addr").textContent="";$("addrBox").hidden=true;render()}});
 $("pics").addEventListener("change",async e=>{const fl=[...e.target.files].slice(0,CONFIG.maxFotos-fotos.length);const novas=[];for(const f of fl){try{const c=await compress(f);fotos.push(c);novas.push(c)}catch(err){toast("Não foi possível ler uma das imagens.")}}drawPhotos();if(e.target.files.length>fl.length)toast(`Máximo de ${CONFIG.maxFotos} fotos.`);e.target.value="";drawPhotos();render()});
 $("photos").addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){URL.revokeObjectURL(fotos[+x.dataset.x].url);fotos.splice(+x.dataset.x,1);drawPhotos();render()}});
-$("send").onclick=enviar;$("msend").onclick=enviar;
+$("send").onclick=enviar;function goStep(){const r=calc(),[err,where]=check(r);if(!err)return enviar();const el=where==="s3"&&!(st.addr&&st.addr.ok)?$("cep"):$(where);(where==="s3"?$("s3"):el).scrollIntoView({behavior:"smooth",block:"start"});if(el&&el.tagName==="INPUT")setTimeout(()=>el.focus({preventScroll:true}),450);toast(err)}$("msend").onclick=goStep;$("mmore").onclick=()=>{$("q").value="";st.q="";render();$("s1").scrollIntoView({behavior:"smooth",block:"start"})};
+$("fab").href=`https://wa.me/${phone}?text=${encodeURIComponent("Olá! Vim pelo site e quero um orçamento de montagem.")}`;$("fab").addEventListener("click",()=>ev("whatsapp_flutuante"));
+(()=>{const r=calc();if(!r.units.length)return;$("resumeT").textContent=`Seu orçamento de ${brl(r.total)} está salvo.`;$("resume").hidden=false;ev("orcamento_retomado",{valor:Math.round(Number(r.total)||0)});$("resumeGo").onclick=()=>{$("resume").hidden=true;goStep()};$("resumeNo").onclick=()=>{for(const k in qty)delete qty[k];$("resume").hidden=true;try{localStorage.removeItem("nv1")}catch(e){}render()}})();
+(()=>{try{const c=new URLSearchParams(location.search).get("cat");if(c&&CATS.some(x=>x[0]===c)){st.cat=c;render();setTimeout(()=>$("s1").scrollIntoView({behavior:"smooth",block:"start"}),500)}}catch(e){}})();
 $("sharePics").onclick=async()=>{try{if(!(await sharePics()))toast("Seu celular não deixa compartilhar daqui. Envie as fotos pela galeria na conversa.")}catch(e){}};
 $("closeSheet").onclick=()=>$("sheet").classList.remove("on");
 $("copy").onclick=()=>{const r=calc(),[err]=check(r);$("err").textContent=err;if(err)return;navigator.clipboard.writeText(msg(r)).then(()=>toast("Pedido copiado"),()=>toast("Não foi possível copiar"))};
@@ -778,8 +790,8 @@ if(!("IntersectionObserver" in window)){return}
 els.forEach((e,i)=>{e.classList.add("rv");e.style.transitionDelay=(e.matches("li,details")?(i%6)*60:(i%3)*110)+"ms"});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting||x.boundingClientRect.top<0){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -30px 0px"});els.forEach(e=>io.observe(e))})();
 (()=>{const m=document.querySelector(".mob"),tag=document.querySelector(".tag");if(!m)return;let items=document.getElementById("mcount").textContent!=="Nenhum móvel"?1:0,tagVis=false;
-const upd=()=>{if(typing)return;const past=scrollY>260;m.classList.toggle("hide",tagVis||!(items>0||past))};
-document.addEventListener("nv:render",e=>{items=e.detail;upd()});let typing=false;document.addEventListener("focusin",e=>{if(e.target.matches("input:not([type=file]),textarea,select")){typing=true;m.classList.add("hide")}});document.addEventListener("focusout",()=>{typing=false;setTimeout(upd,150)});addEventListener("scroll",upd,{passive:true});
+const upd=()=>{if(typing)return;const past=scrollY>260;m.classList.toggle("hide",tagVis||!(items>0||past));document.body.classList.toggle("mobon",!m.classList.contains("hide")&&getComputedStyle(m).display!=="none")};
+document.addEventListener("nv:render",e=>{items=e.detail;upd()});let typing=false;document.addEventListener("focusin",e=>{if(e.target.matches("input:not([type=file]),textarea,select")){typing=true;m.classList.add("hide");document.body.classList.add("typing")}});document.addEventListener("focusout",()=>{typing=false;document.body.classList.remove("typing");setTimeout(upd,150)});addEventListener("scroll",upd,{passive:true});
 if(tag&&window.IntersectionObserver)new IntersectionObserver(es=>{tagVis=es[0].isIntersecting;upd()},{threshold:.25}).observe(tag);upd()})();
 (()=>{const m=document.querySelector(".mob");if(!m)return;const f=()=>document.body.style.setProperty("--mobh",m.offsetHeight+"px");f();addEventListener("resize",f);if(window.ResizeObserver)new ResizeObserver(f).observe(m)})();
 </script>
