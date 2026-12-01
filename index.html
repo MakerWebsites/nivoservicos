@@ -293,7 +293,7 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 <div class="filt"><select id="fp" aria-label="Filtrar por preço"><option value="">Qualquer preço</option><option value="0-100">Até R$ 100</option><option value="101-200">R$ 100 a R$ 200</option><option value="201-9999">Mais de R$ 200</option></select><select id="fo" aria-label="Ordenar"><option value="">Ordem normal</option><option value="asc">Mais barato primeiro</option><option value="desc">Mais caro primeiro</option></select></div>
 <p class="hint">Escreva o nome do móvel ou toque em um cômodo. Depois toque em "Adicionar".</p>
 <div class="chips" id="cats" role="group" aria-label="Categorias"></div>
-<div id="shelves"></div>
+<div id="shelves" data-clarity-unmask="true"></div>
 </section>
 
 <section class="panel" id="s2">
@@ -329,7 +329,7 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 </section>
 </div>
 
-<aside class="tag" aria-live="polite">
+<aside class="tag" aria-live="polite" data-clarity-unmask="true">
 <div class="hole"></div>
 <div>Quanto vai custar (estimado)</div>
 <div class="total" id="total">R$ 0</div>
@@ -347,7 +347,7 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 </div>
 </header>
 
-<div class="mob"><button type="button" class="mobsum" id="mobsum" aria-label="Ver resumo do pedido"><small id="mcount">Nenhum móvel</small><strong id="mtotal">R$ 0</strong><span class="ver">Ver resumo ›</span></button><button type="button" class="go" id="msend">Enviar pedido</button></div>
+<div class="mob" data-clarity-unmask="true"><button type="button" class="mobsum" id="mobsum" aria-label="Ver resumo do pedido"><small id="mcount">Nenhum móvel</small><strong id="mtotal">R$ 0</strong><span class="ver">Ver resumo ›</span></button><button type="button" class="go" id="msend">Enviar pedido</button></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-label="Enviar fotos"><div class="wrap"><strong style="font-size:18px">Agora envie as fotos</strong><p>A mensagem foi aberta no WhatsApp. Pra mandar as fotos na mesma conversa, toque abaixo e escolha <b class="brand">Nivo Serviços</b>.</p><button type="button" class="go" id="sharePics">Enviar as fotos</button><button type="button" class="btn" id="closeSheet" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Já enviei</button></div></div>
 
@@ -626,7 +626,7 @@ function openWa(text){const a=document.createElement("a");a.href=`https://wa.me/
 const files=()=>fotos.map((f,i)=>new File([f.blob],`movel-${i+1}.jpg`,{type:"image/jpeg"}));
 async function sharePics(withText){const fs=files();const data=withText?{files:fs,text:withText}:{files:fs};if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share(data);return true}return false}
 async function enviar(){
-const r=calc(),[err,where]=check(r);$("err").textContent=err;if(err){ev("pedido_bloqueado",{motivo:err});toast(err);$(where).scrollIntoView();return}
+const r=calc(),[err,where]=check(r);$("err").textContent=err;if(err){ev("pedido_bloqueado",{motivo:err,valor:Math.round(Number(r.total)||0)});toast(err);$(where).scrollIntoView();return}
 const text=msg(r);try{await navigator.clipboard.writeText(text)}catch(e){}
 ev("pedido_enviado",{valor:Math.round(Number(r.total)||0),itens:r.units.length,porte:r.lvl,com_fotos:fotos.length?"sim":"nao"});try{if(window.gtag)window.gtag("event","conversion",{send_to:"AW-18600990119/5bgbCJ3pj8IdEKer0qVF",value:Number(r.total)||1,currency:"BRL"})}catch(e){}
 if(fotos.length){try{if(await sharePics(text)){toast("No WhatsApp, escolha a conversa "+CONFIG.nome+". O texto também está copiado.");return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -713,7 +713,7 @@ if(!d||d.erro){ev("cep_nao_encontrado");st.addr=null;box.className="addr err2";b
 const A={ok:true,cep:v.slice(0,5)+"-"+v.slice(5),rua:d.logradouro||"",bairro:d.bairro||"",cidade:d.localidade||"",uf:d.uf||""};st.addr=A;$("addrBox").hidden=false;
 const show=()=>{const fee=A.km?deslo(A.km):0;box.innerHTML=`<b>${esc([A.rua,A.bairro].filter(Boolean).join(" – ")||A.cidade)}</b>${esc(A.cidade)}/${esc(A.uf)}${A.km>CONFIG.kmMax?" · fora da área, confirmamos no WhatsApp":""}`};
 show();render();if(!$("num").value)$("num").focus({preventScroll:true});
-const p=await geo(A);if(my!==cepSeq)return;if(p){A.km=hav(CONFIG.base,p)*CONFIG.fator}ev("cep_ok",{bairro:A.bairro,cidade:A.cidade,faixa_km:!A.km?"sem_km":A.km<=20?"ate_20":A.km<=40?"20_40":A.km<=70?"40_70":"fora"});show();render()}
+const p=await geo(A);if(my!==cepSeq)return;if(p){A.km=hav(CONFIG.base,p)*CONFIG.fator}ev("cep_ok",{cep_regiao:String(A.cep||$("cep").value).replace(/\D/g,"").slice(0,5),bairro:A.bairro,cidade:A.cidade,faixa_km:!A.km?"sem_km":A.km<=20?"ate_20":A.km<=40?"20_40":A.km<=70?"40_70":"fora"});show();render()}
 function findUrl(){const v=$("url").value.trim();if(!v)return;$("vol").value="";const f=$("found");const e=estimate(v);const name=niceName(v)||"Móvel do link";
 const id="lk"+(++linkN);
 if(e){const key=e.base+"|"+e.det.filter(d=>!/volumes/.test(d)).join(",");if(seen.has(key)){f.className="found";f.textContent="Esse móvel já está no pedido.";$("url").value="";return}seen.add(key);ITEMS.push(BY[id]={id,cat:"link",nome:name,h:e.h,k:e.k,n:e.n,tipo:e.tipo,preco:e.preco,det:e.det.join(" · "),how:e.how,src:parseLink(v).url||v,est:v,via:"url"});qty[id]=e.q;
