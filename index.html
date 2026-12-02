@@ -823,7 +823,8 @@ const $=id=>document.getElementById(id);
 function snap(){try{const r=window.nvCalc();const A=window.nvAddr()||{};const km=A.km?(A.km<=20?"até 20 km":A.km<=40?"20 a 40 km":A.km<=70?"40 a 70 km":"fora da área"):"";
 return{itens:r.itens,total:r.total||"",bairro:A.bairro||"",cidade:A.cidade||"",cep:String(A.cep||"").replace(/\D/g,"").slice(0,5),km,quando:r.quando,nome:$("nome").value.trim(),wpp:$("wpp").value.replace(/\D/g,""),origem:ORIGEM,aparelho:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"celular":"computador"}}catch(e){return{origem:ORIGEM}}}
 let dono=false;try{if(q.get("dono")==="1")localStorage.setItem("nvdono","1");if(q.get("dono")==="0")localStorage.removeItem("nvdono");dono=localStorage.getItem("nvdono")==="1"}catch(e){}
-function track(ev,info){if(dono)return;try{fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({sid,ev,info:info||"",s:snap()})}).catch(()=>{})}catch(e){}}
+const robo=/bot|crawl|spider|slurp|AdsBot|Mediapartners|Google-|Lighthouse|PageSpeed|facebookexternalhit|WhatsApp\//i.test(navigator.userAgent);
+function track(ev,info){if(dono||robo)return;try{fetch(API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({sid,ev,info:info||"",s:snap()})}).catch(()=>{})}catch(e){}}
 window.nvTrack=track;
 setTimeout(()=>track(novo?"visita":"voltou"),400);
 let sig="",tm;document.addEventListener("nv:render",()=>{const s=snap();const k=s.itens+"|"+s.total;if(s.itens&&k!==sig){sig=k;clearTimeout(tm);tm=setTimeout(()=>track("movel"),2500)}});
