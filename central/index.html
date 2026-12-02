@@ -55,7 +55,7 @@ textarea{width:100%;min-height:80px;border:1px solid var(--ln);border-radius:10p
 .login{max-width:420px;margin:15vh auto 0;padding:20px;text-align:center}.login img{width:84px;border-radius:20px}.login input{width:100%;font-size:18px;padding:13px;border-radius:12px;border:1px solid var(--ln);margin:16px 0 10px;text-align:center;background:var(--card)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#141826;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none;max-width:90vw}.toast.on{opacity:1}
 .atual{font-size:12px;color:var(--sv);text-align:center;margin:6px 0 0}
-</style>
+.lxb{position:relative;margin-right:2px}.lxb .bd{top:-6px;right:-6px}.limpa{margin-top:8px;color:var(--sv)!important}.go.perigo{background:#d92d20}.go.perigo-l{background:transparent;border:1.5px solid #d92d20;color:#d92d20;margin-top:4px}.c.lx{opacity:.85}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -86,7 +86,7 @@ const FILTROS={
   fim:['🗂️','Encerrados',c=>['Montado','Perdido'].includes(c.sit)]};
 const VAZIO={quentes:'Ninguém esperando agora.<br>Quando alguém deixar o WhatsApp no site, aparece aqui e chega no seu celular.',pedidos:'Nenhum pedido aguardando resposta.',agenda:'Nenhuma montagem agendada.<br>Marque o cliente como "Agendado" na ficha dele.',todos:'Nenhum cliente ainda.',fim:'Clientes marcados como Montado ou Perdido ficam aqui.'};
 if(!FILTROS[aba])aba='quentes';
-let verVisitas=false;
+let verVisitas=false,verLixo=false;
 function nome(c){return c.nome||(c.wpp?fone(c.wpp):'Visitante sem nome')}
 function msgs(c){const n=(c.nome||'').split(' ')[0];const oi=`Oi${n?', '+n:''}! Aqui é o Antolin, da Nivo Serviços 😊\n\n`;const it=c.itens?` para ${c.itens}`:'';const ba=c.bairro?` aí no ${c.bairro}`:'';
   const L=[['Desistiu no meio',oi+`Vi que você montou um orçamento no nosso site${it}${ba}.\n\nFicou alguma dúvida? Se quiser, eu já seguro um horário para você. É só responder "pode ser".`]];
@@ -97,7 +97,8 @@ function render(){
   const app=$('#app');
   if(!K){app.innerHTML=`<div class="login"><img src="icone-192.png" alt=""><h1>Central Nivo</h1><p>Digite a chave da central para entrar.</p><input id="chave" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="Chave"><button class="go" id="entrar">Entrar</button></div>`;
     $('#entrar').onclick=entrar;$('#chave').onkeydown=e=>{if(e.key==='Enter')entrar()};return}
-  const L=(dados&&dados.clientes)||[];
+  const TUDO=(dados&&dados.clientes)||[];const L=TUDO.filter(c=>!c.lixo);const LX=TUDO.filter(c=>c.lixo).sort((a,b)=>b.lixo-a.lixo);
+  if(verLixo)return telaLixo(LX);
   const cont={};for(const k in FILTROS)cont[k]=L.filter(FILTROS[k][2]).length;
   const visitas=L.filter(c=>!c.wpp&&!c.itens);
   let lista=L.filter(FILTROS[aba][2]);
@@ -106,10 +107,11 @@ function render(){
   lista.sort((a,b)=>prioridade(b)-prioridade(a)||b.ult-a.ult);
   const hoje=L.filter(c=>c.ini&&new Date(c.ini).toDateString()===new Date().toDateString()).length;
   const F=FILTROS[aba];
-  app.innerHTML=`<header id="hd"><div class="hrow"><div class="tit"><h1>${q?'Busca':F[0]+' '+F[1]}</h1><small id="atu">${dados?'Atualizado '+rel(dados.agora)+' · '+hoje+' visita'+(hoje===1?'':'s')+' hoje':'Carregando...'}</small></div><button class="ib" id="att" aria-label="Atualizar">↻</button></div>
+  app.innerHTML=`<header id="hd"><div class="hrow"><div class="tit"><h1>${q?'Busca':F[0]+' '+F[1]}</h1><small id="atu">${dados?'Atualizado '+rel(dados.agora)+' · '+hoje+' visita'+(hoje===1?'':'s')+' hoje':'Carregando...'}</small></div><button class="ib lxb" id="lxb" aria-label="Lixeira">🗑️${LX.length?`<i class="bd">${LX.length}</i>`:''}</button><button class="ib" id="att" aria-label="Atualizar">↻</button></div>
   <div class="busca"><input id="q" type="search" placeholder="🔍 Buscar nome, telefone ou bairro" value="${esc(q)}"></div></header>
   <main>${avisoNotif()}${lista.map(card).join('')||`<p class="vazio">${q?'Ninguém encontrado com "'+esc(q)+'".':VAZIO[aba]}</p>`}
-  ${aba==='todos'&&!q&&visitas.length?`<button class="go sec" id="vis" style="margin-top:6px">${verVisitas?'Esconder':'Mostrar'} ${visitas.length} visita${visitas.length===1?'':'s'} sem contato</button>`:''}</main>
+  ${aba==='todos'&&!q&&visitas.length?`<button class="go sec" id="vis" style="margin-top:6px">${verVisitas?'Esconder':'Mostrar'} ${visitas.length} visita${visitas.length===1?'':'s'} sem contato</button><button class="go sec limpa" id="limpaVis">🧹 Limpar ${visitas.length} visita${visitas.length===1?'':'s'} sem contato</button>`:''}
+  ${aba==='fim'&&!q&&lista.length?`<button class="go sec limpa" id="limpaFim">🧹 Mover ${lista.length} encerrado${lista.length===1?'':'s'} para a lixeira</button>`:''}</main>
   <nav class="tabbar">${Object.keys(FILTROS).map(k=>`<button class="tb${k===aba&&!q?' on':''}" data-a="${k}"><span class="ic">${FILTROS[k][0]}${cont[k]&&k!=='fim'?`<i class="bd${k==='quentes'?' qt':''}">${cont[k]}</i>`:''}</span><span>${FILTROS[k][1]}</span></button>`).join('')}</nav>`;
   $('#att').onclick=e=>{e.currentTarget.classList.add('gira');carregar(true)};
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
@@ -117,8 +119,27 @@ function render(){
   document.querySelectorAll('.c[data-sid]').forEach(b=>b.onclick=e=>{if(e.target.closest('.qa'))return;location.hash=b.dataset.sid});
   document.querySelectorAll('.qa').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=L.find(x=>x.sid===b.dataset.q);if(c)chamar(c,0)});
   const v=$('#vis');if(v)v.onclick=()=>{verVisitas=!verVisitas;render()};
+  $('#lxb').onclick=()=>{verLixo=true;render();scrollTo(0,0)};
+  const lv=$('#limpaVis');if(lv)lv.onclick=()=>{if(confirm('Mover '+visitas.length+' visita(s) sem contato para a lixeira? Dá para restaurar depois.'))moverLixo(visitas.map(c=>c.sid))};
+  const lf=$('#limpaFim');if(lf)lf.onclick=()=>{if(confirm('Mover '+lista.length+' cliente(s) encerrado(s) para a lixeira? Dá para restaurar depois.'))moverLixo(lista.map(c=>c.sid))};
   const an=$('#ativar');if(an)an.onclick=ativarNotif;
 }
+function telaLixo(LX){
+  const app=$('#app');
+  app.innerHTML=`<header id="hd"><div class="hrow"><button class="ib" id="lxv" aria-label="Voltar">←</button><div class="tit"><h1>🗑️ Lixeira</h1><small>${LX.length} cliente${LX.length===1?'':'s'} · não aparecem nas abas nem geram avisos</small></div></div></header>
+  <main>${LX.length?`<button class="go perigo" id="esv">Esvaziar lixeira (apagar ${LX.length} de vez)</button><button class="go sec" id="rtodos" style="margin:8px 0 14px">↩️ Restaurar todos</button>`:''}
+  ${LX.map(c=>`<div class="c lx"><div class="l1"><b>${esc(nome(c))}</b><span class="val">${c.total?'R$ '+esc(c.total):''}</span></div>${c.itens?`<div class="it">${esc(c.itens)}</div>`:''}<div class="l3"><span class="chip ${esc(c.sit||'Novo')}">${esc(c.sit||'Novo')}</span><span>${esc(c.etapa)}</span><span>· apagado ${rel(c.lixo)}</span></div><button class="go sec rst" data-r="${esc(c.sid)}" style="margin-top:10px">↩️ Restaurar</button></div>`).join('')||'<p class="vazio">A lixeira está vazia.</p>'}</main>`;
+  $('#lxv').onclick=()=>{verLixo=false;render();scrollTo(0,0)};
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>restaurar([b.dataset.r]));
+  const rt=$('#rtodos');if(rt)rt.onclick=()=>restaurar(LX.map(c=>c.sid));
+  const es=$('#esv');if(es)es.onclick=esvaziar;
+}
+async function moverLixo(ids){const T=dados.clientes;T.forEach(c=>{if(ids.includes(c.sid))c.lixo=Date.now()});salvarLocal();if(location.hash)history.replaceState(null,'',location.pathname+location.search);ficha();render();
+  try{const r=await api({api:'lixo',cli:ids.join(',')});if(!r.ok)throw new Error(r.erro);toast(ids.length===1?'Movido para a lixeira':ids.length+' movidos para a lixeira')}catch(e){toast('Não salvou ('+e.message+'). Tente de novo.');carregar()}}
+async function restaurar(ids){dados.clientes.forEach(c=>{if(ids.includes(c.sid))c.lixo=0});salvarLocal();render();
+  try{const r=await api({api:'restaurar',cli:ids.join(',')});if(!r.ok)throw new Error(r.erro);toast(ids.length===1?'Cliente restaurado':ids.length+' restaurados')}catch(e){toast('Não salvou ('+e.message+'). Tente de novo.');carregar()}}
+async function esvaziar(){const n=dados.clientes.filter(c=>c.lixo).length;if(!confirm('Apagar '+n+' cliente(s) de vez? Isso não tem volta.'))return;
+  try{const r=await api({api:'esvaziar'});if(!r.ok)throw new Error(r.erro);dados.clientes=dados.clientes.filter(c=>!c.lixo);salvarLocal();toast('Lixeira esvaziada');render()}catch(e){toast('Não apagou ('+e.message+'). Tente de novo.')}}
 function card(c){const et=ETAPAS.indexOf(c.etapa);const cls=quente(c)?' quente':c.enviou?' enviou':'';
   const spam=c.chamei&&Date.now()-c.chamei<24*3600e3;
   return `<div class="c${cls}" data-sid="${esc(c.sid)}"><div class="l1"><b>${esc(nome(c))}</b><span class="val">${c.total?'R$ '+esc(c.total):''}</span></div>
@@ -140,11 +161,13 @@ function ficha(){
   ${c.wpp?`<div class="box"><h3>Chamar no WhatsApp</h3>${spam?`<div class="alerta">⚠️ Você já chamou ${rel(c.chamei)}. Espere a resposta antes de mandar outra mensagem, para não ser marcado como spam.</div>`:''}${c.enviou?'<div class="alerta" style="background:#d9f7ea;color:#05613a">Esse cliente já mandou o pedido no seu WhatsApp. Responda por lá.</div>':''}<a class="go sec" href="tel:+55${esc(String(c.wpp).replace(/\D/g,''))}" style="margin-bottom:10px">📞 Ligar para ${esc(fone(c.wpp))}</a><div class="msgs">${msgs(c).map((m,i)=>`<button data-m="${i}"><b>${m[0]}</b><span>${esc(m[1].split('\n').filter(Boolean).slice(1).join(' ').slice(0,90)||'Abre a conversa sem mensagem pronta')}${m[1].length>120?'…':''}</span></button>`).join('')}</div></div>`:'<div class="box"><h3>Sem WhatsApp</h3><p style="margin:0;color:var(--sv)">Esse visitante não deixou o número. Dá para ver o que ele fez no site logo abaixo.</p></div>'}
   <div class="box"><h3>Situação</h3><div class="sits">${SITS.map(s=>`<button data-s="${s}" class="${s===c.sit?'on':''}">${s}</button>`).join('')}</div><div class="motivos${c.sit==='Perdido'?' on':''}" id="motivos">${MOTIVOS.map(m=>`<button data-mo="${m}"${m===c.motivo?' style="background:var(--az);color:#fff;border-color:var(--az)"':''}>${m}</button>`).join('')}</div></div>
   <div class="box"><h3>Anotação</h3><textarea id="nota" placeholder="Ex.: pediu para chamar depois das 18h">${esc(c.nota||'')}</textarea><button class="go sec" id="snota" style="margin-top:8px">Salvar anotação</button></div>
-  <div class="box"><h3>Passo a passo no site</h3><ol class="tl">${(c.passos||[]).slice().reverse().map(p=>`<li><time>${hora(p[0])}</time><b>${esc(p[1])}</b>${p[2]?`<small>${esc(p[2])}</small>`:''}</li>`).join('')||'<li>Sem passos registrados.</li>'}</ol></div></div>`;
+  <div class="box"><h3>Passo a passo no site</h3><ol class="tl">${(c.passos||[]).slice().reverse().map(p=>`<li><time>${hora(p[0])}</time><b>${esc(p[1])}</b>${p[2]?`<small>${esc(p[2])}</small>`:''}</li>`).join('')||'<li>Sem passos registrados.</li>'}</ol></div>
+  ${c.lixo?`<button class="go sec" id="frst">↩️ Restaurar da lixeira</button>`:`<button class="go perigo-l" id="flx">🗑️ Mover para a lixeira</button>`}</div>`;
   $('#volta').onclick=()=>history.length>1?history.back():(location.hash='');
   f.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>chamar(c,+b.dataset.m));
   f.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const v=b.dataset.s;if(v==='Perdido'){$('#motivos').classList.add('on');return}await mudar(c,v,'')});
   f.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>mudar(c,'Perdido',b.dataset.mo));
+  const fl=$('#flx');if(fl)fl.onclick=()=>moverLixo([c.sid]);const fr=$('#frst');if(fr)fr.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);ficha();restaurar([c.sid])};
   $('#snota').onclick=async()=>{c.nota=$('#nota').value;salvarLocal();try{await api({api:'nota',cli:c.sid,v:c.nota});toast('Anotação salva')}catch(e){toast(navigator.onLine?'Não salvou ('+e.message+'). Tente de novo.':'Sem internet. Tente de novo.')}};
 }
 async function mudar(c,v,m){c.sit=v;c.motivo=m;if(v==='Chamei'&&!c.chamei)c.chamei=Date.now();salvarLocal();
