@@ -656,7 +656,8 @@ function openWa(text){const a=document.createElement("a");a.href=`https://wa.me/
 const files=()=>fotos.map((f,i)=>new File([f.blob],`movel-${i+1}.jpg`,{type:"image/jpeg"}));
 async function sharePics(withText){const fs=files();const data=withText?{files:fs,text:withText}:{files:fs};if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share(data);return true}return false}
 async function enviar(){
-const r=calc(),[err,where]=check(r);$("err").textContent=err;if(err){ev("pedido_bloqueado",{motivo:err,valor:Math.round(Number(r.total)||0)});toast(err);$(where).scrollIntoView();return}
+const r=calc();if(!r.units.length){const dq=diaEscolhido();const A=st.addr||{};const t=["Olá, Antolin! Vim pelo site e quero um orçamento de montagem.",dq?`Dia que eu prefiro: ${DIAS[dq.getDay()]} ${String(dq.getDate()).padStart(2,"0")}/${String(dq.getMonth()+1).padStart(2,"0")}`:"",A.ok?`Meu bairro: ${A.bairro||A.cidade}`:"","Vou te mandar a foto ou o link do móvel."].filter(Boolean).join("\n");ev("whatsapp_direto",{origem:"sem_movel"});try{if(window.gtag)window.gtag("event","conversion",{send_to:"AW-18600990119/5bgbCJ3pj8IdEKer0qVF",value:1,currency:"BRL"})}catch(e){}openWa(t);return}
+const[err,where]=check(r);$("err").textContent=err;if(err){ev("pedido_bloqueado",{motivo:err,valor:Math.round(Number(r.total)||0)});toast(err);$(where).scrollIntoView();return}
 const text=msg(r);try{await navigator.clipboard.writeText(text)}catch(e){}
 ev("pedido_enviado",{valor:Math.round(Number(r.total)||0),itens:r.units.length,porte:r.lvl,com_fotos:fotos.length?"sim":"nao"});try{if(window.gtag)window.gtag("event","conversion",{send_to:"AW-18600990119/5bgbCJ3pj8IdEKer0qVF",value:Number(r.total)||1,currency:"BRL"})}catch(e){}
 if(fotos.length){try{if(await sharePics(text)){toast("No WhatsApp, escolha a conversa "+CONFIG.nome+". O texto também está copiado.");return}}catch(e){if(e&&e.name==="AbortError")return}
