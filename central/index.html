@@ -29,6 +29,9 @@ header{position:sticky;top:0;z-index:5;background:var(--az);color:#fff;padding:c
 .bd{position:absolute;top:-4px;right:-12px;background:var(--qt);color:#fff;font-style:normal;font-size:11px;font-weight:800;min-width:18px;height:18px;line-height:18px;border-radius:9px;padding:0 5px}
 main{padding:14px 12px;max-width:760px;margin:0 auto;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .box{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.box h3{margin:0 0 10px;font-size:15px}
+.seg{display:flex;gap:6px;margin-top:10px;background:rgba(255,255,255,.14);border-radius:12px;padding:4px}.seg button{flex:1;border:0;border-radius:9px;padding:9px;font-size:15px;font-weight:600;background:transparent;color:#fff;cursor:pointer}.seg button.on{background:#fff;color:#1b3df0}
+.conta .lin span{font-size:14px}.conta .tot{border-top:2px solid var(--ln,#8884);margin-top:4px;padding-top:10px}.conta .tot span{font-weight:700;color:inherit}.conta .tot b{font-size:20px}.mini{margin:8px 0 0;font-size:12.5px;color:var(--sv)}
+.sec2{font-size:17px;margin:18px 2px 10px}
 .saude{border-left:6px solid var(--ok)}.saude.am{border-left-color:var(--am)}.saude.vm{border-left-color:var(--rd)}.saude b{font-size:17px;display:block;margin-bottom:4px}.saude p{margin:0;color:var(--sv);font-size:14px;line-height:1.45}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.kpi{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.kpi small{color:var(--sv);font-size:12.5px;display:block}.kpi b{font-size:21px;display:block;margin-top:3px;white-space:nowrap}.kpi i{font-style:normal;font-size:12px;color:var(--sv)}
 .pos{color:var(--ok)}.neg{color:var(--rd)}
@@ -121,19 +124,24 @@ function stats(a,b){
   s.lucro=s.fat-s.gE;s.margem=s.fat?s.lucro/s.fat:NaN;s.sobra=s.fat+s.eP-s.gE-s.gP;
   s.porDiaT=s.nDias?s.fat/s.nDias:0;s.porDiaC=s.corridos?s.fat/s.corridos:0;s.ticket=s.nServ?s.serv/s.nServ:0;s.porHora=s.hs?s.vh/s.hs:0;s.hsDia=s.nDias&&s.hs?s.hs/[...s.dias].filter(d=>T.some(x=>x.data===d&&x.horas>0)).length:0;
   return s}
-function saude(s){
-  if(!s.fat&&!s.gE&&!s.gP)return['','Sem lançamentos neste período','Toque no ＋ para lançar entradas e gastos.'];
-  if(s.lucro<=0)return['vm','🔴 A empresa não deu lucro',`Os gastos da empresa (${brl(s.gE)}) foram maiores que o faturamento (${brl(s.fat)}).`];
-  const r=s.gP/s.lucro,ajuda=s.eP>0?` O resto foi coberto por entradas pessoais (${brl(s.eP)}).`:'';
-  if(r<=.7)return['','🟢 Saudável',`A empresa lucrou ${brl(s.lucro)} e você usou ${brl(s.gP)} no pessoal. Sobraram ${brl(s.lucro-s.gP)} do lucro da empresa.`];
-  if(r<=1)return['am','🟡 No limite',`${pct(r)} do lucro da empresa (${brl(s.lucro)}) foi para gastos pessoais (${brl(s.gP)}). Sobra pouco para reserva.`];
-  return['vm','🔴 Pessoal maior que o lucro',`Você gastou ${brl(s.gP-s.lucro)} a mais no pessoal do que a empresa lucrou (${brl(s.lucro)}).${ajuda}`]}
+function saudeE(s){
+  if(!s.fat&&!s.gE)return['','Sem lançamentos da empresa neste mês','Toque no ＋ para lançar serviços e gastos da empresa.'];
+  if(s.lucro<=0)return['vm','🔴 A empresa não deu lucro',`Gastou ${brl(s.gE)} e faturou ${brl(s.fat)}.`];
+  if(s.margem<.5)return['am','🟡 Lucro apertado',`Faturou ${brl(s.fat)}, gastou ${brl(s.gE)}. Lucro de ${brl(s.lucro)} (${pct(s.margem)} do que entrou).`];
+  return['','🟢 A empresa está dando lucro',`Faturou ${brl(s.fat)}, gastou ${brl(s.gE)}. Lucro de ${brl(s.lucro)} (${pct(s.margem)} do que entrou).`]}
+function saudeP(s){
+  const lu=s.lucro,tem=lu+s.eP;
+  if(!s.gP&&!tem)return['','Sem lançamentos pessoais neste mês','Toque no ＋ e escolha "Pessoal" para lançar seus gastos.'];
+  if(s.gP<=lu)return['','🟢 A empresa pagou suas contas',`A empresa lucrou ${brl(lu)} e você gastou ${brl(s.gP)} no pessoal. Sobraram ${brl(lu-s.gP)} do lucro.`];
+  const falta=s.gP-lu;
+  if(s.sobra>=0)return['am','🟡 O lucro da empresa não deu para tudo',`Você gastou ${brl(s.gP)} e a empresa lucrou ${brl(lu)}. Faltaram ${brl(falta)}, cobertos por empréstimo, Pix e outras entradas (${brl(s.eP)}).`];
+  return['vm','🔴 Gastou mais do que entrou',`Você gastou ${brl(s.gP)}. Entrou ${brl(tem)} (lucro da empresa + outras entradas). Ficou faltando ${brl(-s.sobra)}.`]}
 function catBox(t,o,cls){const e=Object.entries(o).sort((a,b)=>b[1]-a[1]);if(!e.length)return'';const mx=e[0][1],tot=e.reduce((a,b)=>a+b[1],0);
   return`<div class="box"><h3>${t} · ${brl(tot)}</h3>${e.map(([k,v])=>`<div class="cat"><div class="t"><b>${EMO[k]||'•'} ${esc(k)}</b><span>${brl(v)} · ${pct(v/tot)}</span></div><div class="p"><i class="${cls}" style="width:${Math.max(3,v/mx*100)}%"></i></div></div>`).join('')}</div>`}
 function kpi(t,v,sub,cls){return`<div class="kpi"><small>${t}</small><b class="${cls||''}">${v}</b>${sub?`<i>${sub}</i>`:''}</div>`}
 
 // ===== Telas =====
-const ABAS={painel:['📊','Saúde'],extrato:['📒','Extrato'],relatorio:['🗓️','Semana'],clientes:['👥','Clientes']};
+const ABAS={painel:['📊','Painel'],extrato:['📒','Extrato'],relatorio:['🗓️','Semana'],clientes:['👥','Clientes']};
 function render(){
   const app=$('#app');
   if(!K){app.innerHTML=`<div class="login"><img src="icone-192.png" alt=""><h1>Central Nivo</h1><p>Digite a chave da central para entrar.</p><input id="chave" autocomplete="off" autocapitalize="off" placeholder="Chave"><button class="go" id="entrar">Entrar</button></div>`;$('#entrar').onclick=entrar;$('#chave').onkeydown=e=>{if(e.key==='Enter')entrar()};return}
@@ -152,25 +160,33 @@ function avisos(){let h=avisoNotif();if(servAntigo)h+=`<div class="alerta">⏳ O
 function telaPainel(){
   const[a,m]=mesRef.split('-').map(Number),ini=mesRef+'-01',ult=new Date(a,m,0).getDate(),fim=mesRef+'-'+String(ult).padStart(2,'0');
   const s=stats(ini,fim),ant=(()=>{const d=new Date(a,m-2,1),k=ymd(d).slice(0,7);return stats(k+'-01',k+'-'+String(new Date(d.getFullYear(),d.getMonth()+1,0).getDate()).padStart(2,'0'))})();
-  const atual=mesRef===hojeS.slice(0,7),proj=atual?s.porDiaC*ult:s.fat,[cl,tt,tx]=saude(s);
+  const atual=mesRef===hojeS.slice(0,7),proj=atual?s.porDiaC*ult:s.fat,vis=localStorage.getItem('nvp')==='pessoal'?'pessoal':'empresa';
   const T=todos(),prim=T.length?T.map(x=>x.data).sort()[0]:hojeS,g=stats(prim,'9999-12-31');
-  const varF=ant.fat?(s.fat-ant.fat)/ant.fat:NaN;
-  const dias=[];for(let d=1;d<=ult;d++){const k=mesRef+'-'+String(d).padStart(2,'0');dias.push([k,s.porDia[k]||0])}const mx=Math.max(1,...dias.map(x=>x[1]));
-  return topo('📊 Saúde da empresa',carregouL?'Atualizado '+(dados?rel(dados.agora):''):'Carregando...',`<div class="nav"><button id="mAnt">‹</button><b>${MESES[m-1]} de ${a}</b><button id="mProx"${atual?' disabled style="opacity:.35"':''}>›</button></div>`)+`<main>${avisos()}
+  const seg=`<div class="seg"><button data-v="empresa" class="${vis==='empresa'?'on':''}">🏢 Empresa</button><button data-v="pessoal" class="${vis==='pessoal'?'on':''}">🙋 Pessoal</button></div>`;
+  const cab=topo(vis==='empresa'?'🏢 Empresa':'🙋 Pessoal',carregouL?'Atualizado '+(dados?rel(dados.agora):''):'Carregando...',`<div class="nav"><button id="mAnt">‹</button><b>${MESES[m-1]} de ${a}</b><button id="mProx"${atual?' disabled style="opacity:.35"':''}>›</button></div>${seg}`);
+  const L1=(t,v,c)=>`<div class="lin"><span>${t}</span><b class="${c||''}">${v}</b></div>`;
+  if(vis==='empresa'){
+    const[cl,tt,tx]=saudeE(s),varF=ant.fat?(s.fat-ant.fat)/ant.fat:NaN;
+    const dias=[];for(let d=1;d<=ult;d++){const k=mesRef+'-'+String(d).padStart(2,'0');dias.push([k,s.porDia[k]||0])}const mx=Math.max(1,...dias.map(x=>x[1]));
+    return cab+`<main>${avisos()}
   <div class="box saude ${cl}"><b>${tt}</b><p>${tx}</p></div>
-  <div class="kpis">${kpi('Faturamento',brl(s.fat),isFinite(varF)?(varF>=0?'▲ ':'▼ ')+pct(Math.abs(varF))+' vs mês anterior':'')}${kpi('Lucro da empresa',brl(s.lucro),s.fat?'margem '+pct(s.margem):'',s.lucro<0?'neg':'pos')}
-  ${kpi('Gastos da empresa',brl(s.gE))}${kpi('Gastos pessoais',brl(s.gP),'',s.gP>s.lucro&&s.gP?'neg':'')}
-  ${kpi('Entradas pessoais',brl(s.eP),'seguro, bicos…')}${kpi('Sobrou no mês',brl(s.sobra),'tudo que entrou − tudo que saiu',s.sobra<0?'neg':'pos')}</div>
+  <div class="box conta"><h3>Conta da empresa no mês</h3>${L1('Faturamento (o que os clientes pagaram)','+ '+brl(s.fat),'pos')}${L1('Gastos da empresa','− '+brl(s.gE),'neg')}<div class="lin tot"><span>Lucro da empresa</span><b class="${s.lucro<0?'neg':'pos'}">${brl(s.lucro)}</b></div>${isFinite(varF)?`<p class="mini">Faturamento ${varF>=0?'▲':'▼'} ${pct(Math.abs(varF))} em relação ao mês anterior</p>`:''}</div>
   <div class="box"><h3>Dias e médias</h3>
-  <div class="lin"><span>Dias trabalhados</span><b>${s.nDias} de ${s.corridos}</b></div><div class="lin"><span>Dias em casa</span><b>${s.casa}</b></div>
-  <div class="lin"><span>Serviços</span><b>${s.nServ}</b></div><div class="lin"><span>Média por dia trabalhado</span><b>${brl(s.porDiaT)}</b></div>
-  <div class="lin"><span>Média por dia corrido</span><b>${brl(s.porDiaC)}</b></div><div class="lin"><span>Média por serviço</span><b>${brl(s.ticket)}</b></div>
-  <div class="lin"><span>Média por hora de serviço</span><b>${s.porHora?brl(s.porHora):'—'}</b></div><div class="lin"><span>Horas de serviço por dia</span><b>${s.hsDia?s.hsDia.toFixed(1).replace('.',',')+' h':'—'}</b></div>
-  ${atual?`<div class="lin"><span>Projeção do mês</span><b>${brl(proj)}</b></div>`:''}</div>
+  ${L1('Dias trabalhados',`${s.nDias} de ${s.corridos}`)}${L1('Dias em casa',s.casa)}${L1('Serviços',s.nServ)}
+  ${L1('Média por dia trabalhado',brl(s.porDiaT))}${L1('Média por dia corrido',brl(s.porDiaC))}${L1('Média por serviço',brl(s.ticket))}
+  ${L1('Média por hora de serviço',s.porHora?brl(s.porHora):'—')}${L1('Horas de serviço por dia',s.hsDia?s.hsDia.toFixed(1).replace('.',',')+' h':'—')}
+  ${atual?L1('Projeção de faturamento do mês',brl(proj)):''}</div>
   <div class="box"><h3>Faturamento por dia</h3><div class="barras">${dias.map(([k,v])=>`<div class="${v?'v':''}${k===hojeS?' h':''}" style="height:${v/mx*100}%" title="${curto(k)} · ${brl(v)}"></div>`).join('')}</div><div class="eixo"><span>1</span><span>${Math.ceil(ult/2)}</span><span>${ult}</span></div></div>
-  ${catBox('Gastos da empresa',s.catE,'')}${catBox('Gastos pessoais',s.catP,'ps')}
-  <div class="box"><h3>Desde o início (${curto(prim)})</h3><div class="lin"><span>Faturamento</span><b>${brl(g.fat)}</b></div><div class="lin"><span>Lucro da empresa</span><b>${brl(g.lucro)}</b></div><div class="lin"><span>Gastos pessoais</span><b>${brl(g.gP)}</b></div><div class="lin"><span>Entradas pessoais</span><b>${brl(g.eP)}</b></div><div class="lin"><span>Saldo acumulado</span><b class="${g.sobra<0?'neg':'pos'}">${brl(g.sobra)}</b></div><div class="lin"><span>Média por hora</span><b>${g.porHora?brl(g.porHora):'—'}</b></div></div>
-  <p class="nota">Dia trabalhado é todo dia com um serviço lançado. A média por hora usa só os serviços em que você marcou as horas.</p></main>`}
+  ${catBox('Gastos da empresa',s.catE,'')}
+  <div class="box"><h3>Empresa desde o início (${curto(prim)})</h3>${L1('Faturamento',brl(g.fat))}${L1('Gastos da empresa',brl(g.gE))}${L1('Lucro da empresa',brl(g.lucro),g.lucro<0?'neg':'pos')}${L1('Serviços',g.nServ)}${L1('Média por hora',g.porHora?brl(g.porHora):'—')}</div>
+  <p class="nota">Aqui entra só o que é da empresa. Seus gastos pessoais ficam na aba 🙋 Pessoal. Dia trabalhado é todo dia com um serviço lançado.</p></main>`}
+  const[cl,tt,tx]=saudeP(s),lu=s.lucro,glu=g.lucro;
+  return cab+`<main>${avisos()}
+  <div class="box saude ${cl}"><b>${tt}</b><p>${tx}</p></div>
+  <div class="box conta"><h3>Seu dinheiro no mês</h3>${L1('Lucro da empresa (usado como seu salário)',(lu<0?'− '+brl(-lu):'+ '+brl(lu)),lu<0?'neg':'pos')}${L1('Outras entradas (empréstimo, Pix, seguro…)','+ '+brl(s.eP),'pos')}${L1('Gastos pessoais','− '+brl(s.gP),'neg')}<div class="lin tot"><span>${s.sobra<0?'Ficou faltando':'Sobrou'}</span><b class="${s.sobra<0?'neg':'pos'}">${brl(Math.abs(s.sobra))}</b></div></div>
+  ${catBox('Para onde foi o dinheiro',s.catP,'ps')}
+  <div class="box"><h3>Pessoal desde o início (${curto(prim)})</h3>${L1('Lucro da empresa',brl(glu))}${L1('Outras entradas',brl(g.eP))}${L1('Gastos pessoais',brl(g.gP))}${L1(g.sobra<0?'Ficou faltando':'Sobrou',brl(Math.abs(g.sobra)),g.sobra<0?'neg':'pos')}</div>
+  <p class="nota">Como você ainda não separa um pró-labore fixo, todo o lucro da empresa conta como dinheiro seu para pagar as contas pessoais.</p></main>`}
 
 function telaExtrato(){
   const F={todos:['Tudo',x=>1],empresa:['Empresa',x=>x.conta==='Empresa'],pessoal:['Pessoal',x=>x.conta==='Pessoal'],entradas:['Entradas',x=>x.tipo==='Entrada'],saidas:['Saídas',x=>x.tipo==='Saída'],servicos:['Serviços',x=>x.cat==='Serviço']};
@@ -187,18 +203,24 @@ function telaExtrato(){
 function mov(x){const ent=x.tipo==='Entrada';return`<div class="mov${x.pend?' pend':''}" data-l="${esc(x.id)}"><div class="e">${EMO[x.cat]||'•'}</div><div class="m"><b>${esc(x.cli||x.cat)}<span class="tag ${x.conta==='Pessoal'?'P':'E'}">${x.conta}</span></b><small>${esc([x.cli?x.cat:'',x.desc,x.horas?String(x.horas).replace('.',',')+' h':'',x.pag].filter(Boolean).join(' · '))}${x.pend?' · ⏳ salvando':''}</small></div><div class="v ${ent?'pos':'neg'}">${ent?'+':'−'} ${brl(x.valor).replace('R$ ','')}</div></div>`}
 
 function telaSemana(){
-  const a=semRef,b=addD(a,6),s=stats(a,b),ant=stats(addD(a,-7),addD(a,-1)),[cl,tt,tx]=saude(s);
+  const a=semRef,b=addD(a,6),s=stats(a,b),ant=stats(addD(a,-7),addD(a,-1)),[cl,tt,tx]=saudeE(s),[cp,tp,xp]=saudeP(s),lu=s.lucro;
   const serv=s.lista.filter(x=>x.cat==='Serviço').sort((x,y)=>x.data.localeCompare(y.data));
+  const L1=(t,v,c)=>`<div class="lin"><span>${t}</span><b class="${c||''}">${v}</b></div>`;
   return topo('🗓️ Relatório da semana','Segunda a domingo',`<div class="nav"><button id="sAnt">‹</button><b>${curto(a)} a ${curto(b)}</b><button id="sProx"${b>=hojeS?' disabled style="opacity:.35"':''}>›</button></div>`)+`<main>${avisos()}
+  <h2 class="sec2">🏢 Empresa</h2>
   <div class="box saude ${cl}"><b>${tt}</b><p>${tx}</p></div>
-  <div class="kpis">${kpi('Faturamento',brl(s.fat),ant.fat?'semana anterior: '+brl(ant.fat):'')}${kpi('Lucro da empresa',brl(s.lucro),'',s.lucro<0?'neg':'pos')}${kpi('Gastos da empresa',brl(s.gE))}${kpi('Gastos pessoais',brl(s.gP))}</div>
-  <div class="box"><h3>Resumo</h3><div class="lin"><span>Dias trabalhados</span><b>${s.nDias} de ${s.corridos}</b></div><div class="lin"><span>Serviços</span><b>${s.nServ}</b></div><div class="lin"><span>Média por dia trabalhado</span><b>${brl(s.porDiaT)}</b></div><div class="lin"><span>Média por hora</span><b>${s.porHora?brl(s.porHora):'—'}</b></div><div class="lin"><span>Sobrou na semana</span><b class="${s.sobra<0?'neg':'pos'}">${brl(s.sobra)}</b></div></div>
+  <div class="box conta">${L1('Faturamento','+ '+brl(s.fat),'pos')}${L1('Gastos da empresa','− '+brl(s.gE),'neg')}<div class="lin tot"><span>Lucro da empresa</span><b class="${s.lucro<0?'neg':'pos'}">${brl(s.lucro)}</b></div>${ant.fat?`<p class="mini">Semana anterior: ${brl(ant.fat)} de faturamento</p>`:''}</div>
+  <div class="box"><h3>Resumo</h3>${L1('Dias trabalhados',`${s.nDias} de ${s.corridos}`)}${L1('Serviços',s.nServ)}${L1('Média por dia trabalhado',brl(s.porDiaT))}${L1('Média por hora',s.porHora?brl(s.porHora):'—')}</div>
   <div class="box"><h3>Serviços</h3>${serv.map(x=>`<div class="lin"><span>${curto(x.data)} · ${esc(x.cli||x.desc||'Serviço')}</span><b>${brl(x.valor)}</b></div>`).join('')||'<p class="nota" style="margin:0">Nenhum serviço nesta semana.</p>'}</div>
-  ${catBox('Gastos da empresa',s.catE,'')}${catBox('Gastos pessoais',s.catP,'ps')}
+  ${catBox('Gastos da empresa',s.catE,'')}
+  <h2 class="sec2">🙋 Pessoal</h2>
+  <div class="box saude ${cp}"><b>${tp}</b><p>${xp}</p></div>
+  <div class="box conta">${L1('Lucro da empresa (seu salário)',(lu<0?'− '+brl(-lu):'+ '+brl(lu)),lu<0?'neg':'pos')}${L1('Outras entradas','+ '+brl(s.eP),'pos')}${L1('Gastos pessoais','− '+brl(s.gP),'neg')}<div class="lin tot"><span>${s.sobra<0?'Ficou faltando':'Sobrou'}</span><b class="${s.sobra<0?'neg':'pos'}">${brl(Math.abs(s.sobra))}</b></div></div>
+  ${catBox('Para onde foi o dinheiro',s.catP,'ps')}
   <button class="go" id="share">📤 Compartilhar relatório</button><button class="go sec" id="copy">📋 Copiar texto</button>
   <p class="nota">Toda segunda às 8h chega uma notificação com o resumo da semana anterior.</p></main>`}
 function textoSemana(){const a=semRef,b=addD(a,6),s=stats(a,b);const serv=s.lista.filter(x=>x.cat==='Serviço').sort((x,y)=>x.data.localeCompare(y.data));
-  return`📊 Nivo Serviços · semana ${curto(a)} a ${curto(b)}\n\nFaturamento: ${brl(s.fat)}\nGastos da empresa: ${brl(s.gE)}\nLucro: ${brl(s.lucro)}\nGastos pessoais: ${brl(s.gP)}\nSobrou: ${brl(s.sobra)}\n\nDias trabalhados: ${s.nDias} de ${s.corridos}\nServiços: ${s.nServ}\nMédia por dia trabalhado: ${brl(s.porDiaT)}${s.porHora?'\nMédia por hora: '+brl(s.porHora):''}\n\n${serv.map(x=>`• ${curto(x.data)} ${x.cli||x.desc||'Serviço'}: ${brl(x.valor)}`).join('\n')}`}
+  return`📊 Nivo Serviços · semana ${curto(a)} a ${curto(b)}\n\n🏢 EMPRESA\nFaturamento: ${brl(s.fat)}\nGastos da empresa: ${brl(s.gE)}\nLucro: ${brl(s.lucro)}\n\nDias trabalhados: ${s.nDias} de ${s.corridos}\nServiços: ${s.nServ}\nMédia por dia trabalhado: ${brl(s.porDiaT)}${s.porHora?'\nMédia por hora: '+brl(s.porHora):''}\n\n${serv.map(x=>`• ${curto(x.data)} ${x.cli||x.desc||'Serviço'}: ${brl(x.valor)}`).join('\n')}\n\n🙋 PESSOAL\nLucro da empresa: ${brl(s.lucro)}\nOutras entradas: ${brl(s.eP)}\nGastos pessoais: ${brl(s.gP)}\n${s.sobra<0?'Ficou faltando':'Sobrou'}: ${brl(Math.abs(s.sobra))}`}
 
 function telaClientes(){
   const TUDO=((dados&&dados.clientes)||[]).filter(c=>!c.lixo);
@@ -292,7 +314,7 @@ function ligar(){
   document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;render()});
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>abrirForm(b.dataset.l));
   document.querySelectorAll('.c[data-sid]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.sid});
-  const mA=$('#mAnt');if(mA)mA.onclick=()=>{const[a,m]=mesRef.split('-').map(Number);mesRef=ymd(new Date(a,m-2,1)).slice(0,7);localStorage.setItem('nvm',mesRef);render()};
+  document.querySelectorAll('.seg [data-v]').forEach(b=>b.onclick=()=>{localStorage.setItem('nvp',b.dataset.v);render();scrollTo(0,0)});const mA=$('#mAnt');if(mA)mA.onclick=()=>{const[a,m]=mesRef.split('-').map(Number);mesRef=ymd(new Date(a,m-2,1)).slice(0,7);localStorage.setItem('nvm',mesRef);render()};
   const mP=$('#mProx');if(mP)mP.onclick=()=>{const[a,m]=mesRef.split('-').map(Number);const n=ymd(new Date(a,m,1)).slice(0,7);if(n<=hojeS.slice(0,7)){mesRef=n;localStorage.setItem('nvm',mesRef);render()}};
   const sA=$('#sAnt');if(sA)sA.onclick=()=>{semRef=addD(semRef,-7);render()};
   const sP=$('#sProx');if(sP)sP.onclick=()=>{if(addD(semRef,6)<hojeS){semRef=addD(semRef,7);render()}};
