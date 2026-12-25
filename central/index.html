@@ -111,7 +111,7 @@ function cepFmt(v){const d=String(v).replace(/\D/g,'');if(!d)return'';if(d.lengt
 const hojeS=hoje();let mesRef=localStorage.getItem('nvm')||hojeS.slice(0,7),semRef=segunda(hojeS);
 
 // ===== Contas =====
-function todos(){const m=new Map(L.map(x=>[x.id,x]));for(const f of fila){if(f.op==='del')m.delete(f.id);else m.set(f.l.id,{...f.l,pend:1})}return [...m.values()]}
+function todos(){const m=new Map(L.map(x=>[x.id,x]));for(const f of fila){if(f.op==='del')m.delete(f.id);else m.set(f.l.id,{...f.l,pend:1})}return [...m.values()].filter(x=>x.conta!=='Pessoal')}
 function stats(a,b){
   const T=todos().filter(x=>x.data>=a&&x.data<=b),fim=b<hojeS?b:hojeS;
   const s={fat:0,serv:0,nServ:0,hs:0,vh:0,gE:0,gP:0,eP:0,dias:new Set(),catE:{},catP:{},porDia:{},lista:T};
@@ -160,9 +160,9 @@ function avisos(){let h=avisoNotif();if(servAntigo)h+=`<div class="alerta">⏳ O
 function telaPainel(){
   const[a,m]=mesRef.split('-').map(Number),ini=mesRef+'-01',ult=new Date(a,m,0).getDate(),fim=mesRef+'-'+String(ult).padStart(2,'0');
   const s=stats(ini,fim),ant=(()=>{const d=new Date(a,m-2,1),k=ymd(d).slice(0,7);return stats(k+'-01',k+'-'+String(new Date(d.getFullYear(),d.getMonth()+1,0).getDate()).padStart(2,'0'))})();
-  const atual=mesRef===hojeS.slice(0,7),proj=atual?s.porDiaC*ult:s.fat,vis=localStorage.getItem('nvp')==='pessoal'?'pessoal':'empresa';
+  const atual=mesRef===hojeS.slice(0,7),proj=atual?s.porDiaC*ult:s.fat,vis='empresa';
   const T=todos(),prim=T.length?T.map(x=>x.data).sort()[0]:hojeS,g=stats(prim,'9999-12-31');
-  const seg=`<div class="seg"><button data-v="empresa" class="${vis==='empresa'?'on':''}">🏢 Empresa</button><button data-v="pessoal" class="${vis==='pessoal'?'on':''}">🙋 Pessoal</button></div>`;
+  const seg='';
   const cab=topo(vis==='empresa'?'🏢 Empresa':'🙋 Pessoal',carregouL?'Atualizado '+(dados?rel(dados.agora):''):'Carregando...',`<div class="nav"><button id="mAnt">‹</button><b>${MESES[m-1]} de ${a}</b><button id="mProx"${atual?' disabled style="opacity:.35"':''}>›</button></div>${seg}`);
   const L1=(t,v,c)=>`<div class="lin"><span>${t}</span><b class="${c||''}">${v}</b></div>`;
   if(vis==='empresa'){
@@ -179,7 +179,7 @@ function telaPainel(){
   <div class="box"><h3>Faturamento por dia</h3><div class="barras">${dias.map(([k,v])=>`<div class="${v?'v':''}${k===hojeS?' h':''}" style="height:${v/mx*100}%" title="${curto(k)} · ${brl(v)}"></div>`).join('')}</div><div class="eixo"><span>1</span><span>${Math.ceil(ult/2)}</span><span>${ult}</span></div></div>
   ${catBox('Gastos da empresa',s.catE,'')}
   <div class="box"><h3>Empresa desde o início (${curto(prim)})</h3>${L1('Faturamento',brl(g.fat))}${L1('Gastos da empresa',brl(g.gE))}${L1('Lucro da empresa',brl(g.lucro),g.lucro<0?'neg':'pos')}${L1('Serviços',g.nServ)}${L1('Média por hora',g.porHora?brl(g.porHora):'—')}</div>
-  <p class="nota">Aqui entra só o que é da empresa. Seus gastos pessoais ficam na aba 🙋 Pessoal. Dia trabalhado é todo dia com um serviço lançado.</p></main>`}
+  <p class="nota">Aqui entra só o que é da empresa. Dia trabalhado é todo dia com um serviço lançado.</p></main>`}
   const[cl,tt,tx]=saudeP(s),lu=s.lucro,glu=g.lucro;
   return cab+`<main>${avisos()}
   <div class="box saude ${cl}"><b>${tt}</b><p>${tx}</p></div>
@@ -189,7 +189,7 @@ function telaPainel(){
   <p class="nota">Como você ainda não separa um pró-labore fixo, todo o lucro da empresa conta como dinheiro seu para pagar as contas pessoais.</p></main>`}
 
 function telaExtrato(){
-  const F={todos:['Tudo',x=>1],empresa:['Empresa',x=>x.conta==='Empresa'],pessoal:['Pessoal',x=>x.conta==='Pessoal'],entradas:['Entradas',x=>x.tipo==='Entrada'],saidas:['Saídas',x=>x.tipo==='Saída'],servicos:['Serviços',x=>x.cat==='Serviço']};
+  const F={todos:['Tudo',x=>1],entradas:['Entradas',x=>x.tipo==='Entrada'],saidas:['Saídas',x=>x.tipo==='Saída'],servicos:['Serviços',x=>x.cat==='Serviço']};
   if(!F[filtro])filtro='todos';
   let T=todos().filter(F[filtro][1]);if(q){const n=q.toLowerCase();T=T.filter(x=>[x.cat,x.desc,x.cli,x.valor].join(' ').toLowerCase().includes(n))}
   T.sort((a,b)=>b.data.localeCompare(a.data)||String(b.id).localeCompare(String(a.id)));
@@ -200,27 +200,22 @@ function telaExtrato(){
   <div class="kpis">${kpi('Entradas',brl(ent),'','pos')}${kpi('Saídas',brl(sai),'','neg')}</div>
   ${Object.keys(grupos).map(d=>{const g=grupos[d],t=g.reduce((a,x)=>a+(x.tipo==='Entrada'?x.valor:-x.valor),0);return`<div class="dia"><span>${diaTxt(d)}</span><span class="${t<0?'neg':'pos'}">${brl(t)}</span></div>${g.map(mov).join('')}`}).join('')||`<p class="vazio">Nada por aqui ainda.<br>Toque no ＋ para lançar.</p>`}
   ${T.length?`<button class="go sec" id="csv" style="margin-top:14px">⬇️ Baixar planilha (CSV)</button>`:''}</main>`}
-function mov(x){const ent=x.tipo==='Entrada';return`<div class="mov${x.pend?' pend':''}" data-l="${esc(x.id)}"><div class="e">${EMO[x.cat]||'•'}</div><div class="m"><b>${esc(x.cli||x.cat)}<span class="tag ${x.conta==='Pessoal'?'P':'E'}">${x.conta}</span></b><small>${esc([x.cli?x.cat:'',x.desc,x.horas?String(x.horas).replace('.',',')+' h':'',x.pag].filter(Boolean).join(' · '))}${x.pend?' · ⏳ salvando':''}</small></div><div class="v ${ent?'pos':'neg'}">${ent?'+':'−'} ${brl(x.valor).replace('R$ ','')}</div></div>`}
+function mov(x){const ent=x.tipo==='Entrada';return`<div class="mov${x.pend?' pend':''}" data-l="${esc(x.id)}"><div class="e">${EMO[x.cat]||'•'}</div><div class="m"><b>${esc(x.cli||x.cat)}</b><small>${esc([x.cli?x.cat:'',x.desc,x.horas?String(x.horas).replace('.',',')+' h':'',x.pag].filter(Boolean).join(' · '))}${x.pend?' · ⏳ salvando':''}</small></div><div class="v ${ent?'pos':'neg'}">${ent?'+':'−'} ${brl(x.valor).replace('R$ ','')}</div></div>`}
 
 function telaSemana(){
   const a=semRef,b=addD(a,6),s=stats(a,b),ant=stats(addD(a,-7),addD(a,-1)),[cl,tt,tx]=saudeE(s),[cp,tp,xp]=saudeP(s),lu=s.lucro;
   const serv=s.lista.filter(x=>x.cat==='Serviço').sort((x,y)=>x.data.localeCompare(y.data));
   const L1=(t,v,c)=>`<div class="lin"><span>${t}</span><b class="${c||''}">${v}</b></div>`;
   return topo('🗓️ Relatório da semana','Segunda a domingo',`<div class="nav"><button id="sAnt">‹</button><b>${curto(a)} a ${curto(b)}</b><button id="sProx"${b>=hojeS?' disabled style="opacity:.35"':''}>›</button></div>`)+`<main>${avisos()}
-  <h2 class="sec2">🏢 Empresa</h2>
   <div class="box saude ${cl}"><b>${tt}</b><p>${tx}</p></div>
   <div class="box conta">${L1('Faturamento','+ '+brl(s.fat),'pos')}${L1('Gastos da empresa','− '+brl(s.gE),'neg')}<div class="lin tot"><span>Lucro da empresa</span><b class="${s.lucro<0?'neg':'pos'}">${brl(s.lucro)}</b></div>${ant.fat?`<p class="mini">Semana anterior: ${brl(ant.fat)} de faturamento</p>`:''}</div>
   <div class="box"><h3>Resumo</h3>${L1('Dias trabalhados',`${s.nDias} de ${s.corridos}`)}${L1('Serviços',s.nServ)}${L1('Média por dia trabalhado',brl(s.porDiaT))}${L1('Média por hora',s.porHora?brl(s.porHora):'—')}</div>
   <div class="box"><h3>Serviços</h3>${serv.map(x=>`<div class="lin"><span>${curto(x.data)} · ${esc(x.cli||x.desc||'Serviço')}</span><b>${brl(x.valor)}</b></div>`).join('')||'<p class="nota" style="margin:0">Nenhum serviço nesta semana.</p>'}</div>
   ${catBox('Gastos da empresa',s.catE,'')}
-  <h2 class="sec2">🙋 Pessoal</h2>
-  <div class="box saude ${cp}"><b>${tp}</b><p>${xp}</p></div>
-  <div class="box conta">${L1('Lucro da empresa (seu salário)',(lu<0?'− '+brl(-lu):'+ '+brl(lu)),lu<0?'neg':'pos')}${L1('Outras entradas','+ '+brl(s.eP),'pos')}${L1('Gastos pessoais','− '+brl(s.gP),'neg')}<div class="lin tot"><span>${s.sobra<0?'Ficou faltando':'Sobrou'}</span><b class="${s.sobra<0?'neg':'pos'}">${brl(Math.abs(s.sobra))}</b></div></div>
-  ${catBox('Para onde foi o dinheiro',s.catP,'ps')}
   <button class="go" id="share">📤 Compartilhar relatório</button><button class="go sec" id="copy">📋 Copiar texto</button>
   <p class="nota">Toda segunda às 8h chega uma notificação com o resumo da semana anterior.</p></main>`}
 function textoSemana(){const a=semRef,b=addD(a,6),s=stats(a,b);const serv=s.lista.filter(x=>x.cat==='Serviço').sort((x,y)=>x.data.localeCompare(y.data));
-  return`📊 Nivo Serviços · semana ${curto(a)} a ${curto(b)}\n\n🏢 EMPRESA\nFaturamento: ${brl(s.fat)}\nGastos da empresa: ${brl(s.gE)}\nLucro: ${brl(s.lucro)}\n\nDias trabalhados: ${s.nDias} de ${s.corridos}\nServiços: ${s.nServ}\nMédia por dia trabalhado: ${brl(s.porDiaT)}${s.porHora?'\nMédia por hora: '+brl(s.porHora):''}\n\n${serv.map(x=>`• ${curto(x.data)} ${x.cli||x.desc||'Serviço'}: ${brl(x.valor)}`).join('\n')}\n\n🙋 PESSOAL\nLucro da empresa: ${brl(s.lucro)}\nOutras entradas: ${brl(s.eP)}\nGastos pessoais: ${brl(s.gP)}\n${s.sobra<0?'Ficou faltando':'Sobrou'}: ${brl(Math.abs(s.sobra))}`}
+  return`📊 Nivo Serviços · semana ${curto(a)} a ${curto(b)}\n\nFaturamento: ${brl(s.fat)}\nGastos da empresa: ${brl(s.gE)}\nLucro: ${brl(s.lucro)}\n\nDias trabalhados: ${s.nDias} de ${s.corridos}\nServiços: ${s.nServ}\nMédia por dia trabalhado: ${brl(s.porDiaT)}${s.porHora?'\nMédia por hora: '+brl(s.porHora):''}\n\n${serv.map(x=>`• ${curto(x.data)} ${x.cli||x.desc||'Serviço'}: ${brl(x.valor)}`).join('\n')}`}
 
 function telaClientes(){
   const TUDO=((dados&&dados.clientes)||[]).filter(c=>!c.lixo);
@@ -259,7 +254,7 @@ function copiar(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText)navi
 let F=null;
 function abrirForm(id,pre){
   const x=id?todos().find(l=>l.id===id):null;
-  F=x?{...x}:{id:'',tipo:'Saída',conta:'Empresa',cat:'',valor:'',data:hojeS,desc:'',cli:'',horas:'',pag:'',ini:'',fim:'',...(pre||{})};
+  F=x?{...x,conta:'Empresa'}:{id:'',tipo:'Saída',conta:'Empresa',cat:'',valor:'',data:hojeS,desc:'',cli:'',horas:'',pag:'',ini:'',fim:'',...(pre||{})};
   if(F.valor!==''&&F.valor!=null)F.valor=String(F.valor).replace('.',',');if(F.horas)F.horas=String(F.horas).replace('.',',');
   desenharForm();$('#form').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{if(!x&&!(pre&&pre.valor))$('#fv').focus()},120)}
 function desenharForm(){
@@ -268,7 +263,6 @@ function desenharForm(){
   const nomes=[...new Set(((dados&&dados.clientes)||[]).map(c=>c.nome).filter(Boolean))].slice(-80);
   $('#form').innerHTML=`<div class="fh"><button class="ib" id="fx" aria-label="Fechar">✕</button><h2>${F.id?'Editar lançamento':'Novo lançamento'}</h2></div><div class="fb">
   <div class="seg"><button data-t="Entrada" class="${F.tipo==='Entrada'?'on ent':''}">＋ Entrou</button><button data-t="Saída" class="${F.tipo==='Saída'?'on sai':''}">− Saiu</button></div>
-  <div class="seg"><button data-c="Empresa" class="${F.conta==='Empresa'?'on':''}">🏢 Empresa</button><button data-c="Pessoal" class="${F.conta==='Pessoal'?'on':''}">🙋 Pessoal</button></div>
   <div class="campo valor"><label for="fv">Valor (R$)</label><input id="fv" inputmode="decimal" placeholder="0,00" value="${esc(F.valor)}" autocomplete="off"></div>
   <div class="campo"><label>Categoria</label><div class="grade">${cats.map(c=>`<button data-k="${esc(c)}" class="${c===F.cat?'on':''}">${EMO[c]||''} ${esc(c)}</button>`).join('')}</div></div>
   <div class="campo"><label for="fd">Data</label><input id="fd" type="date" value="${esc(F.data)}" max="${addD(hojeS,60)}"></div>
