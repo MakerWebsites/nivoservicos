@@ -191,6 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 .who{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:center}
 .who img{width:100%;height:auto;border-radius:18px;aspect-ratio:1/1;object-fit:cover}
 .lead2{font-size:17px;margin-top:6px;max-width:58ch}
+.deph{font-size:18px;margin:20px 0 10px}.deps{display:grid;gap:10px;max-width:520px}.dep{margin:0;background:var(--glass);border-radius:4px 16px 16px 16px;padding:12px 14px;position:relative}.dep blockquote{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink)}.dep figcaption{margin-top:6px;font-size:13px;color:var(--soft)}.dep figcaption b{color:var(--ink)}.depn{font-size:12px;color:var(--soft);margin-top:8px}
 .rev{margin-top:16px;background:var(--kraft2);border-radius:14px;padding:16px;max-width:420px}
 .rev .stars{color:#f5b301;font-size:18px;letter-spacing:2px}.rev p{font-weight:700;font-size:18px;margin-top:4px}.rev small{color:var(--soft)}
 .list.sep li::before{content:"•";color:var(--soft)}
@@ -419,7 +420,13 @@ details[open] p{animation:faq .35s ease}@keyframes faq{from{opacity:0;transform:
 <div>
 <h2>Quem vai montar</h2>
 <p class="lead2">Sou o Antolin. Monto móveis há 4 anos em São Paulo. Eu mesmo vou até a sua casa, confiro as peças antes de começar e deixo tudo organizado no final.</p>
-<div class="rev"><div class="stars" aria-label="5 estrelas">★★★★★</div><p>“Ótimo profissional”</p><small>Alexandre, cliente</small></div>
+<h3 class="deph">O que os clientes dizem</h3>
+<div class="deps">
+<figure class="dep"><blockquote>“Agradeço muito. Gostei mesmo do serviço. Parabéns. Qualquer coisa, só chamar.”</blockquote><figcaption><b>Valter</b> · montagem em dezembro</figcaption></figure>
+<figure class="dep"><blockquote>“Só passando para agradecer o serviço executado na minha residência. Assim que eu comprar o gabinete, vou acionar você.”</blockquote><figcaption><b>Célio</b> · cômoda, mesa e 6 cadeiras</figcaption></figure>
+<figure class="dep"><blockquote>“Ótimo profissional.”</blockquote><figcaption><b>Alexandre</b> · cliente</figcaption></figure>
+</div>
+<p class="depn">Mensagens enviadas pelos clientes no WhatsApp.</p>
 
 </div>
 </div>
